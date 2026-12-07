@@ -1098,7 +1098,7 @@ async function testDeepSeekConn() {
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({
         model,
-        max_tokens: 12,
+        max_tokens: 64,
         messages: [{ role: 'user', content: '回复OK' }]
       })
     });
@@ -1123,14 +1123,33 @@ async function testDeepSeekConn() {
 }
 
 function parseModelJSON(text) {
-  const cleaned = String(text || '').trim()
+  const cleaned = String(text || '')
+    .replace(/<think>[\s\S]*?<\/think>/gi, '')
+    .trim()
     .replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
   try { return JSON.parse(cleaned); } catch (_) {}
   const m = cleaned.match(/\{[\s\S]*\}/);
   if (m) {
     try { return JSON.parse(m[0]); } catch (_) {}
+    try { return JSON.parse(m[0].replace(/\r?\n/g, ' ')); } catch (_) {}
   }
   return null;
+}
+
+function fallbackExtractFromProse(text, q) {
+  const clean = String(text || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+  if (!clean) return null;
+  const eqMatches = [...clean.matchAll(/=\s*([0-9]+(?:\.[0-9]+)?)/g)];
+  const numMatches = [...clean.matchAll(/([0-9]+(?:\.[0-9]+)?)/g)];
+  const finalNum = eqMatches.length ? eqMatches[eqMatches.length - 1][1]
+    : (numMatches.length ? numMatches[numMatches.length - 1][1] : '');
+  const choiceM = clean.match(/\b([ABCD])\b/);
+  return {
+    writing: clean.slice(0, 60),
+    final: finalNum,
+    choice: choiceM ? choiceM[1] : '',
+    review: clean.slice(0, 140)
+  };
 }
 
 // Export canvas with solid white background so vision models see sharp dark ink
@@ -1162,17 +1181,15 @@ function findQuestionById(prefix, qid) {
   return null;
 }
 
-async function callDeepSeekVision(dataUrl, promptText) {
+async function callDeepSeekVision(dataUrl, promptText, wantJson = false) {
   const cfg = getDSConfig();
   if (!cfg.apiKey) throw new Error('NO_KEY');
   if (!navigator.onLine) throw new Error('OFFLINE');
-  const resp = await fetch(cfg.endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.apiKey },
-    body: JSON.stringify({
+  const buildBody = (useJsonFmt) => {
+    const payload = {
       model: cfg.model,
       temperature: 0.1,
-      max_tokens: 320,
+      max_tokens: 1200,
       messages: [{
         role: 'user',
         content: [
@@ -1180,14 +1197,30 @@ async function callDeepSeekVision(dataUrl, promptText) {
           { type: 'image_url', image_url: { url: dataUrl } }
         ]
       }]
-    })
+    };
+    if (useJsonFmt) payload.response_format = { type: 'json_object' };
+    return JSON.stringify(payload);
+  };
+  let resp = await fetch(cfg.endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.apiKey },
+    body: buildBody(wantJson)
   });
+  // Fallback once without response_format if endpoint rejects json_object
+  if (!resp.ok && wantJson && resp.status === 400) {
+    resp = await fetch(cfg.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.apiKey },
+      body: buildBody(false)
+    });
+  }
   if (!resp.ok) {
     const t = await resp.text().catch(() => '');
-    throw new Error(`HTTP ${resp.status}: ${t.slice(0, 100)}`);
+    throw new Error(`HTTP ${resp.status}: ${t.slice(0, 120)}`);
   }
   const json = await resp.json();
-  return json?.choices?.[0]?.message?.content || '';
+  const msg = json?.choices?.[0]?.message || {};
+  return msg.content || msg.reasoning_content || '';
 }
 
 async function aiRecognizePad(prefix, qid) {
@@ -1226,9 +1259,9 @@ async function aiRecognizePad(prefix, qid) {
 任务：只输出严格 JSON（不要输出多余解释）。${schemaHint}`;
 
   try {
-    const raw = await callDeepSeekVision(dataUrl, prompt);
-    const parsed = parseModelJSON(raw);
-    if (!parsed) throw new Error('AI 返回格式无法解析，请重试点一次');
+    const raw = await callDeepSeekVision(dataUrl, prompt, true);
+    const parsed = parseModelJSON(raw) || fallbackExtractFromProse(raw, q);
+    if (!parsed) throw new Error('模型未返回有效文本（原始返回为空），请重试一次');
 
     // Save white-bg image & AI review for Stage 2 diagnosis (without spoiling answer during exam!)
     state.scratches[padKey] = dataUrl;
