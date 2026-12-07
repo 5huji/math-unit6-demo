@@ -377,12 +377,11 @@
   <div class="topbar-inner">
     <div class="brand">
       <h1>📐 五上数学 · 第六单元《多边形的面积》闭环通关</h1>
-      <p>v2.3 · iPad 第三方电容笔专属优化 ｜ 内置数字键盘 + 随题演草纸留存 + B站防分心精讲视频</p>
+      <p>v2.4 · iPad 第三方电容笔专属优化 ｜ 内置数字键盘 + 随题演草纸留存 + B站防分心精讲视频</p>
     </div>
     <div class="top-actions">
       <button class="top-btn" onclick="jumpStage(3)">📺 视频与 Tips</button>
       <button class="top-btn" id="parent-cfg-btn" onclick="openParentModal()">⚙️ 家长设置 (DeepSeek)</button>
-      <button class="top-btn gold" onclick="fillDemoErrors()">⚡ 试玩：模拟一份错卷</button>
     </div>
   </div>
 </header>
@@ -478,6 +477,7 @@
       <button class="primary-btn" style="padding:10px 18px;font-size:14px;" onclick="saveParentConfig()">💾 保存到本机</button>
       <button class="secondary-btn" style="padding:10px 14px;" onclick="testDeepSeekConn()">🔌 测试连通性</button>
       <button class="secondary-btn" style="padding:10px 14px;color:var(--err);" onclick="clearParentConfig()">🗑️ 清除 Key</button>
+      <button class="secondary-btn" style="padding:10px 14px;background:#FEF3C7;color:#92400E;" onclick="closeParentModal();fillDemoErrors()">⚡ 家长试玩(模拟错卷)</button>
       <button class="secondary-btn" style="padding:10px 14px;margin-left:auto;" onclick="closeParentModal()">关闭</button>
     </div>
     <p style="margin:12px 0 0;font-size:12px;color:var(--muted);">
