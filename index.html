@@ -365,9 +365,24 @@
   .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .cfg-badge-on { background: #22C55E !important; color: #fff !important; border-color: #16A34A !important; }
 
+  /* Two-Tier Difficulty Switcher */
+  .tier-bar {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
+  }
+  .tier-card {
+    background: #fff; border: 2px solid var(--border); border-radius: 16px;
+    padding: 13px 16px; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: var(--shadow); transition: all 0.16s;
+  }
+  .tier-card.active.basic { border-color: #16A34A; background: #F0FDF4; box-shadow: 0 0 0 3px rgba(22,163,74,0.16); }
+  .tier-card.active.standard { border-color: #2563EB; background: #EFF6FF; box-shadow: 0 0 0 3px rgba(37,99,235,0.16); }
+  .tier-card strong { font-size: 15.5px; color: #0F172A; display: block; }
+  .tier-card small { font-size: 12px; color: var(--muted); font-weight: 600; }
+
   @media (max-width: 640px) {
     .stepper { grid-template-columns: repeat(2, 1fr); }
     .choice-grid { grid-template-columns: 1fr; }
+    .tier-bar { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -377,7 +392,7 @@
   <div class="topbar-inner">
     <div class="brand">
       <h1>📐 五上数学 · 第六单元《多边形的面积》闭环通关</h1>
-      <p>v2.4 · iPad 第三方电容笔专属优化 ｜ 内置数字键盘 + 随题演草纸留存 + B站防分心精讲视频</p>
+      <p>v2.5 · 基础 / 标准双档可选 ｜ iPad 电容笔数字盘 + 演草纸留存 + B站精讲 + DeepSeek 识图</p>
     </div>
     <div class="top-actions">
       <button class="top-btn" onclick="jumpStage(3)">📺 视频与 Tips</button>
@@ -404,10 +419,27 @@
 
   <!-- STAGE 1 -->
   <section class="stage active" id="stage-1">
+    <div class="tier-bar">
+      <button class="tier-card basic active" id="tier-btn-basic" onclick="switchTier('basic')">
+        <div>
+          <strong>🌱 基础巩固卷（推荐先做）</strong>
+          <small>直接公式与基础概念 · 循序渐进建信心</small>
+        </div>
+        <span class="tag ok" id="tier-badge-basic">当前选中</span>
+      </button>
+      <button class="tier-card standard" id="tier-btn-standard" onclick="switchTier('standard')">
+        <div>
+          <strong>🎯 校内标准卷（进阶排雷）</strong>
+          <small>含斜边/反求/单位/篱笆等校内高频易错坑</small>
+        </div>
+        <span class="tag" id="tier-badge-standard">待挑战</span>
+      </button>
+    </div>
+
     <div class="paper-banner">
       <div>
-        <h2>📝 第六单元《多边形的面积》体检卷（共 10 题 · 满分 100 分）</h2>
-        <p>用电容笔点答题格会弹出<strong>底部防遮挡数字盘</strong>；每道计算/应用题下方都可展开<strong>随题演草纸</strong>，笔迹会自动保存到错题报告里！</p>
+        <h2 id="paper-title">📝 第六单元《多边形的面积》基础巩固卷（共 10 题 · 满分 100 分）</h2>
+        <p id="paper-desc">覆盖全部 6 个核心考点，侧重公式理解与正向练习，帮孩子稳稳建立信心！每题下方均可展开随题演草纸。</p>
       </div>
       <div class="paper-meta">
         <span class="tag blue" id="answered-count">已答 0 / 10</span>
@@ -713,8 +745,142 @@ const UNIT_DATA = {
       <text x="5" y="66" font-size="12.5" font-weight="700" fill="#1E293B">4 m</text>
       <text x="160" y="15" font-size="12" font-weight="700" fill="#E11D48">缺口长 3 m</text>
       <text x="218" y="44" font-size="12" font-weight="700" fill="#E11D48">2 m</text>
+    </svg>`,
+    b_para_7_4: `<svg viewBox="0 0 245 124" width="225" height="114">
+      <polygon points="56,22 208,22 174,98 22,98" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+      <line x1="56" y1="22" x2="56" y2="98" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,4"/>
+      <polyline points="56,86 68,86 68,98" fill="none" stroke="#E11D48" stroke-width="2"/>
+      <text x="84" y="116" font-size="14" font-weight="700" fill="#1E293B">底 7 cm</text>
+      <text x="64" y="64" font-size="13" font-weight="700" fill="#E11D48">高 4 cm</text>
+    </svg>`,
+    b_tri_10_6: `<svg viewBox="0 0 250 124" width="230" height="114">
+      <polygon points="120,20 220,98 30,98" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5"/>
+      <line x1="120" y1="20" x2="120" y2="98" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4"/>
+      <polyline points="120,86 132,86 132,98" fill="none" stroke="#2563EB" stroke-width="2"/>
+      <text x="128" y="76" font-size="13" font-weight="800" fill="#2563EB">高 6 cm</text>
+      <text x="98" y="116" font-size="14" font-weight="700" fill="#1E293B">底 10 cm</text>
+    </svg>`,
+    b_trap_3_7_4: `<svg viewBox="0 0 240 124" width="220" height="114">
+      <polygon points="82,24 152,24 202,98 36,98" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/>
+      <line x1="82" y1="24" x2="82" y2="98" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,4"/>
+      <polyline points="82,86 94,86 94,98" fill="none" stroke="#E11D48" stroke-width="2"/>
+      <text x="93" y="18" font-size="13" font-weight="700" fill="#5B21B6">上底 3 m</text>
+      <text x="92" y="116" font-size="13" font-weight="700" fill="#5B21B6">下底 7 m</text>
+      <text x="89" y="66" font-size="13" font-weight="700" fill="#E11D48">高 4 m</text>
+    </svg>`,
+    b_l_5_4_3_2: `<svg viewBox="0 0 265 130" width="242" height="120">
+      <rect x="34" y="20" width="110" height="84" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.3"/>
+      <rect x="144" y="62" width="76" height="42" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.3"/>
+      <line x1="144" y1="62" x2="144" y2="104" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="4,3"/>
+      <text x="74" y="15" font-size="12.5" font-weight="700" fill="#1D4ED8">5 m</text>
+      <text x="4" y="66" font-size="12.5" font-weight="700" fill="#1D4ED8">4 m</text>
+      <text x="168" y="56" font-size="12.5" font-weight="700" fill="#15803D">3 m</text>
+      <text x="225" y="88" font-size="12.5" font-weight="700" fill="#15803D">2 m</text>
     </svg>`
   },
+
+  // === BASIC TIER (🌱 基础巩固卷 · 10 题 · 无拐弯陷阱，帮孩子建信心) ===
+  preTestBasic: [
+    {
+      id: 'B1', section: '一、填空题（每题 10 分 · 基础公式热身）', kp: 'KP1', type: 'number', unit: 'cm²', scratch: true,
+      stem: '如图，一个平行四边形的底是 7 cm，对应的高是 4 cm，它的面积是（ ）cm²。',
+      svg: 'b_para_7_4', answer: 28,
+      diagnose(v) {
+        if (v === 14) return '平行四边形面积是 底 × 高，不需要除以 2 哦！7 × 4 = 28 cm²。';
+        return '平行四边形面积 = 底 × 高 = 7 × 4 = 28 cm²。';
+      }
+    },
+    {
+      id: 'B2', section: '一、填空题（每题 10 分 · 基础公式热身）', kp: 'KP2', type: 'number', unit: 'cm²', scratch: true,
+      stem: '如图，一个三角形的底是 10 cm，高是 6 cm，它的面积是（ ）cm²。',
+      svg: 'b_tri_10_6', answer: 30,
+      diagnose(v) {
+        if (v === 60) return '算完 10 × 6 = 60 记得三角形要“÷ 2”哦！60 ÷ 2 = 30 cm²。';
+        return '三角形面积 = 底 × 高 ÷ 2 = 10 × 6 ÷ 2 = 30 cm²。';
+      }
+    },
+    {
+      id: 'B3', section: '一、填空题（每题 10 分 · 基础公式热身）', kp: 'KP3', type: 'number', unit: 'm²', scratch: true,
+      stem: '如图，一个梯形上底 3 m、下底 7 m、高 4 m，它的面积是（ ）m²。',
+      svg: 'b_trap_3_7_4', answer: 20,
+      diagnose(v) {
+        if (v === 40) return '(3 + 7) × 4 = 40 算得很好！最后别忘梯形要“÷ 2”，等于 20 m²。';
+        return '梯形面积 = (3 + 7) × 4 ÷ 2 = 10 × 4 ÷ 2 = 20 m²。';
+      }
+    },
+    {
+      id: 'B4', section: '一、填空题（每题 10 分 · 基础公式热身）', kp: 'KP6', type: 'number', unit: 'cm²', scratch: true,
+      stem: '在每格 1 cm² 的方格纸上数一片树叶：满格有 10 格，不满一格有 8 格（按半格算），叶面积大约是（ ）cm²。',
+      svg: null, answer: 14,
+      diagnose(v) {
+        if (v === 18) return '不满一格的 8 格按半格算，要先 ÷ 2（8 ÷ 2 = 4），再加满格：10 + 4 = 14 cm²。';
+        return '估算面积 = 满格 10 + 半格 (8 ÷ 2) = 14 cm²。';
+      }
+    },
+    {
+      id: 'B5', section: '二、判断题（每题 10 分）', kp: 'KP1', type: 'tf',
+      stem: '判断：平行四边形的面积计算公式是“底 × 对应的高”。',
+      svg: null, answer: 'T',
+      diagnose() { return '这句话完全正确（✓）！把平行四边形剪拼成长方形，长=底，宽=高，所以 S = a × h。'; }
+    },
+    {
+      id: 'B6', section: '二、判断题（每题 10 分）', kp: 'KP4', type: 'tf',
+      stem: '判断：等底等高的两个三角形，它们的面积一定相等。',
+      svg: null, answer: 'T',
+      diagnose() { return '这句话完全正确（✓）！因为底和高都相等，按 底×高÷2 算出的面积必然一样大。'; }
+    },
+    {
+      id: 'B7', section: '三、选择题（每题 10 分）', kp: 'KP2', type: 'choice', scratch: true,
+      stem: '一个直角三角形的两条直角边分别是 4 cm 和 5 cm，它的面积是（ ）。',
+      svg: null,
+      options: [
+        { k: 'A', label: 'A. 10 cm²' }, { k: 'B', label: 'B. 20 cm²' },
+        { k: 'C', label: 'C. 9 cm²' }, { k: 'D', label: 'D. 18 cm²' }
+      ],
+      answer: 'A',
+      diagnose(v) {
+        if (v === 'B') return '直角边 4 × 5 = 20 后，三角形别忘“÷ 2”哦！正确是 10 cm²，选 A。';
+        return '两条直角边互为底和高：4 × 5 ÷ 2 = 10 cm²，选 A。';
+      }
+    },
+    {
+      id: 'B8', section: '三、选择题（每题 10 分）', kp: 'KP4', type: 'choice',
+      stem: '一个平行四边形的面积是 20 cm²，与它等底等高的三角形面积是（ ）。',
+      svg: null,
+      options: [
+        { k: 'A', label: 'A. 40 cm²' }, { k: 'B', label: 'B. 20 cm²' },
+        { k: 'C', label: 'C. 10 cm²' }, { k: 'D', label: 'D. 5 cm²' }
+      ],
+      answer: 'C',
+      diagnose() { return '等底等高时，三角形面积正好是平行四边形的一半：20 ÷ 2 = 10 cm²，选 C。'; }
+    },
+    {
+      id: 'B9', section: '四、分步解决问题（每题 10 分 · 拆步轻松算）', kp: 'KP5', type: 'steps', scratch: true,
+      stem: '如图，一块草坪由左边（长 5 m、宽 4 m）和右边（长 3 m、宽 2 m）两个长方形拼成，请分步求总面积：',
+      svg: 'b_l_5_4_3_2',
+      steps: [
+        { key: 's1', label: '① 左边长方形面积 =', unit: 'm²', expected: 20 },
+        { key: 's2', label: '② 右边长方形面积 =', unit: 'm²', expected: 6 },
+        { key: 'final', label: '③ 草坪总面积 =', unit: 'm²', expected: 26 }
+      ],
+      answer: 26,
+      diagnose() { return '分割相加：左边 5×4 = 20 m²，右边 3×2 = 6 m²，总面积 = 20 + 6 = 26 m²。'; }
+    },
+    {
+      id: 'B10', section: '四、分步解决问题（每题 10 分 · 拆步轻松算）', kp: 'KP3', type: 'steps', scratch: true,
+      stem: '一块梯形麦田，上底是 6 m，下底是 10 m，高是 5 m，请分步求出麦田的面积：',
+      svg: null,
+      steps: [
+        { key: 's1', label: '① 先算 上底 + 下底 =', unit: 'm', expected: 16 },
+        { key: 'final', label: '② 麦田面积 =', unit: 'm²', expected: 40 }
+      ],
+      answer: 40,
+      diagnose(v, sv) {
+        if (parseFloat(sv.s1) === 16 && v === 80) return '第 ① 步 6+10=16 算得很棒！第 ② 步 16×5=80 后别忘梯形要“÷ 2”，等于 40 m²！';
+        return '先算上底+下底 = 6+10 = 16 m，面积 = 16 × 5 ÷ 2 = 40 m²。';
+      }
+    }
+  ],
 
   preTest: [
     {
@@ -983,8 +1149,10 @@ const UNIT_DATA = {
 // =========================================================================
 // STATE (localStorage persisted)
 // =========================================================================
-const STORE_KEY = 'math_u6_stylus_v2';
+const STORE_KEY = 'math_u6_stylus_v25';
 let state = {
+  tier: 'basic', // 'basic' | 'standard'
+  tierBest: { basic: null, standard: null },
   preAnswers: {},
   preSubmitted: false,
   weakKps: [],
@@ -1000,7 +1168,58 @@ let state = {
 try {
   const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
   state = { ...state, ...saved };
+  if (!state.tierBest) state.tierBest = { basic: null, standard: null };
 } catch (_) {}
+
+function getActivePreTest() {
+  return state.tier === 'basic' ? UNIT_DATA.preTestBasic : UNIT_DATA.preTest;
+}
+
+function updateTierUI() {
+  const isB = state.tier === 'basic';
+  document.getElementById('tier-btn-basic').classList.toggle('active', isB);
+  document.getElementById('tier-btn-standard').classList.toggle('active', !isB);
+  const bBest = state.tierBest.basic;
+  const sBest = state.tierBest.standard;
+  const bEl = document.getElementById('tier-badge-basic');
+  const sEl = document.getElementById('tier-badge-standard');
+  bEl.textContent = bBest !== null ? `✓ 最高 ${bBest}分` : (isB ? '当前选中' : '去热身');
+  bEl.className = 'tag ' + (bBest !== null ? 'ok' : (isB ? 'blue' : ''));
+  sEl.textContent = sBest !== null ? `✓ 最高 ${sBest}分` : (!isB ? '当前选中' : '待挑战');
+  sEl.className = 'tag ' + (sBest !== null ? 'ok' : (!isB ? 'blue' : ''));
+
+  document.getElementById('paper-title').textContent = isB
+    ? '📝 第六单元《多边形的面积》基础巩固卷（共 10 题 · 满分 100 分）'
+    : '📝 第六单元《多边形的面积》校内标准卷（共 10 题 · 满分 100 分）';
+  document.getElementById('paper-desc').textContent = isB
+    ? '覆盖全部 6 个核心考点，侧重公式理解与正向练习，帮孩子稳稳建立信心！每题下方均可展开随题演草纸。'
+    : '对标校内常规单元卷，包含斜边干扰、反求高、单位换算与靠墙篱笆等高频易错坑，精准排雷！';
+}
+
+function switchTier(nextTier) {
+  if (state.tier === nextTier) return;
+  closeNumpad();
+  const answeredCnt = getActivePreTest().filter(q => isQuestionAnswered(q, state.preAnswers[q.id])).length;
+  if (answeredCnt > 0 && !state.preSubmitted && !confirm('当前试卷还有未交卷的作答，切换难度档位会重置当前作答，确定切换吗？')) {
+    return;
+  }
+  state.tier = nextTier;
+  state.preAnswers = {};
+  state.preSubmitted = false;
+  state.weakKps = [];
+  state.wrongDetails = [];
+  state.score = 0;
+  state.postAnswers = {};
+  state.postSubmitted = false;
+  state.fixedKps = [];
+  state.showAllLessons = false;
+  saveState();
+  document.getElementById('tab-1').classList.remove('done');
+  document.getElementById('tab-4').classList.remove('done');
+  updateTierUI();
+  renderPreTest();
+  jumpStage(1);
+}
 
 function saveState() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
@@ -1173,7 +1392,9 @@ function exportPadWhiteDataURL(padKey) {
 }
 
 function findQuestionById(prefix, qid) {
-  if (prefix === 'pre') return UNIT_DATA.preTest.find(x => x.id === qid);
+  if (prefix === 'pre') {
+    return UNIT_DATA.preTestBasic.find(x => x.id === qid) || UNIT_DATA.preTest.find(x => x.id === qid);
+  }
   for (const arr of Object.values(UNIT_DATA.postTestBank)) {
     const f = arr.find(x => x.id === qid);
     if (f) return f;
@@ -1668,7 +1889,7 @@ function renderPreTest() {
   Object.keys(padInstances).forEach(k => { if (k.startsWith('pre_')) delete padInstances[k]; });
   const wrap = document.getElementById('pretest-container');
   let lastSec = '', html = '';
-  UNIT_DATA.preTest.forEach((q, i) => {
+  getActivePreTest().forEach((q, i) => {
     if (q.section !== lastSec) {
       lastSec = q.section;
       html += `<div class="sec-title">${q.section}</div>`;
@@ -1676,6 +1897,7 @@ function renderPreTest() {
     html += renderQuestionCard(q, i, state.preAnswers, 'pre', 'setPreChoice');
   });
   wrap.innerHTML = html;
+  updateTierUI();
   updateAnsweredCount();
 }
 
@@ -1697,8 +1919,9 @@ function isQuestionAnswered(q, raw) {
 }
 
 function updateAnsweredCount() {
-  const cnt = UNIT_DATA.preTest.filter(q => isQuestionAnswered(q, state.preAnswers[q.id])).length;
-  document.getElementById('answered-count').textContent = `已答 ${cnt} / ${UNIT_DATA.preTest.length}`;
+  const activeQs = getActivePreTest();
+  const cnt = activeQs.filter(q => isQuestionAnswered(q, state.preAnswers[q.id])).length;
+  document.getElementById('answered-count').textContent = `已答 ${cnt} / ${activeQs.length}`;
 }
 
 function isCorrect(q, raw) {
@@ -1713,14 +1936,15 @@ function isCorrect(q, raw) {
 
 function submitPreTest() {
   closeNumpad();
-  const unanswered = UNIT_DATA.preTest.filter(q => !isQuestionAnswered(q, state.preAnswers[q.id]));
+  const activeQs = getActivePreTest();
+  const unanswered = activeQs.filter(q => !isQuestionAnswered(q, state.preAnswers[q.id]));
   if (unanswered.length > 0 && !confirm(`还有 ${unanswered.length} 题未填写最终答案，确定直接交卷诊断吗？`)) {
     return;
   }
   let score = 0;
   const weakSet = new Set();
   const wrongDetails = [];
-  UNIT_DATA.preTest.forEach((q, i) => {
+  activeQs.forEach((q, i) => {
     const raw = state.preAnswers[q.id];
     if (isCorrect(q, raw)) {
       score += 10;
@@ -1745,6 +1969,8 @@ function submitPreTest() {
   });
   state.preSubmitted = true;
   state.score = score;
+  const prevBest = state.tierBest[state.tier];
+  state.tierBest[state.tier] = prevBest === null ? score : Math.max(prevBest, score);
   state.weakKps = Array.from(weakSet);
   state.wrongDetails = wrongDetails;
   state.postAnswers = {};
@@ -1752,31 +1978,37 @@ function submitPreTest() {
   state.fixedKps = [];
   state.showAllLessons = state.weakKps.length === 0;
   saveState();
+  updateTierUI();
   document.getElementById('tab-1').classList.add('done');
   jumpStage(2);
 }
 
 function fillDemoErrors() {
-  state.preAnswers = {
-    Q1: '48',
-    Q2: '3',
-    Q3: '100',
-    Q4: 'F',
-    Q5: 'T',
-    Q6: 'A',
-    Q7: 'B',
-    Q8: 'D',
-    Q9: { s1: '40', s2: '24', final: '64' },
-    Q10: { s1: '36', final: '180' }
-  };
+  if (state.tier === 'basic') {
+    state.preAnswers = {
+      B1: '28', B2: '60', B3: '40', B4: '14', B5: 'T',
+      B6: 'T', B7: 'A', B8: 'C',
+      B9: { s1: '20', s2: '6', final: '26' },
+      B10: { s1: '16', final: '40' }
+    };
+  } else {
+    state.preAnswers = {
+      Q1: '48', Q2: '3', Q3: '100', Q4: 'F', Q5: 'T',
+      Q6: 'A', Q7: 'B', Q8: 'D',
+      Q9: { s1: '40', s2: '24', final: '64' },
+      Q10: { s1: '36', final: '180' }
+    };
+  }
   saveState();
   renderPreTest();
   submitPreTest();
 }
 
 function resetAll() {
-  if (!confirm('确定清空作答、演草笔迹和诊断进度，重新开始吗？')) return;
-  state = { preAnswers: {}, preSubmitted: false, weakKps: [], wrongDetails: [], score: 0, postAnswers: {}, postSubmitted: false, fixedKps: [], showAllLessons: false, scratches: {}, aiReviews: {} };
+  if (!confirm('确定清空当前档位的作答、演草笔迹和诊断进度，重新开始吗？')) return;
+  const keepTier = state.tier;
+  const keepBest = state.tierBest;
+  state = { tier: keepTier, tierBest: keepBest, preAnswers: {}, preSubmitted: false, weakKps: [], wrongDetails: [], score: 0, postAnswers: {}, postSubmitted: false, fixedKps: [], showAllLessons: false, scratches: {}, aiReviews: {} };
   saveState();
   document.getElementById('tab-1').classList.remove('done');
   renderPreTest();
@@ -1835,16 +2067,23 @@ function renderDiagnosis() {
       </div>`;
     }).join('');
 
+  const tierLabel = state.tier === 'basic' ? '🌱 基础巩固卷' : '🎯 校内标准卷';
+  const upgradeBtn = state.tier === 'basic'
+    ? `<button class="primary-btn" style="background:linear-gradient(135deg,#16A34A,#15803D);" onclick="switchTier('standard')">🚀 信心满满！挑战「校内标准卷」</button>`
+    : '';
   box.innerHTML = `
     <div class="score-hero">
       <div>
-        <div style="font-size:13px;color:#93C5FD;font-weight:700;">第六单元《多边形的面积》体检结果</div>
+        <div style="font-size:13px;color:#93C5FD;font-weight:700;">第六单元《多边形的面积》· ${tierLabel} 体检结果</div>
         <div class="score-big">${state.score} <span style="font-size:18px;color:#E2E8F0;">/ 100 分</span></div>
         <div class="score-sub">${cheer}</div>
       </div>
-      <button class="primary-btn" style="background:#FDE047;color:#0F172A;" onclick="jumpStage(3)">
-        📺 下一步：看动画 + B站名师讲解 (${weakCnt || '全部'})
-      </button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="primary-btn" style="background:#FDE047;color:#0F172A;" onclick="jumpStage(3)">
+          📺 下一步：看动画 + B站名师讲解 (${weakCnt || '全部'})
+        </button>
+        ${state.score >= 80 ? upgradeBtn : ''}
+      </div>
     </div>
     <div class="sec-title">📡 本单元 6 大考点体检雷达</div>
     <div class="kp-radar">${radarHtml}</div>
@@ -2122,12 +2361,18 @@ function showPostFeedback() {
   const sum = document.getElementById('posttest-summary');
   const allPassed = rightCnt === qs.length;
   if (allPassed) document.getElementById('tab-4').classList.add('done');
+  const nextTierBtn = (allPassed && state.tier === 'basic')
+    ? `<button class="primary-btn" style="background:#FDE047;color:#0F172A;" onclick="switchTier('standard')">🚀 基础通关！挑战「校内标准卷」</button>`
+    : '';
   sum.innerHTML = `<div class="score-hero" style="margin-top:16px;background:${allPassed ? 'linear-gradient(135deg,#15803D,#16A34A)' : 'linear-gradient(135deg,#B45309,#D97706)'};">
     <div>
-      <div style="font-size:22px;font-weight:900;">${allPassed ? '🎉 恭喜！本单元全部薄弱缺口已修补通关！' : `本次后测答对 ${rightCnt} / ${qs.length} 题，已修补 ${state.fixedKps.length} 个考点`}</div>
-      <div class="score-sub">${allPassed ? '可以回「② 错题诊断报告」看全部变绿的体检雷达啦！' : '看看上面标红的错题提示，改完再点一次「提交后测」即可过关！'}</div>
+      <div style="font-size:22px;font-weight:900;">${allPassed ? '🎉 恭喜！本轮全部薄弱缺口已修补通关！' : `本次后测答对 ${rightCnt} / ${qs.length} 题，已修补 ${state.fixedKps.length} 个考点`}</div>
+      <div class="score-sub">${allPassed ? (state.tier === 'basic' ? '基础打牢啦！可以点右边按钮升级挑战「校内标准卷」哦！' : '可以回「② 错题诊断报告」看全部变绿的体检雷达啦！') : '看看上面标红的错题提示，改完再点一次「提交后测」即可过关！'}</div>
     </div>
-    <button class="primary-btn" style="background:#fff;color:#0F172A;" onclick="jumpStage(2)">📡 查看最新体检雷达</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      ${nextTierBtn}
+      <button class="primary-btn" style="background:#fff;color:#0F172A;" onclick="jumpStage(2)">📡 查看最新体检雷达</button>
+    </div>
   </div>`;
 }
 
