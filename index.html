@@ -377,7 +377,7 @@
   <div class="topbar-inner">
     <div class="brand">
       <h1>📐 五上数学 · 第六单元《多边形的面积》闭环通关</h1>
-      <p>iPad 第三方电容笔专属优化 ｜ 内置数字键盘 + 随题演草纸留存 + B站防分心精讲视频</p>
+      <p>v2.3 · iPad 第三方电容笔专属优化 ｜ 内置数字键盘 + 随题演草纸留存 + B站防分心精讲视频</p>
     </div>
     <div class="top-actions">
       <button class="top-btn" onclick="jumpStage(3)">📺 视频与 Tips</button>
@@ -1261,7 +1261,7 @@ async function aiRecognizePad(prefix, qid) {
   try {
     const raw = await callDeepSeekVision(dataUrl, prompt, true);
     const parsed = parseModelJSON(raw) || fallbackExtractFromProse(raw, q);
-    if (!parsed) throw new Error('模型未返回有效文本（原始返回为空），请重试一次');
+    if (!parsed) throw new Error(`模型返回为空或无法读取（原文前60字：${String(raw || '空').slice(0, 60)}）`);
 
     // Save white-bg image & AI review for Stage 2 diagnosis (without spoiling answer during exam!)
     state.scratches[padKey] = dataUrl;
