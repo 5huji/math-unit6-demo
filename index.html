@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="数学闭环手账">
+<title>五上数学 · 第六单元《多边形的面积》iPad 电容笔闭环版</title>
+<link rel="manifest" href="./manifest.json">
+<style>
+  :root {
+    --bg: #F4F7FC;
+    --card: #FFFFFF;
+    --ink: #1E293B;
+    --muted: #64748B;
+    --primary: #2563EB;
+    --primary-soft: #EFF6FF;
+    --accent: #7C3AED;
+    --ok: #16A34A;
+    --ok-bg: #F0FDF4;
+    --warn: #D97706;
+    --warn-bg: #FFFBEB;
+    --err: #DC2626;
+    --err-bg: #FEF2F2;
+    --border: #E2E8F0;
+    --radius: 18px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+    padding-bottom: 110px;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  button:active { transform: scale(0.97); }
+
+  /* Header */
+  .topbar {
+    background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 52%, #4F46E5 100%);
+    color: #fff;
+    padding: calc(env(safe-area-inset-top, 10px) + 12px) 18px 16px;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.22);
+    position: sticky; top: 0; z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 980px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand h1 { margin: 0; font-size: clamp(18px, 2.4vw, 23px); font-weight: 800; }
+  .brand p { margin: 3px 0 0; font-size: 12.5px; color: #DBEAFE; }
+  .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .top-btn {
+    padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+  }
+  .top-btn.gold { background: #FDE047; color: #1E293B; border-color: #FACC15; }
+
+  .container { max-width: 980px; margin: 0 auto; padding: 16px 14px 30px; }
+
+  /* Stepper */
+  .stepper {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    background: #E2E8F0; padding: 5px; border-radius: 16px; margin-bottom: 16px;
+  }
+  .step-tab {
+    padding: 10px 6px; border-radius: 12px; font-size: clamp(12px, 1.7vw, 14px); font-weight: 800;
+    color: #475569; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    transition: all 0.16s;
+  }
+  .step-tab small { font-size: 11px; font-weight: 600; opacity: 0.8; }
+  .step-tab.active { background: #fff; color: var(--primary); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+  .step-tab.done { color: var(--ok); }
+  .step-tab.locked { opacity: 0.5; }
+
+  .stage { display: none; }
+  .stage.active { display: block; }
+
+  /* Banners & Tags */
+  .paper-banner {
+    background: #fff; border: 2px solid #DBEAFE; border-radius: var(--radius);
+    padding: 16px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .paper-banner h2 { margin: 0; font-size: 19px; color: #0F172A; }
+  .paper-banner p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .paper-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: #F1F5F9; color: #334155;
+  }
+  .tag.blue { background: var(--primary-soft); color: var(--primary); }
+  .tag.ok { background: var(--ok-bg); color: var(--ok); }
+  .tag.warn { background: var(--warn-bg); color: var(--warn); }
+  .tag.err { background: var(--err-bg); color: var(--err); }
+
+  /* Question Cards */
+  .sec-title {
+    font-size: 16px; font-weight: 800; color: #0F172A;
+    margin: 18px 0 10px; padding-left: 10px; border-left: 4px solid var(--primary);
+  }
+  .q-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .q-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px;
+  }
+  .q-stem { font-size: 15.5px; font-weight: 700; color: #0F172A; flex: 1; }
+  .q-num {
+    display: inline-block; background: var(--primary); color: #fff;
+    padding: 1px 8px; border-radius: 7px; font-size: 13px; margin-right: 6px;
+  }
+  .q-body { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .q-svg-wrap {
+    background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px;
+    padding: 10px; flex: 0 0 auto; max-width: 100%;
+  }
+  .q-input-area { flex: 1; min-width: 230px; display: flex; flex-direction: column; gap: 10px; }
+
+  /* Stylus-Friendly Tap Answer Box (No giant iOS keyboard!) */
+  .num-step-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: #F8FAFC; padding: 8px 12px; border-radius: 12px; border: 1px solid #E2E8F0;
+  }
+  .step-lbl { font-size: 13.5px; font-weight: 700; color: #334155; }
+  .stylus-box {
+    min-width: 108px; height: 46px; padding: 0 14px;
+    border-radius: 12px; border: 2px solid #CBD5E1; background: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800; color: #0F172A;
+    transition: all 0.14s;
+  }
+  .stylus-box.empty { color: #94A3B8; font-size: 14px; font-weight: 600; }
+  .stylus-box.focused {
+    border-color: var(--primary); background: var(--primary-soft);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  }
+  .unit-lbl { font-size: 14.5px; font-weight: 700; color: #475569; }
+
+  .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .choice-btn {
+    padding: 13px 14px; border-radius: 12px; border: 2px solid #E2E8F0;
+    background: #F8FAFC; font-size: 15px; font-weight: 700; color: #1E293B;
+    text-align: left; min-height: 48px;
+  }
+  .choice-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .tf-row { display: flex; gap: 10px; }
+  .tf-btn {
+    flex: 1; padding: 13px; border-radius: 12px; border: 2px solid #E2E8F0;
+    background: #F8FAFC; font-size: 15.5px; font-weight: 800; color: #334155; min-height: 48px;
+  }
+  .tf-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+  /* Per-Question Inline Stylus Scratchpad */
+  .q-tools-bar {
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed #E2E8F0;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .scratch-toggle-btn {
+    padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A;
+  }
+  .scratch-toggle-btn.has-ink { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
+  .inline-pad-wrap {
+    display: none; margin-top: 10px; background: #FFFDF5;
+    border: 2px solid #FDE68A; border-radius: 14px; padding: 10px;
+    user-select: none; -webkit-user-select: none;
+  }
+  .inline-pad-wrap.open { display: block; }
+  .pad-toolbar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
+  }
+  .pen-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pen-btn {
+    padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 800;
+    background: #F1F5F9; color: #334155; border: 1.5px solid #CBD5E1;
+  }
+  .pen-btn.active { background: #1E293B; color: #fff; border-color: #1E293B; }
+  .pen-btn.red.active { background: #E11D48; color: #fff; border-color: #E11D48; }
+  .inline-canvas {
+    width: 100%; height: 200px; border-radius: 10px; border: 1.5px dashed #CBD5E1;
+    background-color: #FFFDF7;
+    background-image: linear-gradient(to right, rgba(148,163,184,0.14) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(148,163,184,0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+    touch-action: none; display: block;
+  }
+
+  /* Custom Compact Stylus Number Pad (Fixed Bottom) */
+  .numpad-dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+    background: #0F172A; color: #fff;
+    padding: 10px 14px calc(env(safe-area-inset-bottom, 10px) + 10px);
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.35);
+    transform: translateY(110%); transition: transform 0.2s ease;
+  }
+  .numpad-dock.open { transform: translateY(0); }
+  .numpad-inner { max-width: 540px; margin: 0 auto; }
+  .numpad-bar {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 13px; color: #CBD5E1;
+  }
+  .numpad-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .np-key {
+    height: 46px; border-radius: 11px; background: #1E293B; color: #F8FAFC;
+    font-size: 20px; font-weight: 800; border: 1px solid #334155;
+  }
+  .np-key.op { background: #334155; font-size: 15px; }
+  .np-key.done { background: #2563EB; border-color: #3B82F6; font-size: 15px; grid-row: span 2; height: auto; }
+
+  .primary-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 14px 24px; border-radius: 15px; font-size: 15.5px; font-weight: 800;
+    background: linear-gradient(135deg, #2563EB, #4F46E5); color: #fff;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+  }
+  .secondary-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 11px 17px; border-radius: 13px; font-size: 14px; font-weight: 800;
+    background: #E2E8F0; color: #1E293B;
+  }
+  .submit-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 20px; padding: 16px 20px; background: #fff; border-radius: var(--radius);
+    border: 1.5px solid var(--border); box-shadow: var(--shadow);
+  }
+
+  /* Stage 2: Diagnosis */
+  .score-hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    color: #fff; border-radius: 20px; padding: 20px 24px; margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .score-big { font-size: 46px; font-weight: 900; color: #FDE047; line-height: 1; }
+  .score-sub { font-size: 14px; color: #CBD5E1; margin-top: 4px; }
+  .kp-radar {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-bottom: 18px;
+  }
+  .kp-pill-card {
+    background: #fff; border-radius: 15px; padding: 13px 15px;
+    border: 2px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .kp-pill-card.weak { border-color: #FCA5A5; background: #FFF5F5; }
+  .kp-pill-card.fixed { border-color: #86EFAC; background: #F0FDF4; }
+  .kp-pill-card.ok { border-color: #BBF7D0; background: #F8FFFA; }
+  .wrong-item {
+    background: #fff; border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    border: 1.5px solid #FECACA; box-shadow: var(--shadow);
+  }
+  .diag-box {
+    margin-top: 10px; padding: 11px 14px; border-radius: 12px;
+    background: #FFF7ED; border-left: 4px solid #F97316; font-size: 14px; color: #7C2D12;
+  }
+  .saved-scratch-box {
+    margin-top: 10px; padding: 10px; border-radius: 12px; background: #FFFDF7;
+    border: 1.5px dashed #F59E0B;
+  }
+  .saved-scratch-box img { max-width: 100%; max-height: 180px; display: block; border-radius: 8px; }
+
+  /* Stage 3: Lessons + Bilibili Embedded Video */
+  .tips-hero {
+    background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 100%);
+    border: 2px solid #C7D2FE; border-radius: 20px; padding: 18px 20px; margin-bottom: 18px;
+  }
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+  .tip-card { background: #fff; border-radius: 14px; padding: 14px 16px; border: 1px solid #E0E7FF; }
+  .tip-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--primary); }
+  .tip-card p { margin: 0; font-size: 13.5px; color: #334155; }
+
+  .lesson-card {
+    background: #fff; border-radius: 20px; padding: 18px 20px; margin-bottom: 16px;
+    border: 2px solid #DDD6FE; box-shadow: var(--shadow);
+  }
+  .lesson-card.weak-hl { border-color: #F59E0B; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.14); }
+  .demo-stage {
+    background: #F8FAFC; border: 1.5px dashed #CBD5E1; border-radius: 16px;
+    padding: 14px; margin: 12px 0; text-align: center;
+  }
+  .demo-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+  .demo-btn { padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 800; background: var(--primary); color: #fff; }
+  .demo-btn.alt { background: #EDE9FE; color: #5B21B6; }
+  .formula-box {
+    background: #FEFCE8; border: 1.5px solid #FDE047; border-radius: 12px;
+    padding: 10px 14px; font-size: 14px; font-weight: 700; color: #854D0E; margin-top: 10px;
+  }
+  .anim-piece { transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease; }
+
+  /* Bilibili Focus Video Box */
+  .bili-card {
+    margin-top: 14px; padding: 14px 16px; border-radius: 16px;
+    background: linear-gradient(135deg, #FFF1F6 0%, #FDF2F8 100%);
+    border: 1.5px solid #FBCFE8;
+  }
+  .bili-head {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  .bili-meta strong { font-size: 14.5px; color: #9D174D; display: block; }
+  .bili-meta span { font-size: 12px; color: #64748B; }
+  .bili-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .bili-play-btn {
+    padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    background: #FB7299; color: #fff; box-shadow: 0 3px 10px rgba(251, 114, 153, 0.3);
+  }
+  .bili-link {
+    padding: 8px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: #fff; color: #BE185D; border: 1px solid #F9A8D4; text-decoration: none;
+    display: inline-flex; align-items: center;
+  }
+  .bili-player-wrap {
+    display: none; margin-top: 12px; border-radius: 12px; overflow: hidden;
+    background: #000; position: relative; padding-top: 56.25%;
+  }
+  .bili-player-wrap.open { display: block; }
+  .bili-player-wrap iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+  }
+  .bili-offline-tip {
+    margin-top: 8px; font-size: 12.5px; color: #9D174D; font-weight: 600;
+  }
+
+  .pt-fb { margin-top: 10px; padding: 10px 13px; border-radius: 11px; font-size: 13.5px; font-weight: 700; }
+  .pt-fb.ok { background: var(--ok-bg); color: var(--ok); }
+  .pt-fb.err { background: var(--err-bg); color: var(--err); }
+
+  /* DeepSeek AI Recognition & Parent Settings Modal */
+  .ai-btn {
+    padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    background: linear-gradient(135deg, #6366F1, #8B5CF6); color: #fff;
+    box-shadow: 0 3px 10px rgba(99, 102, 241, 0.28);
+  }
+  .ai-btn:disabled { opacity: 0.55; cursor: wait; }
+  .ai-status-note {
+    margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; display: none;
+  }
+  .ai-status-note.show { display: block; }
+  .ai-status-note.err { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+  .ai-diag-card {
+    margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+    background: linear-gradient(135deg, #EEF2FF, #F5F3FF);
+    border-left: 4px solid #6366F1; font-size: 13.5px; color: #1E1B4B;
+  }
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56);
+    z-index: 100; padding: 18px; align-items: center; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; width: 100%; max-width: 520px; border-radius: 22px;
+    padding: 22px 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+  }
+  .modal-card h3 { margin: 0 0 6px; font-size: 19px; color: #0F172A; }
+  .field-group { margin: 12px 0; }
+  .field-group label { display: block; font-size: 13px; font-weight: 800; color: #334155; margin-bottom: 5px; }
+  .field-group input {
+    width: 100%; padding: 11px 13px; border-radius: 11px; border: 1.5px solid #CBD5E1;
+    font-size: 14px; outline: none; color: #0F172A; background: #F8FAFC;
+  }
+  .field-group input:focus { border-color: var(--primary); background: #fff; }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .cfg-badge-on { background: #22C55E !important; color: #fff !important; border-color: #16A34A !important; }
+
+  @media (max-width: 640px) {
+    .stepper { grid-template-columns: repeat(2, 1fr); }
+    .choice-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>📐 五上数学 · 第六单元《多边形的面积》闭环通关</h1>
+      <p>iPad 第三方电容笔专属优化 ｜ 内置数字键盘 + 随题演草纸留存 + B站防分心精讲视频</p>
+    </div>
+    <div class="top-actions">
+      <button class="top-btn" onclick="jumpStage(3)">📺 视频与 Tips</button>
+      <button class="top-btn" id="parent-cfg-btn" onclick="openParentModal()">⚙️ 家长设置 (DeepSeek)</button>
+      <button class="top-btn gold" onclick="fillDemoErrors()">⚡ 试玩：模拟一份错卷</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="stepper">
+    <button class="step-tab active" id="tab-1" onclick="jumpStage(1)">
+      <span>① 单元微试卷</span><small>电容笔类纸作答</small>
+    </button>
+    <button class="step-tab locked" id="tab-2" onclick="jumpStage(2)">
+      <span>② 错题诊断报告</span><small>错因+草稿回看</small>
+    </button>
+    <button class="step-tab" id="tab-3" onclick="jumpStage(3)">
+      <span>③ 精讲动画 & B站课</span><small>图文+视频双讲</small>
+    </button>
+    <button class="step-tab locked" id="tab-4" onclick="jumpStage(4)">
+      <span>④ 变式后测通关</span><small>确认真正掌握</small>
+    </button>
+  </nav>
+
+  <!-- STAGE 1 -->
+  <section class="stage active" id="stage-1">
+    <div class="paper-banner">
+      <div>
+        <h2>📝 第六单元《多边形的面积》体检卷（共 10 题 · 满分 100 分）</h2>
+        <p>用电容笔点答题格会弹出<strong>底部防遮挡数字盘</strong>；每道计算/应用题下方都可展开<strong>随题演草纸</strong>，笔迹会自动保存到错题报告里！</p>
+      </div>
+      <div class="paper-meta">
+        <span class="tag blue" id="answered-count">已答 0 / 10</span>
+        <span class="tag ok">🖊️ 适配第三方电容笔</span>
+      </div>
+    </div>
+
+    <div id="pretest-container"></div>
+
+    <div class="submit-bar">
+      <div style="font-size:13.5px; color:var(--muted); font-weight:600;">
+        💡 应用题按步骤填小格，错在哪一步系统都能精准告诉你。
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="secondary-btn" onclick="resetAll()">🔄 清空重做</button>
+        <button class="primary-btn" onclick="submitPreTest()">📊 交卷，生成错题体检报告</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 2 -->
+  <section class="stage" id="stage-2">
+    <div id="diagnosis-content"></div>
+  </section>
+
+  <!-- STAGE 3 -->
+  <section class="stage" id="stage-3">
+    <div class="tips-hero" id="unit-tips-box"></div>
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin:14px 0 10px;">
+      <h2 style="margin:0; font-size:18px;" id="lesson-section-title">🎯 针对性靶向精讲（图文 + 动画 + B站名师课）</h2>
+      <button class="secondary-btn" id="toggle-all-lessons-btn" onclick="toggleShowAllLessons()">展开全部 6 个考点</button>
+    </div>
+    <div id="lessons-container"></div>
+    <div class="submit-bar" id="to-posttest-bar">
+      <div style="font-size:14px; font-weight:700; color:#0F172A;">看完图文、动画和 B 站名师课了吗？来做变式题检验是否掌握！</div>
+      <button class="primary-btn" onclick="startPostTest()">🚀 进入第 ④ 步：变式后测通关</button>
+    </div>
+  </section>
+
+  <!-- STAGE 4 -->
+  <section class="stage" id="stage-4">
+    <div id="posttest-content"></div>
+  </section>
+</main>
+
+<!-- Parent Settings Modal (Local-only DeepSeek API Config) -->
+<div class="modal-backdrop" id="parent-modal" onclick="if(event.target===this) closeParentModal()">
+  <div class="modal-card">
+    <h3>⚙️ 家长设置 · DeepSeek AI 手写识图批改</h3>
+    <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">
+      配置后，孩子在每道题演草纸用电容笔写完算式，点「🤖 AI 识别手写」即可自动看图识字、填入答案并在错题报告中深度诊断错因。
+    </p>
+    <div class="field-group">
+      <label for="ds-key-input">DeepSeek API Key（仅保存在本机浏览器，绝不上传）</label>
+      <input type="password" id="ds-key-input" placeholder="粘贴您的 sk-xxxxxxxxxxxxxxxx" autocomplete="off">
+    </div>
+    <div class="field-group">
+      <label for="ds-model-input">视觉多模态模型名（官方推荐 deepseek-flash）</label>
+      <input type="text" id="ds-model-input" value="deepseek-flash">
+    </div>
+    <div class="field-group">
+      <label for="ds-url-input">API 接口地址（官方默认，支持网页直连）</label>
+      <input type="text" id="ds-url-input" value="https://api.deepseek.com/chat/completions">
+    </div>
+    <div class="ai-status-note" id="ds-test-msg"></div>
+    <div class="modal-actions">
+      <button class="primary-btn" style="padding:10px 18px;font-size:14px;" onclick="saveParentConfig()">💾 保存到本机</button>
+      <button class="secondary-btn" style="padding:10px 14px;" onclick="testDeepSeekConn()">🔌 测试连通性</button>
+      <button class="secondary-btn" style="padding:10px 14px;color:var(--err);" onclick="clearParentConfig()">🗑️ 清除 Key</button>
+      <button class="secondary-btn" style="padding:10px 14px;margin-left:auto;" onclick="closeParentModal()">关闭</button>
+    </div>
+    <p style="margin:12px 0 0;font-size:12px;color:var(--muted);">
+      🔒 安全提示：API Key 仅存在当前 iPad/电脑的 <code>localStorage</code> 中，不会写入网页源码或 GitHub 仓库；断网或未填 Key 时，所有数字盘与离线功能照常使用。
+    </p>
+  </div>
+</div>
+
+<!-- Built-in Compact Stylus Number Pad (Never triggers giant iOS soft keyboard) -->
+<div class="numpad-dock" id="numpad-dock">
+  <div class="numpad-inner">
+    <div class="numpad-bar">
+      <span id="numpad-label">正在填写答案</span>
+      <button style="color:#FDE047;font-weight:800;font-size:13px;" onclick="closeNumpad()">收起键盘 ▾</button>
+    </div>
+    <div class="numpad-grid">
+      <button class="np-key" onclick="npTap('1')">1</button>
+      <button class="np-key" onclick="npTap('2')">2</button>
+      <button class="np-key" onclick="npTap('3')">3</button>
+      <button class="np-key op" onclick="npBack()">⌫ 退格</button>
+      <button class="np-key" onclick="npTap('4')">4</button>
+      <button class="np-key" onclick="npTap('5')">5</button>
+      <button class="np-key" onclick="npTap('6')">6</button>
+      <button class="np-key op" onclick="npClear()">清空</button>
+      <button class="np-key" onclick="npTap('7')">7</button>
+      <button class="np-key" onclick="npTap('8')">8</button>
+      <button class="np-key" onclick="npTap('9')">9</button>
+      <button class="np-key done" onclick="closeNumpad()">✓<br>填好了</button>
+      <button class="np-key" onclick="npTap('.')">.</button>
+      <button class="np-key" style="grid-column:span 2;" onclick="npTap('0')">0</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// REUSABLE UNIT DATA SCHEMA (人教版五年级数学上册 · 第六单元《多边形的面积》)
+// 已实测校验全部 6 个考点对应的 B 站高口碑同步精讲视频 BV / CID
+// =========================================================================
+const UNIT_DATA = {
+  id: 'math_g5u1_unit6_v2',
+  title: '第六单元：多边形的面积',
+  tips: {
+    what: '这一单元只学一个核心“转化魔法”：把没学过的平行四边形、三角形、梯形和组合图形，通过剪一剪、拼一拼、补一补，变成早就学过的长方形，从而推导出所有面积公式。',
+    why: '生活中房屋装修算地板、菜地围篱笆、包装盒剪纸、算草坪面积，几乎都不是规整长方形。掌握“把未知转化成已知”，初中几何和高中函数都在用这个思路！',
+    strategy: '万能解题 3 步法：① 先查单位（m/dm/cm 不一致马上换算）；② 找垂直对应（认准直角符号 ∟，绝不拿斜边当高）；③ 查是否 ÷2（平行四边形不除 2；三角形和梯形必 ÷2；已知面积反求底或高，第一步一定先 ×2！）。'
+  },
+  kps: {
+    KP1: {
+      id: 'KP1',
+      name: '平行四边形面积与“对应底和高”',
+      formula: 'S = a × h（底 × 对应的高）',
+      pitfall: '高必须与底垂直（认准直角符号 ∟），绝不能用“底 × 斜边”！拉动长方形木框变平行四边形时：周长不变，面积变小。',
+      tipSteps: [
+        '沿高剪下左边的直角三角形，向右平移拼成长方形，长=底，宽=高。',
+        '如果图里给了两条邻边（如底 8、斜边 6）和一条高 5，一定要看直角符号 ∟ 落在哪条底上！',
+        '反求高：h = S ÷ a（平行四边形不用 ×2）。'
+      ],
+      video: {
+        bvid: 'BV14z4y1X7Bi', cid: '208895694',
+        title: '小学数学五年级上册第六章第1课：平行四边形的面积',
+        up: '易慧课堂', dur: '12:04', views: '2.7万次播放',
+        searchKw: '人教版 五年级上册 平行四边形的面积 微课'
+      }
+    },
+    KP2: {
+      id: 'KP2',
+      name: '三角形面积与反求底/高',
+      formula: 'S = a × h ÷ 2 ｜ 反求高：h = 2S ÷ a',
+      pitfall: '五年级丢分王：算面积忘 ÷2，或者已知面积反求底/高时忘记第一步先 ×2！直角三角形用两条直角边相乘 ÷2，别拿最长的斜边乱乘。',
+      tipSteps: [
+        '两个完全一样的三角形拼成一个平行四边形，所以 1 个三角形面积正好是一半（÷2）。',
+        '见到“已知三角形面积，求底或高”，脑子里立刻响警报：先 ×2 还原成平行四边形，再 ÷ 已知边！',
+        '直角三角形的三条边里，最长的那条是斜边，另外两条短边互为底和高。'
+      ],
+      video: {
+        bvid: 'BV1ra4y1Y7kj', cid: '208896739',
+        title: '小学数学五年级上册第六章第2课：三角形的面积',
+        up: '易慧课堂', dur: '10:34', views: '2.9万次播放',
+        searchKw: '人教版 五年级上册 三角形的面积 微课'
+      }
+    },
+    KP3: {
+      id: 'KP3',
+      name: '梯形面积与“靠墙篱笆”整体代换',
+      formula: 'S = (a + b) × h ÷ 2',
+      pitfall: '必须先把“上底 + 下底”加起来再乘高、再 ÷2；遇到靠墙篱笆题，不用分别算上底和下底，直接用“篱笆总长 − 高”就是(上底+下底)！',
+      tipSteps: [
+        '两个完全一样的梯形一正一反拼成平行四边形，底 = 上底 + 下底，高不变，再 ÷2。',
+        '靠墙围菜地：篱笆只围了 3 条边（上底、下底、高），所以 上底+下底 = 篱笆总长 − 高。',
+        '堆木头总根数也可以套梯形公式：(顶层 + 底层) × 层数 ÷ 2。'
+      ],
+      video: {
+        bvid: 'BV1wP4y1s7KP', cid: '393310973',
+        title: '人教版五年级上册：梯形的面积精讲',
+        up: '爱拼才会赢冲冲冲', dur: '09:47', views: '4651次播放',
+        searchKw: '人教版 五年级上册 梯形的面积 微课'
+      }
+    },
+    KP4: {
+      id: 'KP4',
+      name: '等底等高与图形面积关系',
+      formula: '等底等高 ⇒ 面积相等；三角形 = 等底等高平行四边形 ÷ 2',
+      pitfall: '判断题高频坑：① 说“三角形面积是平行四边形一半”漏掉“等底等高”必错；② 说“面积相等的两个三角形一定能拼成平行四边形”也错（必须形状大小完全一样）。',
+      tipSteps: [
+        '两条平行线之间的距离处处相等，所以在平行线间画同底的三角形，不管顶点移到哪，高都不变，面积全相等！',
+        '看到图形关系判断题，先找两个关键词：“等底等高”和“完全一样”。'
+      ],
+      video: {
+        bvid: 'BV1KU4y1Q7fg', cid: '757502131',
+        title: '五年级：等底等高的两个三角形，面积相等',
+        up: '小学数学袁老师', dur: '02:06', views: '2732次播放',
+        searchKw: '五年级 等底等高 三角形 面积 关系'
+      }
+    },
+    KP5: {
+      id: 'KP5',
+      name: '组合图形的面积（分割法 & 添补法）',
+      formula: '分割相加（拆成几块）或 添补相减（补大再减空白）',
+      pitfall: '拆图形时一定标清每条隐含边长（如总长减去已知段），拆出的三角形千万别忘 ÷2！',
+      tipSteps: [
+        '方法一【分割法】：画一条虚线，把不规则图切成“长方形 + 三角形”或“两个长方形”，分别算完相加。',
+        '方法二【添补法】：先把它补成一个完整大长方形，再减去多补出来的空白小块。'
+      ],
+      video: {
+        bvid: 'BV1954y1i7W7', cid: '208899265',
+        title: '小学数学五年级上册第六章第4课：组合图形的面积',
+        up: '易慧课堂', dur: '11:21', views: '3.3万次播放',
+        searchKw: '人教版 五年级上册 组合图形的面积 微课'
+      }
+    },
+    KP6: {
+      id: 'KP6',
+      name: '单位统一陷阱 & 不规则图形估算',
+      formula: '1 m = 10 dm = 100 cm ｜ 估算面积 ≈ 满格数 + 不满一格数 ÷ 2',
+      pitfall: '看到题里同时出现 m 和 cm，先停笔圈出单位！先把单位化成和问题一致再列式。数方格时半格别忘 ÷2。',
+      tipSteps: [
+        '做面积题第一眼扫单位：底是 2 m、高是 50 cm，如果问 m²，先把 50 cm 改写成 0.5 m。',
+        '数格子估树叶/池塘面积：先数满格，再把所有不满一格的统统按半格算（数量 ÷ 2），两者相加。'
+      ],
+      video: {
+        bvid: 'BV1rk4y1q7mL', cid: '208905331',
+        title: '小学数学五年级第六章第5课：不规则图形的面积',
+        up: '易慧课堂', dur: '11:25', views: '2.5万次播放',
+        searchKw: '人教版 五年级上册 不规则图形的面积 数方格'
+      }
+    }
+  },
+
+  svgs: {
+    para_8_6_5: `<svg viewBox="0 0 280 130" width="256" height="120">
+      <polygon points="55,22 205,22 170,104 20,104" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+      <line x1="55" y1="22" x2="55" y2="104" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,4"/>
+      <polyline points="55,92 67,92 67,104" fill="none" stroke="#E11D48" stroke-width="2"/>
+      <text x="86" y="122" font-size="14" font-weight="700" fill="#1E293B">底 8 cm</text>
+      <text x="63" y="68" font-size="13" font-weight="700" fill="#E11D48">高 5 cm</text>
+      <text x="198" y="68" font-size="13" font-weight="700" fill="#64748B">斜边 6 cm</text>
+    </svg>`,
+    tri_inv_24_8: `<svg viewBox="0 0 260 124" width="240" height="114">
+      <polygon points="125,22 225,98 35,98" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5"/>
+      <line x1="125" y1="22" x2="125" y2="98" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4"/>
+      <polyline points="125,87 136,87 136,98" fill="none" stroke="#2563EB" stroke-width="2"/>
+      <text x="131" y="78" font-size="13" font-weight="800" fill="#2563EB">高 ? cm</text>
+      <text x="106" y="116" font-size="14" font-weight="700" fill="#1E293B">底 8 cm</text>
+      <text x="12" y="28" font-size="13" font-weight="800" fill="#BE123C">面积 24 cm²</text>
+    </svg>`,
+    rt_tri_6_8_10: `<svg viewBox="0 0 240 125" width="220" height="115">
+      <polygon points="45,20 45,100 185,100" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/>
+      <polyline points="45,86 59,86 59,100" fill="none" stroke="#16A34A" stroke-width="2"/>
+      <text x="8" y="65" font-size="13" font-weight="700" fill="#15803D">6 cm</text>
+      <text x="98" y="118" font-size="13" font-weight="700" fill="#15803D">8 cm</text>
+      <text x="118" y="55" font-size="13" font-weight="700" fill="#64748B">10 cm</text>
+    </svg>`,
+    trap_4_8_5: `<svg viewBox="0 0 240 125" width="220" height="115">
+      <polygon points="75,24 155,24 205,100 35,100" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/>
+      <line x1="75" y1="24" x2="75" y2="100" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,4"/>
+      <polyline points="75,88 87,88 87,100" fill="none" stroke="#E11D48" stroke-width="2"/>
+      <text x="93" y="18" font-size="13" font-weight="700" fill="#5B21B6">上底 4 cm</text>
+      <text x="92" y="118" font-size="13" font-weight="700" fill="#5B21B6">下底 8 cm</text>
+      <text x="81" y="68" font-size="13" font-weight="700" fill="#E11D48">高 5 cm</text>
+    </svg>`,
+    parallel_3_tris: `<svg viewBox="0 0 270 120" width="250" height="112">
+      <line x1="12" y1="22" x2="258" y2="22" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="12" y1="98" x2="258" y2="98" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,4"/>
+      <polygon points="28,22 28,98 84,98" fill="rgba(37,99,235,0.16)" stroke="#2563EB" stroke-width="2"/>
+      <polygon points="135,22 106,98 162,98" fill="rgba(225,29,72,0.16)" stroke="#E11D48" stroke-width="2"/>
+      <polygon points="244,22 184,98 240,98" fill="rgba(22,163,74,0.16)" stroke="#16A34A" stroke-width="2"/>
+      <text x="42" y="85" font-size="13" font-weight="800" fill="#1D4ED8">甲</text>
+      <text x="128" y="85" font-size="13" font-weight="800" fill="#BE123C">乙</text>
+      <text x="208" y="85" font-size="13" font-weight="800" fill="#15803D">丙</text>
+      <text x="38" y="114" font-size="12" font-weight="700" fill="#334155">底 6 cm</text>
+      <text x="115" y="114" font-size="12" font-weight="700" fill="#334155">底 6 cm</text>
+      <text x="192" y="114" font-size="12" font-weight="700" fill="#334155">底 6 cm</text>
+    </svg>`,
+    house_combo: `<svg viewBox="0 0 240 140" width="220" height="128">
+      <polygon points="120,16 196,58 44,58" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
+      <rect x="44" y="58" width="152" height="62" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+      <line x1="120" y1="16" x2="120" y2="58" stroke="#E11D48" stroke-width="2" stroke-dasharray="4,3"/>
+      <polyline points="120,49 129,49 129,58" fill="none" stroke="#E11D48" stroke-width="1.8"/>
+      <text x="126" y="42" font-size="12.5" font-weight="700" fill="#E11D48">3 m</text>
+      <text x="104" y="135" font-size="13" font-weight="700" fill="#1E293B">8 m</text>
+      <text x="202" y="94" font-size="13" font-weight="700" fill="#2563EB">5 m</text>
+    </svg>`,
+    wall_fence_36_10: `<svg viewBox="0 0 250 130" width="230" height="120">
+      <line x1="26" y1="14" x2="26" y2="116" stroke="#475569" stroke-width="6"/>
+      <text x="6" y="68" font-size="12" font-weight="800" fill="#475569" transform="rotate(-90 12 68)">墙壁(不围篱笆)</text>
+      <polygon points="29,24 140,24 205,104 29,104" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/>
+      <polyline points="29,92 41,92 41,104" fill="none" stroke="#16A34A" stroke-width="2"/>
+      <line x1="140" y1="24" x2="140" y2="104" stroke="#E11D48" stroke-width="2" stroke-dasharray="4,4"/>
+      <text x="72" y="68" font-size="13" font-weight="800" fill="#E11D48">高 10 m</text>
+      <text x="58" y="18" font-size="12" font-weight="700" fill="#15803D">绿边篱笆总长 36 m</text>
+    </svg>`,
+    p_para_10_7_4: `<svg viewBox="0 0 280 122" width="256" height="112">
+      <polygon points="55,20 202,20 168,98 20,98" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+      <line x1="55" y1="20" x2="55" y2="98" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,4"/>
+      <polyline points="55,86 67,86 67,98" fill="none" stroke="#E11D48" stroke-width="2"/>
+      <text x="80" y="116" font-size="13.5" font-weight="700" fill="#1E293B">底 10 cm</text>
+      <text x="63" y="64" font-size="13" font-weight="700" fill="#E11D48">高 4 cm</text>
+      <text x="195" y="64" font-size="12.5" font-weight="700" fill="#64748B">斜边 7 cm</text>
+    </svg>`,
+    p_cut_rect: `<svg viewBox="0 0 250 130" width="230" height="118">
+      <polygon points="30,22 146,22 206,58 206,108 30,108" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+      <polygon points="146,22 206,22 206,58" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="4,3"/>
+      <text x="95" y="124" font-size="13" font-weight="700" fill="#1E293B">长 10 cm</text>
+      <text x="2" y="68" font-size="12.5" font-weight="700" fill="#1E293B">6</text>
+      <text x="155" y="16" font-size="12" font-weight="700" fill="#E11D48">剪去底 4</text>
+      <text x="210" y="45" font-size="12" font-weight="700" fill="#E11D48">高 3</text>
+    </svg>`,
+    p_l_shape: `<svg viewBox="0 0 260 132" width="238" height="122">
+      <polygon points="34,20 154,20 154,60 214,60 214,104 34,104" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/>
+      <rect x="154" y="20" width="60" height="40" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <text x="102" y="122" font-size="13" font-weight="700" fill="#1E293B">总长 9 m</text>
+      <text x="5" y="66" font-size="12.5" font-weight="700" fill="#1E293B">4 m</text>
+      <text x="160" y="15" font-size="12" font-weight="700" fill="#E11D48">缺口长 3 m</text>
+      <text x="218" y="44" font-size="12" font-weight="700" fill="#E11D48">2 m</text>
+    </svg>`
+  },
+
+  preTest: [
+    {
+      id: 'Q1', section: '一、填空题（每题 10 分）', kp: 'KP1', type: 'number', unit: 'cm²', scratch: true,
+      stem: '如图，这个平行四边形的面积是（ ）cm²。',
+      svg: 'para_8_6_5', answer: 40,
+      diagnose(v) {
+        if (v === 48) return '抓到典型陷阱！你算成了 8 × 6 = 48，把“斜边”当成高啦！高必须与底垂直（看红虚线和直角符号 ∟），应为 8 × 5 = 40。';
+        if (v === 30) return '你把斜边 6 和高 5 相乘啦！红虚线高 5 cm 垂直落在底边 8 cm 上，所以是 8 × 5 = 40。';
+        if (v === 20) return '平行四边形面积是 底 × 高，不需要除以 2 哦（三角形才除以 2）！';
+        return '平行四边形面积 = 底 × 对应的高 = 8 × 5 = 40 cm²。';
+      }
+    },
+    {
+      id: 'Q2', section: '一、填空题（每题 10 分）', kp: 'KP2', type: 'number', unit: 'cm', scratch: true,
+      stem: '一个三角形的面积是 24 cm²，底是 8 cm，这条底对应的高是（ ）cm。',
+      svg: 'tri_inv_24_8', answer: 6,
+      diagnose(v) {
+        if (v === 3) return '抓到五年级头号丢分坑！你直接用了 24 ÷ 8 = 3，忘记三角形反求高必须先“× 2”还原成平行四边形！正确：24 × 2 ÷ 8 = 6 cm。';
+        return '三角形反求高公式：高 = 面积 × 2 ÷ 底 = 24 × 2 ÷ 8 = 6 cm。';
+      }
+    },
+    {
+      id: 'Q3', section: '一、填空题（每题 10 分）', kp: 'KP6', type: 'number', unit: 'm²', scratch: true,
+      stem: '一块平行四边形花坛，底是 2 m，高是 50 cm，它的面积是（ ）m²。',
+      svg: null, answer: 1,
+      diagnose(v) {
+        if (v === 100) return '审题单位陷阱！底是 2 m，高是 50 cm，单位不一样不能直接相乘！先把 50 cm 换成 0.5 m，再算 2 × 0.5 = 1 m²。';
+        if (v === 10) return '单位换算小数点移错啦：1 m = 100 cm，所以 50 cm = 0.5 m（不是 5 m），2 × 0.5 = 1 m²。';
+        return '先统一单位：50 cm = 0.5 m，面积 = 2 × 0.5 = 1 m²。';
+      }
+    },
+    {
+      id: 'Q4', section: '二、判断题（每题 10 分）', kp: 'KP4', type: 'tf',
+      stem: '判断：三角形的面积一定是平行四边形面积的一半。',
+      svg: null, answer: 'F',
+      diagnose() {
+        return '漏看前提啦！这句话是错的（×），必须加上“等底等高”四个字才成立（大三角形完全可能比小平行四边形面积更大）。';
+      }
+    },
+    {
+      id: 'Q5', section: '二、判断题（每题 10 分）', kp: 'KP1', type: 'tf',
+      stem: '判断：把一个长方形木框轻轻拉成一个平行四边形，周长不变，面积变小。',
+      svg: null, answer: 'T',
+      diagnose() {
+        return '这句话是正确的（✓）！拉动木框时四根木条长度没变，所以周长不变；但底边没变、高度变矮了，所以面积一定变小。';
+      }
+    },
+    {
+      id: 'Q6', section: '三、选择题（每题 10 分）', kp: 'KP2', type: 'choice', scratch: true,
+      stem: '如图，一个直角三角形三条边分别是 6 cm、8 cm、10 cm，它的面积是（ ）。',
+      svg: 'rt_tri_6_8_10',
+      options: [
+        { k: 'A', label: 'A. 24 cm²' }, { k: 'B', label: 'B. 30 cm²' },
+        { k: 'C', label: 'C. 40 cm²' }, { k: 'D', label: 'D. 48 cm²' }
+      ],
+      answer: 'A',
+      diagnose(v) {
+        if (v === 'D') return '你用两条直角边 6 × 8 = 48，但最后忘记“÷ 2”啦！三角形面积 = 6 × 8 ÷ 2 = 24 cm²。';
+        if (v === 'B' || v === 'C') return '10 cm 是最长的斜边，不能拿斜边来乘！直角三角形两条直角边（6 cm 和 8 cm）互为底和高，面积 = 6 × 8 ÷ 2 = 24 cm²。';
+        return '直角边 6 和 8 互为底和高，6 × 8 ÷ 2 = 24 cm²，选 A。';
+      }
+    },
+    {
+      id: 'Q7', section: '三、选择题（每题 10 分）', kp: 'KP3', type: 'choice', scratch: true,
+      stem: '如图，这个梯形上底 4 cm、下底 8 cm、高 5 cm，面积是（ ）。',
+      svg: 'trap_4_8_5',
+      options: [
+        { k: 'A', label: 'A. 60 cm²' }, { k: 'B', label: 'B. 30 cm²' },
+        { k: 'C', label: 'C. 44 cm²' }, { k: 'D', label: 'D. 22 cm²' }
+      ],
+      answer: 'B',
+      diagnose(v) {
+        if (v === 'A') return '你算出了 (4 + 8) × 5 = 60，但忘记最后“÷ 2”啦！梯形面积 = 60 ÷ 2 = 30 cm²。';
+        if (v === 'C' || v === 'D') return '顺序搞错啦！必须先把上底和下底相加（4 + 8 = 12），再乘高 5，最后除以 2，等于 30 cm²。';
+        return '梯形面积 = (4 + 8) × 5 ÷ 2 = 30 cm²，选 B。';
+      }
+    },
+    {
+      id: 'Q8', section: '三、选择题（每题 10 分）', kp: 'KP4', type: 'choice',
+      stem: '如图，在两条平行线之间有甲、乙、丙三个三角形，底都是 6 cm，它们的面积（ ）。',
+      svg: 'parallel_3_tris',
+      options: [
+        { k: 'A', label: 'A. 甲最大' }, { k: 'B', label: 'B. 乙最大' },
+        { k: 'C', label: 'C. 丙最大' }, { k: 'D', label: 'D. 一样大' }
+      ],
+      answer: 'D',
+      diagnose() {
+        return '两条平行线之间的距离处处相等，所以三个三角形“底相等、高也相等”，不管歪得多厉害，面积完全一样大！选 D。';
+      }
+    },
+    {
+      id: 'Q9', section: '四、分步解决问题（每题 10 分 · 模拟纸上分步列式）', kp: 'KP5', type: 'steps', scratch: true,
+      stem: '求这面房子形墙面的总面积：下边长方形长 8 m、宽 5 m，上边屋顶三角形高 3 m。请分步填出答案：',
+      svg: 'house_combo',
+      steps: [
+        { key: 's1', label: '① 先算下方长方形面积 =', unit: 'm²', expected: 40 },
+        { key: 's2', label: '② 再算上方三角形屋顶 =', unit: 'm²', expected: 12 },
+        { key: 'final', label: '③ 墙面总面积 =', unit: 'm²', expected: 52 }
+      ],
+      answer: 52,
+      diagnose(v, stepVals) {
+        const s1 = parseFloat(stepVals.s1), s2 = parseFloat(stepVals.s2);
+        if (s1 === 40 && s2 === 24) return '精准抓错！第 ① 步长方形 8×5=40 完全正确，但第 ② 步三角形屋顶算成了 8×3=24，忘记“÷ 2”啦！屋顶应为 12 m²，总面积 = 40 + 12 = 52 m²。';
+        if (v === 64) return '长方形 8 × 5 = 40 算对了，但上面三角形屋顶忘“÷ 2”啦！应为 40 + 12 = 52 m²。';
+        return '分割法分步：长方形 8×5 = 40 m²，三角形 8×3÷2 = 12 m²，总面积 = 40 + 12 = 52 m²。';
+      }
+    },
+    {
+      id: 'Q10', section: '四、分步解决问题（每题 10 分 · 模拟纸上分步列式）', kp: 'KP3', type: 'steps', scratch: true,
+      stem: '王奶奶用 36 m 长的篱笆靠墙围了一块直角梯形菜地（靠墙一面不围），高是 10 m。请分步填出答案：',
+      svg: 'wall_fence_36_10',
+      steps: [
+        { key: 's1', label: '① 先算 上底 + 下底 =', unit: 'm', expected: 26 },
+        { key: 'final', label: '② 菜地总面积 =', unit: 'm²', expected: 130 }
+      ],
+      answer: 130,
+      diagnose(v, stepVals) {
+        const s1 = parseFloat(stepVals.s1);
+        if (s1 === 36 || v === 180) return '经典篱笆陷阱！第 ① 步填成了 36 m——别忘 36 m 包含高 10 m，必须先减高：36 − 10 = 26 m，再算 26 × 10 ÷ 2 = 130 m²。';
+        if (s1 === 26 && v === 260) return '第 ① 步 上底+下底 = 26 m 找得非常准！但第 ② 步算梯形面积时最后忘“÷ 2”啦，26 × 10 ÷ 2 = 130 m²。';
+        return '整体代换：上底 + 下底 = 36 − 10 = 26 m，面积 = 26 × 10 ÷ 2 = 130 m²。';
+      }
+    }
+  ],
+
+  postTestBank: {
+    KP1: [
+      {
+        id: 'P1_1', kp: 'KP1', type: 'number', unit: 'cm²', scratch: true,
+        stem: '【变式1】如图，平行四边形底 10 cm、斜边 7 cm、对应高 4 cm，面积是（ ）cm²。',
+        svg: 'p_para_10_7_4', answer: 40,
+        diagnose(v) {
+          if (v === 70) return '又掉进斜边坑啦！7 cm 是斜边，高是红虚线 4 cm，10 × 4 = 40 cm²。';
+          return '认准直角符号 ∟，底 10 × 高 4 = 40 cm²。';
+        }
+      },
+      {
+        id: 'P1_2', kp: 'KP1', type: 'number', unit: 'm', scratch: true,
+        stem: '【变式2】一块平行四边形草坪面积 45 m²，底是 9 m，它对应的高是（ ）m。',
+        svg: null, answer: 5,
+        diagnose(v) {
+          if (v === 10) return '平行四边形反求高不需要 ×2 哦（只有三角形和梯形才 ×2），直接 45 ÷ 9 = 5 m！';
+          return '高 = 面积 ÷ 底 = 45 ÷ 9 = 5 m。';
+        }
+      }
+    ],
+    KP2: [
+      {
+        id: 'P2_1', kp: 'KP2', type: 'number', unit: 'cm', scratch: true,
+        stem: '【变式1】一个三角形面积是 30 cm²，高是 5 cm，对应的底是（ ）cm。',
+        svg: null, answer: 12,
+        diagnose(v) {
+          if (v === 6) return '别忘口诀“反求先 ×2”！30 × 2 ÷ 5 = 12 cm。';
+          return '底 = 面积 × 2 ÷ 高 = 30 × 2 ÷ 5 = 12 cm。';
+        }
+      },
+      {
+        id: 'P2_2', kp: 'KP2', type: 'choice', scratch: true,
+        stem: '【变式2】一个直角三角形三条边分别是 3 dm、4 dm、5 dm，它的面积是（ ）。',
+        svg: null,
+        options: [
+          { k: 'A', label: 'A. 6 dm²' }, { k: 'B', label: 'B. 7.5 dm²' },
+          { k: 'C', label: 'C. 10 dm²' }, { k: 'D', label: 'D. 12 dm²' }
+        ],
+        answer: 'A',
+        diagnose(v) {
+          if (v === 'D') return '忘了除以 2！3 × 4 ÷ 2 = 6 dm²。';
+          return '最长的 5 dm 是斜边，用两条直角边 3 × 4 ÷ 2 = 6 dm²，选 A。';
+        }
+      }
+    ],
+    KP3: [
+      {
+        id: 'P3_1', kp: 'KP3', type: 'number', unit: 'm²', scratch: true,
+        stem: '【变式1】一个梯形上底 5 m、下底 7 m、高 6 m，面积是（ ）m²。',
+        svg: null, answer: 36,
+        diagnose(v) {
+          if (v === 72) return '算完 (5+7)×6=72 别忘了 ÷2，答案是 36 m²。';
+          return '(5 + 7) × 6 ÷ 2 = 12 × 6 ÷ 2 = 36 m²。';
+        }
+      },
+      {
+        id: 'P3_2', kp: 'KP3', type: 'steps', scratch: true,
+        stem: '【变式2】用 42 m 长篱笆靠墙围一块直角梯形花坛，高是 12 m，请分步求出花坛面积：',
+        svg: null,
+        steps: [
+          { key: 's1', label: '① 上底 + 下底 =', unit: 'm', expected: 30 },
+          { key: 'final', label: '② 花坛面积 =', unit: 'm²', expected: 180 }
+        ],
+        answer: 180,
+        diagnose(v, sv) {
+          if (parseFloat(sv.s1) === 42 || v === 252) return '记得先从 42 里减去高 12 m！上底+下底 = 30 m，30 × 12 ÷ 2 = 180 m²。';
+          if (v === 360) return '算出 30 × 12 = 360 后别忘 ÷2，等于 180 m²。';
+          return '上底+下底 = 42 − 12 = 30 m，面积 = 30 × 12 ÷ 2 = 180 m²。';
+        }
+      }
+    ],
+    KP4: [
+      {
+        id: 'P4_1', kp: 'KP4', type: 'number', unit: 'cm²', scratch: true,
+        stem: '【变式1】一个三角形和一个平行四边形等底等高，平行四边形面积是 32 cm²，三角形面积是（ ）cm²。',
+        svg: null, answer: 16,
+        diagnose(v) {
+          if (v === 64) return '反了哦，三角形是平行四边形的一半，32 ÷ 2 = 16 cm²。';
+          return '等底等高时，三角形面积 = 平行四边形面积 ÷ 2 = 16 cm²。';
+        }
+      },
+      {
+        id: 'P4_2', kp: 'KP4', type: 'tf',
+        stem: '【变式2】判断：两个面积相等的三角形，一定能拼成一个平行四边形。',
+        svg: null, answer: 'F',
+        diagnose() {
+          return '这是错的（×）！比如“底6高2”和“底4高3”的三角形面积都是 6，但形状不同拼不成平行四边形，必须“完全一样”才行。';
+        }
+      }
+    ],
+    KP5: [
+      {
+        id: 'P5_1', kp: 'KP5', type: 'steps', scratch: true,
+        stem: '【变式1】如图，从长 10 cm、宽 6 cm 的长方形右上角剪去一个底 4 cm、高 3 cm 的三角形，求剩余蓝色面积：',
+        svg: 'p_cut_rect',
+        steps: [
+          { key: 's1', label: '① 剪去的三角形面积 =', unit: 'cm²', expected: 6 },
+          { key: 'final', label: '② 剩余蓝色面积 =', unit: 'cm²', expected: 54 }
+        ],
+        answer: 54,
+        diagnose(v, sv) {
+          if (parseFloat(sv.s1) === 12 || v === 48) return '剪去的三角形是 4 × 3 ÷ 2 = 6（别忘 ÷2！），60 − 6 = 54 cm²。';
+          return '添补相减法：大长方形 10×6=60，减去三角形 4×3÷2=6，剩 54 cm²。';
+        }
+      },
+      {
+        id: 'P5_2', kp: 'KP5', type: 'number', unit: 'm²', scratch: true,
+        stem: '【变式2】如图，这块 L 形绿地（总长 9 m、宽 4 m，右上角缺口长 3 m、宽 2 m），绿色面积是（ ）m²。',
+        svg: 'p_l_shape', answer: 30,
+        diagnose() {
+          return '添补法最简单：补成大长方形 9×4 = 36，减去缺口 3×2 = 6，得 30 m²！';
+        }
+      }
+    ],
+    KP6: [
+      {
+        id: 'P6_1', kp: 'KP6', type: 'number', unit: 'm²', scratch: true,
+        stem: '【变式1】一个三角形底是 3 m，高是 40 cm，它的面积是（ ）m²。',
+        svg: null, answer: 0.6,
+        diagnose(v) {
+          if (v === 60) return '先换单位：40 cm = 0.4 m！再算 3 × 0.4 ÷ 2 = 0.6 m²。';
+          if (v === 1.2) return '单位换对了（0.4 m），但三角形最后忘 ÷2 啦！3 × 0.4 ÷ 2 = 0.6 m²。';
+          return '40 cm = 0.4 m，面积 = 3 × 0.4 ÷ 2 = 0.6 m²。';
+        }
+      },
+      {
+        id: 'P6_2', kp: 'KP6', type: 'number', unit: 'cm²', scratch: true,
+        stem: '【变式2】在每格 1 cm² 的方格纸上数一片银杏叶：满格 14 格，不满一格 12 格（按半格算），叶面积约（ ）cm²。',
+        svg: null, answer: 20,
+        diagnose(v) {
+          if (v === 26) return '不满一格的 12 格按半格算要 ÷2（得 6），14 + 6 = 20 cm²。';
+          return '估算面积 = 14 + 12 ÷ 2 = 20 cm²。';
+        }
+      }
+    ]
+  }
+};
+
+// =========================================================================
+// STATE (localStorage persisted)
+// =========================================================================
+const STORE_KEY = 'math_u6_stylus_v2';
+let state = {
+  preAnswers: {},
+  preSubmitted: false,
+  weakKps: [],
+  wrongDetails: [],
+  score: 0,
+  postAnswers: {},
+  postSubmitted: false,
+  fixedKps: [],
+  showAllLessons: false,
+  scratches: {}, // qid -> dataURL
+  aiReviews: {}  // padKey -> { writing, review }
+};
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  state = { ...state, ...saved };
+} catch (_) {}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+}
+
+// =========================================================================
+// DEEPSEEK LOCAL CONFIG & VISION API ENGINE (deepseek-flash)
+// =========================================================================
+const DS_CFG_KEY = 'math_u6_deepseek_cfg_v1';
+const DS_DEFAULTS = {
+  apiKey: '',
+  model: 'deepseek-flash',
+  endpoint: 'https://api.deepseek.com/chat/completions'
+};
+
+function getDSConfig() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DS_CFG_KEY) || '{}');
+    return {
+      apiKey: (raw.apiKey || '').trim(),
+      model: (raw.model || DS_DEFAULTS.model).trim(),
+      endpoint: (raw.endpoint || DS_DEFAULTS.endpoint).trim()
+    };
+  } catch (_) {
+    return { ...DS_DEFAULTS };
+  }
+}
+
+function updateParentCfgBadge() {
+  const btn = document.getElementById('parent-cfg-btn');
+  if (!btn) return;
+  const hasKey = Boolean(getDSConfig().apiKey);
+  btn.classList.toggle('cfg-badge-on', hasKey);
+  btn.textContent = hasKey ? '🟢 AI识图已就绪' : '⚙️ 家长设置 (DeepSeek)';
+}
+
+function openParentModal(hintText) {
+  closeNumpad();
+  const cfg = getDSConfig();
+  document.getElementById('ds-key-input').value = cfg.apiKey;
+  document.getElementById('ds-model-input').value = cfg.model;
+  document.getElementById('ds-url-input').value = cfg.endpoint;
+  const msg = document.getElementById('ds-test-msg');
+  if (hintText) {
+    msg.textContent = hintText;
+    msg.className = 'ai-status-note show';
+  } else {
+    msg.className = 'ai-status-note';
+    msg.textContent = '';
+  }
+  document.getElementById('parent-modal').classList.add('open');
+}
+
+function closeParentModal() {
+  document.getElementById('parent-modal').classList.remove('open');
+}
+
+function saveParentConfig() {
+  const cfg = {
+    apiKey: document.getElementById('ds-key-input').value.trim(),
+    model: document.getElementById('ds-model-input').value.trim() || DS_DEFAULTS.model,
+    endpoint: document.getElementById('ds-url-input').value.trim() || DS_DEFAULTS.endpoint
+  };
+  try { localStorage.setItem(DS_CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
+  updateParentCfgBadge();
+  const msg = document.getElementById('ds-test-msg');
+  msg.className = 'ai-status-note show';
+  msg.textContent = cfg.apiKey ? '✅ 已保存到本机浏览器！现在可以直接在演草纸上用 AI 识别手写啦。' : '已保存（未填写 API Key，当前为离线模式）。';
+}
+
+function clearParentConfig() {
+  try { localStorage.removeItem(DS_CFG_KEY); } catch (_) {}
+  document.getElementById('ds-key-input').value = '';
+  updateParentCfgBadge();
+  const msg = document.getElementById('ds-test-msg');
+  msg.className = 'ai-status-note show';
+  msg.textContent = '🗑️ 已清除本机保存的 DeepSeek API Key。';
+}
+
+async function testDeepSeekConn() {
+  const apiKey = document.getElementById('ds-key-input').value.trim();
+  const model = document.getElementById('ds-model-input').value.trim() || DS_DEFAULTS.model;
+  const endpoint = document.getElementById('ds-url-input').value.trim() || DS_DEFAULTS.endpoint;
+  const msg = document.getElementById('ds-test-msg');
+  if (!apiKey) {
+    msg.className = 'ai-status-note show err';
+    msg.textContent = '请先粘贴您的 DeepSeek API Key 再测试连接。';
+    return;
+  }
+  msg.className = 'ai-status-note show';
+  msg.textContent = `⏳ 正在测试连接 ${model}...`;
+  try {
+    const resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+      body: JSON.stringify({
+        model,
+        max_tokens: 12,
+        messages: [{ role: 'user', content: '回复OK' }]
+      })
+    });
+    if (!resp.ok) {
+      const errTxt = await resp.text().catch(() => '');
+      let tip = `HTTP ${resp.status}`;
+      if (resp.status === 401) tip = 'API Key 无效或未授权 (401)';
+      else if (resp.status === 402) tip = '账户余额不足 (402)';
+      else if (resp.status === 404) tip = `模型名 ${model} 不可用 (404)`;
+      msg.className = 'ai-status-note show err';
+      msg.textContent = `❌ 连接失败：${tip} ${errTxt.slice(0, 80)}`;
+      return;
+    }
+    const data = await resp.json();
+    const reply = data?.choices?.[0]?.message?.content || 'OK';
+    msg.className = 'ai-status-note show';
+    msg.textContent = `✅ 连接成功！模型 ${model} 正常响应（${reply.trim()}），别忘了点「保存到本机」。`;
+  } catch (e) {
+    msg.className = 'ai-status-note show err';
+    msg.textContent = `❌ 网络请求失败：请检查 iPad 是否已联网（${e.message || e}）。`;
+  }
+}
+
+function parseModelJSON(text) {
+  const cleaned = String(text || '').trim()
+    .replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+  try { return JSON.parse(cleaned); } catch (_) {}
+  const m = cleaned.match(/\{[\s\S]*\}/);
+  if (m) {
+    try { return JSON.parse(m[0]); } catch (_) {}
+  }
+  return null;
+}
+
+// Export canvas with solid white background so vision models see sharp dark ink
+function exportPadWhiteDataURL(padKey) {
+  const inst = padInstances[padKey];
+  if (inst && inst.canvas) {
+    const src = inst.canvas;
+    const out = document.createElement('canvas');
+    const maxW = 800;
+    const scale = Math.min(1, maxW / src.width);
+    out.width = Math.round(src.width * scale);
+    out.height = Math.round(src.height * scale);
+    const ctx = out.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.drawImage(src, 0, 0, out.width, out.height);
+    return out.toDataURL('image/jpeg', 0.88);
+  }
+  if (state.scratches[padKey]) return state.scratches[padKey];
+  return null;
+}
+
+function findQuestionById(prefix, qid) {
+  if (prefix === 'pre') return UNIT_DATA.preTest.find(x => x.id === qid);
+  for (const arr of Object.values(UNIT_DATA.postTestBank)) {
+    const f = arr.find(x => x.id === qid);
+    if (f) return f;
+  }
+  return null;
+}
+
+async function callDeepSeekVision(dataUrl, promptText) {
+  const cfg = getDSConfig();
+  if (!cfg.apiKey) throw new Error('NO_KEY');
+  if (!navigator.onLine) throw new Error('OFFLINE');
+  const resp = await fetch(cfg.endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.apiKey },
+    body: JSON.stringify({
+      model: cfg.model,
+      temperature: 0.1,
+      max_tokens: 320,
+      messages: [{
+        role: 'user',
+        content: [
+          { type: 'text', text: promptText },
+          { type: 'image_url', image_url: { url: dataUrl } }
+        ]
+      }]
+    })
+  });
+  if (!resp.ok) {
+    const t = await resp.text().catch(() => '');
+    throw new Error(`HTTP ${resp.status}: ${t.slice(0, 100)}`);
+  }
+  const json = await resp.json();
+  return json?.choices?.[0]?.message?.content || '';
+}
+
+async function aiRecognizePad(prefix, qid) {
+  const padKey = `${prefix}_${qid}`;
+  const noteEl = document.getElementById('ainote-' + padKey);
+  const btnEl = document.getElementById('aibtn-' + padKey);
+  const q = findQuestionById(prefix, qid);
+  if (!q) return;
+
+  if (!getDSConfig().apiKey) {
+    openParentModal('💡 请先在这里填入您的 DeepSeek API Key 并保存，即可开启手写算式自动识别！');
+    return;
+  }
+  const inst = padInstances[padKey];
+  const hasInk = Boolean((inst && (inst.strokes.length > 0 || inst.bgImg)) || state.scratches[padKey]);
+  if (!hasInk) {
+    noteEl.className = 'ai-status-note show err';
+    noteEl.textContent = '✏️ 请先在上方方格演草纸上用电容笔写下算式或得数，再点 AI 识别哦！';
+    return;
+  }
+
+  const dataUrl = exportPadWhiteDataURL(padKey);
+  btnEl.disabled = true;
+  btnEl.textContent = '⏳ DeepSeek 正在看你的笔迹...';
+  noteEl.className = 'ai-status-note show';
+  noteEl.textContent = '🤖 正在识别手写算式与数字，请稍等 2~3 秒...';
+
+  const schemaHint = q.type === 'steps'
+    ? `本题为分步填空，步骤为：${q.steps.map(s => `${s.key}(${s.label} 正确值=${s.expected})`).join('；')}。请返回 JSON：{"writing":"识别出的手写算式原貌","steps":{"s1":"数字或空",...,"final":"最终得数或空"},"review":"用鼓励的语气写1-2句针对孩子手写过程的错因或表扬（如做对就表扬，做错指出具体哪一步错，供交卷后展示）"}`
+    : q.type === 'choice'
+      ? `本题为选择题（正确答案 ${q.answer}），选项：${q.options.map(o => o.label).join(' ')}。请返回 JSON：{"writing":"识别出的手写算式与结论","choice":"A/B/C/D或空","review":"用鼓励语气写1-2句针对孩子手写过程的评价或错因分析（供交卷后展示）"}`
+      : `本题为数字填空（正确答案 ${q.answer}${q.unit || ''}）。请返回 JSON：{"writing":"识别出的手写算式与数字","final":"识别出的最终阿拉伯数字字符串或空","review":"用鼓励语气写1-2句针对孩子手写过程的评价或错因分析（供交卷后展示）"}`;
+
+  const prompt = `你是一位温柔、细心的中国小学五年级数学老师。请仔细查看这张小学生在 iPad 演草纸上用手写笔写的图片。
+题目：${q.stem}
+任务：只输出严格 JSON（不要输出多余解释）。${schemaHint}`;
+
+  try {
+    const raw = await callDeepSeekVision(dataUrl, prompt);
+    const parsed = parseModelJSON(raw);
+    if (!parsed) throw new Error('AI 返回格式无法解析，请重试点一次');
+
+    // Save white-bg image & AI review for Stage 2 diagnosis (without spoiling answer during exam!)
+    state.scratches[padKey] = dataUrl;
+    state.aiReviews[padKey] = { writing: parsed.writing || '（已识别）', review: parsed.review || '' };
+
+    const map = prefix === 'pre' ? state.preAnswers : state.postAnswers;
+    let filledDesc = '';
+    if (q.type === 'steps' && parsed.steps && typeof parsed.steps === 'object') {
+      if (!map[qid] || typeof map[qid] !== 'object') map[qid] = {};
+      q.steps.forEach(st => {
+        const v = parsed.steps[st.key];
+        if (v !== undefined && String(v).trim() !== '') {
+          const clean = String(v).replace(/[^0-9.]/g, '');
+          if (clean) {
+            map[qid][st.key] = clean;
+            const b = document.getElementById(`sbox-${prefix}-${qid}-${st.key}`);
+            if (b) { b.textContent = clean; b.classList.remove('empty'); }
+          }
+        }
+      });
+      filledDesc = q.steps.map(st => `${st.key}=${map[qid][st.key] || '未识别'}`).join('，');
+    } else if (q.type === 'choice' && parsed.choice) {
+      const ch = String(parsed.choice).trim().toUpperCase().slice(0, 1);
+      if ('ABCD'.includes(ch)) {
+        map[qid] = ch;
+        filledDesc = `已选中选项 ${ch}`;
+        if (prefix === 'pre') renderPreTest(); else renderPostTest();
+      }
+    } else if (q.type === 'number' && parsed.final !== undefined && String(parsed.final).trim() !== '') {
+      const clean = String(parsed.final).replace(/[^0-9.]/g, '');
+      if (clean) {
+        map[qid] = clean;
+        filledDesc = `已填入 ${clean}`;
+        const b = document.getElementById(`sbox-${prefix}-${qid}`);
+        if (b) { b.textContent = clean; b.classList.remove('empty'); }
+      }
+    }
+    saveState();
+    if (prefix === 'pre') updateAnsweredCount();
+    const noteAfter = document.getElementById('ainote-' + padKey);
+    if (noteAfter) {
+      noteAfter.className = 'ai-status-note show';
+      noteAfter.textContent = `👀 识别到笔迹：「${parsed.writing || '已读取'}」${filledDesc ? ' → ' + filledDesc : ''}（如认错了可直接点上方数字格修改；详细批改将在交卷报告中展示！）`;
+    }
+  } catch (e) {
+    const noteAfter = document.getElementById('ainote-' + padKey);
+    if (noteAfter) {
+      noteAfter.className = 'ai-status-note show err';
+      noteAfter.textContent = e.message === 'OFFLINE'
+        ? '📡 当前处于断网离线状态，请直接点上方数字格填写答案～'
+        : `❌ AI 识别失败：${e.message}（可点右上角「家长设置」核对 Key，或直接用数字盘填答）`;
+    }
+  } finally {
+    const btnAfter = document.getElementById('aibtn-' + padKey);
+    if (btnAfter) {
+      btnAfter.disabled = false;
+      btnAfter.textContent = '🤖 AI 识别手写并填答';
+    }
+  }
+}
+
+async function aiDiagnoseSavedWrong(qId, scratchKey) {
+  if (!getDSConfig().apiKey) {
+    openParentModal('💡 填入 DeepSeek API Key 后，即可让 AI 细看孩子的手写草稿并给出专属错因点评！');
+    return;
+  }
+  const imgData = state.scratches[scratchKey];
+  const q = findQuestionById('pre', qId);
+  const box = document.getElementById('aidiag-' + scratchKey);
+  if (!imgData || !q || !box) return;
+  box.innerHTML = `<div class="ai-diag-card">⏳ DeepSeek 正在仔细查看孩子的手写演草过程...</div>`;
+  const prompt = `你是一位温柔、专业的小学五年级数学老师。请看这张五年级学生在草稿纸上的手写算式。
+题目：${q.stem}
+正确答案：${q.answer}${q.unit || ''}
+请用亲切鼓励的口吻，在 80 字以内直接指出：① 她草稿纸上写了什么算式；② 具体哪一步出错（思路错还是口算错）；③ 下次记住什么口诀。`;
+  try {
+    const reply = await callDeepSeekVision(imgData, prompt);
+    state.aiReviews[scratchKey] = { writing: '已看图分析', review: reply.trim() };
+    saveState();
+    box.innerHTML = `<div class="ai-diag-card"><strong>🤖 DeepSeek 老师看图精诊：</strong>${reply.trim()}</div>`;
+  } catch (e) {
+    box.innerHTML = `<div class="ai-status-note show err">❌ 分析失败：${e.message}</div>`;
+  }
+}
+
+// =========================================================================
+// CUSTOM COMPACT STYLUS NUMBER PAD
+// =========================================================================
+let activePadTarget = null; // { mode: 'pre'|'post', qid, stepKey|null, label }
+
+function openNumpad(mode, qid, stepKey, label) {
+  activePadTarget = { mode, qid, stepKey, label };
+  document.querySelectorAll('.stylus-box.focused').forEach(e => e.classList.remove('focused'));
+  const boxId = `sbox-${mode}-${qid}${stepKey ? '-' + stepKey : ''}`;
+  const el = document.getElementById(boxId);
+  if (el) {
+    el.classList.add('focused');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  document.getElementById('numpad-label').textContent = `正在填写：${label}`;
+  document.getElementById('numpad-dock').classList.add('open');
+}
+
+function closeNumpad() {
+  document.getElementById('numpad-dock').classList.remove('open');
+  document.querySelectorAll('.stylus-box.focused').forEach(e => e.classList.remove('focused'));
+  activePadTarget = null;
+}
+
+function getTargetVal() {
+  if (!activePadTarget) return '';
+  const map = activePadTarget.mode === 'pre' ? state.preAnswers : state.postAnswers;
+  if (activePadTarget.stepKey) {
+    return (map[activePadTarget.qid] && map[activePadTarget.qid][activePadTarget.stepKey]) || '';
+  }
+  return map[activePadTarget.qid] || '';
+}
+
+function setTargetVal(newVal) {
+  if (!activePadTarget) return;
+  const { mode, qid, stepKey } = activePadTarget;
+  const map = mode === 'pre' ? state.preAnswers : state.postAnswers;
+  if (stepKey) {
+    if (!map[qid] || typeof map[qid] !== 'object') map[qid] = {};
+    map[qid][stepKey] = newVal;
+  } else {
+    map[qid] = newVal;
+  }
+  saveState();
+  const boxId = `sbox-${mode}-${qid}${stepKey ? '-' + stepKey : ''}`;
+  const el = document.getElementById(boxId);
+  if (el) {
+    el.textContent = newVal !== '' ? newVal : '点此填数字';
+    el.classList.toggle('empty', newVal === '');
+  }
+  if (mode === 'pre') updateAnsweredCount();
+}
+
+function npTap(ch) {
+  const cur = String(getTargetVal());
+  if (ch === '.' && cur.includes('.')) return;
+  if (cur.length >= 7) return;
+  setTargetVal(cur + ch);
+}
+function npBack() {
+  const cur = String(getTargetVal());
+  setTargetVal(cur.slice(0, -1));
+}
+function npClear() { setTargetVal(''); }
+
+// Desktop physical keyboard support while a stylus box is focused
+window.addEventListener('keydown', (e) => {
+  if (!activePadTarget) return;
+  if (/^[0-9.]$/.test(e.key)) { e.preventDefault(); npTap(e.key); }
+  else if (e.key === 'Backspace') { e.preventDefault(); npBack(); }
+  else if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); closeNumpad(); }
+});
+
+// =========================================================================
+// PER-QUESTION INLINE STYLUS SCRATCHPAD (WITH AUTO-SAVE FOR DIAGNOSIS)
+// =========================================================================
+const padInstances = {}; // padKey -> { canvas, ctx, strokes, currentStroke, color, width }
+
+function toggleInlinePad(padKey) {
+  closeNumpad();
+  const wrap = document.getElementById('padwrap-' + padKey);
+  if (!wrap) return;
+  const opening = !wrap.classList.contains('open');
+  wrap.classList.toggle('open', opening);
+  if (opening) initInlinePad(padKey);
+}
+
+function initInlinePad(padKey) {
+  if (padInstances[padKey]) return;
+  const canvas = document.getElementById('padcvs-' + padKey);
+  if (!canvas) return;
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.max(300, rect.width) * dpr;
+  canvas.height = 200 * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  const inst = { canvas, ctx, strokes: [], cur: null, color: '#1E293B', width: 2.6, drawing: false, bgImg: null };
+  padInstances[padKey] = inst;
+
+  // Restore saved scratch image if exists
+  if (state.scratches[padKey]) {
+    const img = new Image();
+    img.onload = () => { inst.bgImg = img; redrawPad(padKey); };
+    img.src = state.scratches[padKey];
+  }
+
+  const getPos = e => {
+    const r = canvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX - r.left, y: t.clientY - r.top };
+  };
+  const onDown = e => {
+    e.preventDefault();
+    inst.drawing = true;
+    const p = getPos(e);
+    inst.cur = { color: inst.color, width: inst.width, pts: [p] };
+    ctx.strokeStyle = inst.color;
+    ctx.lineWidth = inst.width;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  };
+  const onMove = e => {
+    if (!inst.drawing || !inst.cur) return;
+    e.preventDefault();
+    const p = getPos(e);
+    inst.cur.pts.push(p);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  };
+  const onUp = () => {
+    if (!inst.drawing) return;
+    inst.drawing = false;
+    if (inst.cur && inst.cur.pts.length > 0) inst.strokes.push(inst.cur);
+    inst.cur = null;
+    persistPad(padKey);
+  };
+
+  canvas.addEventListener('mousedown', onDown);
+  canvas.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+  canvas.addEventListener('touchstart', onDown, { passive: false });
+  canvas.addEventListener('touchmove', onMove, { passive: false });
+  window.addEventListener('touchend', onUp);
+}
+
+function setPadPen(padKey, mode) {
+  const inst = padInstances[padKey];
+  if (!inst) return;
+  if (mode === 'black') { inst.color = '#1E293B'; inst.width = 2.6; }
+  else if (mode === 'red') { inst.color = '#E11D48'; inst.width = 2.8; }
+  else if (mode === 'eraser') { inst.color = '#FFFDF7'; inst.width = 16; }
+  document.querySelectorAll(`[data-padpen="${padKey}"]`).forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+}
+
+function redrawPad(padKey) {
+  const inst = padInstances[padKey];
+  if (!inst) return;
+  const { canvas, ctx } = inst;
+  const rect = canvas.getBoundingClientRect();
+  ctx.clearRect(0, 0, rect.width + 20, 220);
+  if (inst.bgImg) ctx.drawImage(inst.bgImg, 0, 0, rect.width, 200);
+  inst.strokes.forEach(st => {
+    ctx.strokeStyle = st.color;
+    ctx.lineWidth = st.width;
+    ctx.beginPath();
+    st.pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+    ctx.stroke();
+  });
+}
+
+function undoPad(padKey) {
+  const inst = padInstances[padKey];
+  if (!inst || !inst.strokes.length) return;
+  inst.strokes.pop();
+  redrawPad(padKey);
+  persistPad(padKey);
+}
+
+function clearPad(padKey) {
+  const inst = padInstances[padKey];
+  if (!inst) return;
+  inst.strokes = [];
+  inst.bgImg = null;
+  redrawPad(padKey);
+  delete state.scratches[padKey];
+  saveState();
+  updateScratchBtnBadge(padKey);
+}
+
+function persistPad(padKey) {
+  const inst = padInstances[padKey];
+  if (!inst) return;
+  try {
+    state.scratches[padKey] = exportPadWhiteDataURL(padKey);
+    saveState();
+    updateScratchBtnBadge(padKey);
+  } catch (_) {}
+}
+
+function updateScratchBtnBadge(padKey) {
+  const btn = document.getElementById('padbtn-' + padKey);
+  if (!btn) return;
+  const has = Boolean(state.scratches[padKey]);
+  btn.classList.toggle('has-ink', has);
+  btn.textContent = has ? '✏️ 本题演草纸（已留存笔迹 ✓）' : '✏️ 展开本题演草纸';
+}
+
+// =========================================================================
+// STAGE NAVIGATION
+// =========================================================================
+function jumpStage(n) {
+  closeNumpad();
+  if ((n === 2 || n === 4) && !state.preSubmitted) {
+    alert('请先完成第 ① 步单元微试卷并点击「交卷」，才能查看专属诊断与变式后测哦！');
+    return;
+  }
+  [1, 2, 3, 4].forEach(i => {
+    document.getElementById('stage-' + i).classList.toggle('active', i === n);
+    const tab = document.getElementById('tab-' + i);
+    tab.classList.toggle('active', i === n);
+    tab.classList.toggle('locked', (i === 2 || i === 4) && !state.preSubmitted);
+  });
+  if (n === 2) renderDiagnosis();
+  if (n === 3) renderLessons();
+  if (n === 4) renderPostTest();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =========================================================================
+// QUESTION RENDERER (Pre & Post shared)
+// =========================================================================
+function renderQuestionCard(q, idx, ansMap, prefix, onChoiceFn) {
+  const val = ansMap[q.id];
+  const padKey = `${prefix}_${q.id}`;
+  let inputHtml = '';
+
+  if (q.type === 'number') {
+    const strVal = val !== undefined && val !== '' ? String(val) : '';
+    inputHtml = `<div class="num-step-row">
+      <span class="step-lbl">填写结果：</span>
+      <button class="stylus-box ${strVal === '' ? 'empty' : ''}" id="sbox-${prefix}-${q.id}"
+        onclick="openNumpad('${prefix}','${q.id}',null,'第 ${idx + 1} 题答案')">${strVal || '点此填数字'}</button>
+      <span class="unit-lbl">${q.unit || ''}</span>
+    </div>`;
+  } else if (q.type === 'steps') {
+    const obj = (val && typeof val === 'object') ? val : {};
+    inputHtml = q.steps.map(st => {
+      const sv = obj[st.key] !== undefined && obj[st.key] !== '' ? String(obj[st.key]) : '';
+      return `<div class="num-step-row">
+        <span class="step-lbl">${st.label}</span>
+        <button class="stylus-box ${sv === '' ? 'empty' : ''}" id="sbox-${prefix}-${q.id}-${st.key}"
+          onclick="openNumpad('${prefix}','${q.id}','${st.key}','第 ${idx + 1} 题 ${st.label}')">${sv || '点此填数字'}</button>
+        <span class="unit-lbl">${st.unit || ''}</span>
+      </div>`;
+    }).join('');
+  } else if (q.type === 'tf') {
+    inputHtml = `<div class="tf-row">
+      <button class="tf-btn ${val === 'T' ? 'selected' : ''}" onclick="${onChoiceFn}('${q.id}', 'T')">✓ 正确</button>
+      <button class="tf-btn ${val === 'F' ? 'selected' : ''}" onclick="${onChoiceFn}('${q.id}', 'F')">✗ 错误</button>
+    </div>`;
+  } else if (q.type === 'choice') {
+    inputHtml = `<div class="choice-grid">
+      ${q.options.map(o => `<button class="choice-btn ${val === o.k ? 'selected' : ''}" onclick="${onChoiceFn}('${q.id}', '${o.k}')">${o.label}</button>`).join('')}
+    </div>`;
+  }
+
+  const svgHtml = q.svg ? `<div class="q-svg-wrap">${UNIT_DATA.svgs[q.svg]}</div>` : '';
+  const hasInk = Boolean(state.scratches[padKey]);
+  const scratchHtml = q.scratch ? `
+    <div class="q-tools-bar">
+      <button class="scratch-toggle-btn ${hasInk ? 'has-ink' : ''}" id="padbtn-${padKey}" onclick="toggleInlinePad('${padKey}')">
+        ${hasInk ? '✏️ 本题演草纸（已留存笔迹 ✓）' : '✏️ 展开本题演草纸'}
+      </button>
+      <span style="font-size:12px;color:var(--muted);">用电容笔打草稿，错题时可回看算式</span>
+    </div>
+    <div class="inline-pad-wrap" id="padwrap-${padKey}">
+      <div class="pad-toolbar">
+        <div class="pen-tools">
+          <button class="pen-btn active" data-padpen="${padKey}" data-mode="black" onclick="setPadPen('${padKey}','black')">🖊️ 黑笔演算</button>
+          <button class="pen-btn red" data-padpen="${padKey}" data-mode="red" onclick="setPadPen('${padKey}','red')">🔴 红笔辅助线</button>
+          <button class="pen-btn" data-padpen="${padKey}" data-mode="eraser" onclick="setPadPen('${padKey}','eraser')">🧽 橡皮</button>
+        </div>
+        <div class="pen-tools">
+          <button class="pen-btn" onclick="undoPad('${padKey}')">↩ 撤销</button>
+          <button class="pen-btn" onclick="clearPad('${padKey}')">🗑️ 清空</button>
+        </div>
+      </div>
+      <canvas class="inline-canvas" id="padcvs-${padKey}"></canvas>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <button class="ai-btn" id="aibtn-${padKey}" onclick="aiRecognizePad('${prefix}','${q.id}')">🤖 AI 识别手写并填答</button>
+        <span style="font-size:12px;color:var(--muted);">写完算式点此按钮，DeepSeek 自动识图填入答案</span>
+      </div>
+      <div class="ai-status-note" id="ainote-${padKey}"></div>
+    </div>
+  ` : '';
+
+  return `<div class="q-card" id="card-${prefix}-${q.id}">
+    <div class="q-head">
+      <div class="q-stem"><span class="q-num">${idx + 1}</span>${q.stem}</div>
+      <span class="tag">${UNIT_DATA.kps[q.kp].name.split(/[与&]/)[0].trim()}</span>
+    </div>
+    <div class="q-body">
+      ${svgHtml}
+      <div class="q-input-area">${inputHtml}</div>
+    </div>
+    ${scratchHtml}
+    <div id="fb-${prefix}-${q.id}"></div>
+  </div>`;
+}
+
+// =========================================================================
+// STAGE 1: PRE-TEST
+// =========================================================================
+function renderPreTest() {
+  Object.keys(padInstances).forEach(k => { if (k.startsWith('pre_')) delete padInstances[k]; });
+  const wrap = document.getElementById('pretest-container');
+  let lastSec = '', html = '';
+  UNIT_DATA.preTest.forEach((q, i) => {
+    if (q.section !== lastSec) {
+      lastSec = q.section;
+      html += `<div class="sec-title">${q.section}</div>`;
+    }
+    html += renderQuestionCard(q, i, state.preAnswers, 'pre', 'setPreChoice');
+  });
+  wrap.innerHTML = html;
+  updateAnsweredCount();
+}
+
+function setPreChoice(qid, val) {
+  closeNumpad();
+  state.preAnswers[qid] = val;
+  saveState();
+  renderPreTest();
+}
+
+function getFinalVal(q, raw) {
+  if (q.type === 'steps') return (raw && typeof raw === 'object') ? raw.final : '';
+  return raw;
+}
+
+function isQuestionAnswered(q, raw) {
+  const v = getFinalVal(q, raw);
+  return v !== undefined && String(v).trim() !== '';
+}
+
+function updateAnsweredCount() {
+  const cnt = UNIT_DATA.preTest.filter(q => isQuestionAnswered(q, state.preAnswers[q.id])).length;
+  document.getElementById('answered-count').textContent = `已答 ${cnt} / ${UNIT_DATA.preTest.length}`;
+}
+
+function isCorrect(q, raw) {
+  const v = getFinalVal(q, raw);
+  if (v === undefined || String(v).trim() === '') return false;
+  if (q.type === 'number' || q.type === 'steps') {
+    const num = parseFloat(v);
+    return !Number.isNaN(num) && Math.abs(num - q.answer) < 1e-6;
+  }
+  return v === q.answer;
+}
+
+function submitPreTest() {
+  closeNumpad();
+  const unanswered = UNIT_DATA.preTest.filter(q => !isQuestionAnswered(q, state.preAnswers[q.id]));
+  if (unanswered.length > 0 && !confirm(`还有 ${unanswered.length} 题未填写最终答案，确定直接交卷诊断吗？`)) {
+    return;
+  }
+  let score = 0;
+  const weakSet = new Set();
+  const wrongDetails = [];
+  UNIT_DATA.preTest.forEach((q, i) => {
+    const raw = state.preAnswers[q.id];
+    if (isCorrect(q, raw)) {
+      score += 10;
+    } else {
+      weakSet.add(q.kp);
+      const fv = getFinalVal(q, raw);
+      const parsed = (q.type === 'number' || q.type === 'steps') ? parseFloat(fv) : fv;
+      const stepObj = (q.type === 'steps' && raw && typeof raw === 'object') ? raw : {};
+      let userDisplay = (fv === undefined || fv === '') ? '（未作答）'
+        : (q.type === 'tf' ? (fv === 'T' ? '✓ 正确' : '✗ 错误') : fv);
+      if (q.type === 'steps' && Object.keys(stepObj).length) {
+        userDisplay = q.steps.map(st => `${st.label.replace(/^[①②③]\s*/, '')} ${stepObj[st.key] || '空'}${st.unit}`).join(' ｜ ');
+      }
+      wrongDetails.push({
+        qIndex: i + 1, qId: q.id, kp: q.kp, stem: q.stem,
+        userVal: userDisplay,
+        correctVal: q.type === 'tf' ? (q.answer === 'T' ? '✓ 正确' : '✗ 错误') : (q.answer + (q.unit ? ' ' + q.unit : (q.steps ? ' ' + q.steps[q.steps.length - 1].unit : ''))),
+        reason: (fv === undefined || fv === '') ? '本题未作答，我们先一起补齐这个考点！' : q.diagnose(parsed, stepObj),
+        scratchKey: 'pre_' + q.id
+      });
+    }
+  });
+  state.preSubmitted = true;
+  state.score = score;
+  state.weakKps = Array.from(weakSet);
+  state.wrongDetails = wrongDetails;
+  state.postAnswers = {};
+  state.postSubmitted = false;
+  state.fixedKps = [];
+  state.showAllLessons = state.weakKps.length === 0;
+  saveState();
+  document.getElementById('tab-1').classList.add('done');
+  jumpStage(2);
+}
+
+function fillDemoErrors() {
+  state.preAnswers = {
+    Q1: '48',
+    Q2: '3',
+    Q3: '100',
+    Q4: 'F',
+    Q5: 'T',
+    Q6: 'A',
+    Q7: 'B',
+    Q8: 'D',
+    Q9: { s1: '40', s2: '24', final: '64' },
+    Q10: { s1: '36', final: '180' }
+  };
+  saveState();
+  renderPreTest();
+  submitPreTest();
+}
+
+function resetAll() {
+  if (!confirm('确定清空作答、演草笔迹和诊断进度，重新开始吗？')) return;
+  state = { preAnswers: {}, preSubmitted: false, weakKps: [], wrongDetails: [], score: 0, postAnswers: {}, postSubmitted: false, fixedKps: [], showAllLessons: false, scratches: {}, aiReviews: {} };
+  saveState();
+  document.getElementById('tab-1').classList.remove('done');
+  renderPreTest();
+  jumpStage(1);
+}
+
+// =========================================================================
+// STAGE 2: DIAGNOSIS REPORT (WITH SAVED SCRATCHPAD REVIEW)
+// =========================================================================
+function renderDiagnosis() {
+  const box = document.getElementById('diagnosis-content');
+  const weakCnt = state.weakKps.length;
+  const cheer = state.score === 100
+    ? '🎉 太惊艳啦！100 分全对！可以直接去挑几个 B 站微课巩固或挑战进阶变式题！'
+    : `你已经稳稳拿下了 ${state.score} 分！错题集中在 ${weakCnt} 个薄弱点，看完动画 + B站名师课，几分钟就能补齐！`;
+
+  const radarHtml = Object.values(UNIT_DATA.kps).map(kp => {
+    const isWeak = state.weakKps.includes(kp.id);
+    const isFixed = state.fixedKps.includes(kp.id);
+    const cls = isFixed ? 'fixed' : (isWeak ? 'weak' : 'ok');
+    const badge = isFixed ? '<span class="tag ok">✅ 后测已修补</span>'
+      : (isWeak ? '<span class="tag err">⚠️ 薄弱缺口</span>' : '<span class="tag ok">✅ 已稳固</span>');
+    return `<div class="kp-pill-card ${cls}">
+      <div><strong style="font-size:14px;">${kp.name}</strong><div style="font-size:12px;color:var(--muted);">${kp.formula}</div></div>
+      ${badge}
+    </div>`;
+  }).join('');
+
+  const wrongHtml = state.wrongDetails.length === 0
+    ? `<div class="q-card" style="text-align:center;color:var(--ok);font-weight:800;">🌟 本次试卷零错题，全部 6 个核心考点均已掌握！</div>`
+    : state.wrongDetails.map(w => {
+      const savedImg = state.scratches[w.scratchKey];
+      const aiRev = state.aiReviews && state.aiReviews[w.scratchKey];
+      const aiHtml = aiRev && aiRev.review
+        ? `<div class="ai-diag-card"><strong>🤖 DeepSeek 老师看图精诊：</strong>${aiRev.review}</div>`
+        : (savedImg ? `<div id="aidiag-${w.scratchKey}" style="margin-top:8px;">
+            <button class="ai-btn" onclick="aiDiagnoseSavedWrong('${w.qId}','${w.scratchKey}')">🤖 请 DeepSeek 细看这份手写草稿诊断错因</button>
+          </div>` : '');
+      const imgBlock = savedImg ? `<div class="saved-scratch-box">
+        <div style="font-size:12.5px;font-weight:800;color:#B45309;margin-bottom:6px;">📝 你当时的手写演草笔迹（对照看看是思路错还是口算错）：</div>
+        <img src="${savedImg}" alt="手写草稿">
+        ${aiHtml}
+      </div>` : '';
+      return `<div class="wrong-item">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong>第 ${w.qIndex} 题 · ${w.stem}</strong>
+          <span class="tag err">${UNIT_DATA.kps[w.kp].name}</span>
+        </div>
+        <div style="margin-top:8px;font-size:14px;">
+          你的答案：<strong style="color:var(--err);">${w.userVal}</strong>
+          &nbsp;&nbsp;|&nbsp;&nbsp;
+          正确答案：<strong style="color:var(--ok);">${w.correctVal}</strong>
+        </div>
+        <div class="diag-box">🔍 <strong>错因精准诊断：</strong>${w.reason}</div>
+        ${imgBlock}
+      </div>`;
+    }).join('');
+
+  box.innerHTML = `
+    <div class="score-hero">
+      <div>
+        <div style="font-size:13px;color:#93C5FD;font-weight:700;">第六单元《多边形的面积》体检结果</div>
+        <div class="score-big">${state.score} <span style="font-size:18px;color:#E2E8F0;">/ 100 分</span></div>
+        <div class="score-sub">${cheer}</div>
+      </div>
+      <button class="primary-btn" style="background:#FDE047;color:#0F172A;" onclick="jumpStage(3)">
+        📺 下一步：看动画 + B站名师讲解 (${weakCnt || '全部'})
+      </button>
+    </div>
+    <div class="sec-title">📡 本单元 6 大考点体检雷达</div>
+    <div class="kp-radar">${radarHtml}</div>
+    <div class="sec-title">🔍 错题逐题错因分析（共 ${state.wrongDetails.length} 题）</div>
+    ${wrongHtml}
+    <div class="submit-bar">
+      <button class="secondary-btn" onclick="jumpStage(1)">⬅ 返回查看原卷</button>
+      <button class="primary-btn" onclick="jumpStage(3)">🎯 去第 ③ 步：看图文动画与 B 站视频</button>
+    </div>
+  `;
+}
+
+// =========================================================================
+// STAGE 3: TARGETED LESSONS + INTERACTIVE DEMOS + BILIBILI FOCUS PLAYER
+// =========================================================================
+function buildInteractiveDemo(kpId) {
+  if (kpId === 'KP1') {
+    return `<div class="demo-stage">
+      <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:6px;">🎬 动手实验：为什么平行四边形面积 = 底 × 高，而不是 底 × 斜边？</div>
+      <svg viewBox="0 0 320 120" width="300" height="112" style="max-width:100%;">
+        <polygon points="80,22 230,22 190,98 80,98" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+        <polygon id="kp1-tri" class="anim-piece" points="80,22 80,98 40,98" fill="#FDE047" stroke="#D97706" stroke-width="2"/>
+        <line x1="80" y1="22" x2="80" y2="98" stroke="#E11D48" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="128" y="114" font-size="12.5" font-weight="700" fill="#1E293B">底 = 拼成的长方形的长</text>
+      </svg>
+      <div class="demo-controls">
+        <button class="demo-btn" onclick="document.getElementById('kp1-tri').style.transform='translateX(150px)'">✂️ 剪下左边，平移到右边！</button>
+        <button class="demo-btn alt" onclick="document.getElementById('kp1-tri').style.transform='translateX(0)'">↩ 还原</button>
+      </div>
+    </div>`;
+  }
+  if (kpId === 'KP2') {
+    return `<div class="demo-stage">
+      <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:6px;">🎬 动手实验：为什么三角形算面积要 ÷2，反求高要先 ×2？</div>
+      <svg viewBox="0 0 300 120" width="280" height="112" style="max-width:100%;">
+        <polygon points="90,22 190,96 50,96" fill="#FFE4E6" stroke="#E11D48" stroke-width="2.2"/>
+        <polygon id="kp2-copy" class="anim-piece" style="transform-origin:140px 59px;opacity:0.25;" points="90,22 190,96 50,96" fill="#BFDBFE" stroke="#2563EB" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="72" y="115" font-size="12.5" font-weight="700" fill="#1E293B">2 个完全一样的三角形 = 1 个平行四边形</text>
+      </svg>
+      <div class="demo-controls">
+        <button class="demo-btn" onclick="const e=document.getElementById('kp2-copy');e.style.opacity='0.9';e.style.transform='rotate(180deg)'">🔄 复制并旋转 180° 拼接！</button>
+        <button class="demo-btn alt" onclick="const e=document.getElementById('kp2-copy');e.style.opacity='0.25';e.style.transform='rotate(0deg)'">↩ 还原</button>
+      </div>
+    </div>`;
+  }
+  if (kpId === 'KP3') {
+    return `<div class="demo-stage">
+      <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:6px;">🎬 动手实验：为什么梯形公式是 (上底 + 下底) × 高 ÷ 2？</div>
+      <svg viewBox="0 0 320 120" width="300" height="112" style="max-width:100%;">
+        <polygon points="75,24 135,24 175,94 45,94" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2.2"/>
+        <polygon id="kp3-copy" class="anim-piece" style="transform-origin:155px 59px;opacity:0.2;" points="75,24 135,24 175,94 45,94" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="64" y="114" font-size="12.5" font-weight="700" fill="#1E293B">拼成平行四边形的底 = 上底 + 下底</text>
+      </svg>
+      <div class="demo-controls">
+        <button class="demo-btn" onclick="const e=document.getElementById('kp3-copy');e.style.opacity='0.92';e.style.transform='rotate(180deg)'">🧩 倒扣拼成平行四边形！</button>
+        <button class="demo-btn alt" onclick="const e=document.getElementById('kp3-copy');e.style.opacity='0.2';e.style.transform='rotate(0deg)'">↩ 还原</button>
+      </div>
+    </div>`;
+  }
+  if (kpId === 'KP4') {
+    return `<div class="demo-stage">
+      <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:6px;">🎬 动手拖一拖：在平行线间滑动顶点，看看三角形面积变不变？</div>
+      <svg viewBox="0 0 300 112" width="280" height="104" style="max-width:100%;">
+        <line x1="15" y1="22" x2="285" y2="22" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4"/>
+        <line x1="15" y1="92" x2="285" y2="92" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4"/>
+        <polygon id="kp4-tri" points="145,22 95,92 205,92" fill="rgba(22,163,74,0.2)" stroke="#16A34A" stroke-width="2.5"/>
+        <circle id="kp4-dot" cx="145" cy="22" r="6" fill="#E11D48"/>
+      </svg>
+      <div style="margin-top:6px;">
+        <input type="range" min="30" max="270" value="145" style="width:220px;" oninput="document.getElementById('kp4-tri').setAttribute('points', this.value+',22 95,92 205,92');document.getElementById('kp4-dot').setAttribute('cx', this.value);">
+        <div style="font-size:13px;font-weight:800;color:#16A34A;">底 = 6 cm · 高 = 4 cm · 面积始终 = 12 cm²（稳如泰山！）</div>
+      </div>
+    </div>`;
+  }
+  if (kpId === 'KP5') {
+    return `<div class="demo-stage">
+      <div style="font-size:13px;font-weight:700;color:#475569;margin-bottom:6px;">🎬 组合图形两大绝招：分割相加 vs 添补相减</div>
+      <svg viewBox="0 0 280 124" width="260" height="114" style="max-width:100%;">
+        <polygon points="40,20 160,20 160,60 230,60 230,104 40,104" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+        <line id="kp5-split" x1="160" y1="60" x2="160" y2="104" stroke="#E11D48" stroke-width="2.5" stroke-dasharray="5,4"/>
+        <rect id="kp5-add" x="160" y="20" width="70" height="40" fill="rgba(245,158,11,0.28)" stroke="#D97706" stroke-width="2" stroke-dasharray="5,4" style="opacity:0;transition:opacity 0.4s;"/>
+      </svg>
+      <div class="demo-controls">
+        <button class="demo-btn" onclick="document.getElementById('kp5-split').style.opacity='1';document.getElementById('kp5-add').style.opacity='0';">✂️ 分割法：左右两块相加</button>
+        <button class="demo-btn alt" onclick="document.getElementById('kp5-split').style.opacity='0';document.getElementById('kp5-add').style.opacity='1';">➕ 添补法：补大长方形减黄块</button>
+      </div>
+    </div>`;
+  }
+  return `<div class="demo-stage">
+    <div style="font-size:13.5px;font-weight:800;color:#0F172A;">📏 单位对齐检查尺（做题前必扫一眼）</div>
+    <div style="margin-top:8px;font-size:15px;font-weight:800;color:var(--primary);">
+      1 m = 10 dm = 100 cm &nbsp;｜&nbsp; 50 cm = 0.5 m &nbsp;｜&nbsp; 40 cm = 0.4 m
+    </div>
+  </div>`;
+}
+
+function toggleBiliPlayer(kpId) {
+  const wrap = document.getElementById('biliwrap-' + kpId);
+  const tip = document.getElementById('bilitip-' + kpId);
+  const btn = document.getElementById('bilibtn-' + kpId);
+  const v = UNIT_DATA.kps[kpId].video;
+  if (!wrap) return;
+  const opening = !wrap.classList.contains('open');
+  if (!opening) {
+    wrap.classList.remove('open');
+    wrap.innerHTML = '';
+    btn.textContent = '▶ 页内播放 B站名师课（防分心）';
+    return;
+  }
+  if (!navigator.onLine) {
+    tip.textContent = '📡 当前 iPad 处于离线状态，联网后点击即可在页内观看 B 站视频；离线时可先看上方图文与动画精讲！';
+    return;
+  }
+  tip.textContent = '🛡️ 已开启纯净页内播放（无弹幕、无推荐流防分心）；如需切换超清或全屏，可点右侧“去B站原页”。';
+  const src = `https://player.bilibili.com/player.html?bvid=${v.bvid}&cid=${v.cid}&page=1&danmaku=0&autoplay=0`;
+  wrap.innerHTML = `<iframe src="${src}" allowfullscreen="true" scrolling="no" referrerpolicy="no-referrer"></iframe>`;
+  wrap.classList.add('open');
+  btn.textContent = '⏹ 收起视频播放器';
+}
+
+function buildBiliBlock(kp) {
+  const v = kp.video;
+  const origUrl = `https://www.bilibili.com/video/${v.bvid}`;
+  const searchUrl = `https://search.bilibili.com/all?keyword=${encodeURIComponent(v.searchKw)}`;
+  return `<div class="bili-card">
+    <div class="bili-head">
+      <div class="bili-meta">
+        <strong>📺 B站精选名师讲解：${v.title}</strong>
+        <span>UP主：${v.up} · 时长 ${v.dur} · ${v.views} · 编号 ${v.bvid}</span>
+      </div>
+      <div class="bili-actions">
+        <button class="bili-play-btn" id="bilibtn-${kp.id}" onclick="toggleBiliPlayer('${kp.id}')">▶ 页内播放 B站名师课（防分心）</button>
+        <a class="bili-link" href="${origUrl}" target="_blank" rel="noopener">↗ 去B站原页</a>
+        <a class="bili-link" href="${searchUrl}" target="_blank" rel="noopener">🔎 同类微课</a>
+      </div>
+    </div>
+    <div class="bili-offline-tip" id="bilitip-${kp.id}"></div>
+    <div class="bili-player-wrap" id="biliwrap-${kp.id}"></div>
+  </div>`;
+}
+
+function toggleShowAllLessons() {
+  state.showAllLessons = !state.showAllLessons;
+  renderLessons();
+}
+
+function renderLessons() {
+  const tips = UNIT_DATA.tips;
+  document.getElementById('unit-tips-box').innerHTML = `
+    <h3 style="margin:0;font-size:18px;color:#1E3A8A;">💡 第六单元《多边形的面积》全景导航 Tips</h3>
+    <div class="tips-grid">
+      <div class="tip-card"><h4>🧭 这一单元学的什么？</h4><p>${tips.what}</p></div>
+      <div class="tip-card"><h4>🌍 为什么要学它？</h4><p>${tips.why}</p></div>
+      <div class="tip-card"><h4>🔑 通用解题 3 步思路</h4><p>${tips.strategy}</p></div>
+    </div>
+  `;
+
+  const weakIds = state.weakKps;
+  const toShow = (state.showAllLessons || weakIds.length === 0) ? Object.keys(UNIT_DATA.kps) : weakIds;
+
+  document.getElementById('lesson-section-title').textContent =
+    (weakIds.length > 0 && !state.showAllLessons)
+      ? `🎯 你的专属薄弱考点精讲（仅展开本次错题涉及的 ${weakIds.length} 个点）`
+      : '📚 本单元全部 6 个核心考点精讲（图文 + 动画 + B站视频）';
+
+  const btn = document.getElementById('toggle-all-lessons-btn');
+  btn.style.display = weakIds.length > 0 ? 'inline-flex' : 'none';
+  btn.textContent = state.showAllLessons ? `只看我的 ${weakIds.length} 个薄弱点` : '展开全部 6 个考点';
+
+  document.getElementById('lessons-container').innerHTML = toShow.map(id => {
+    const kp = UNIT_DATA.kps[id];
+    const isWeak = weakIds.includes(id);
+    return `<div class="lesson-card ${isWeak ? 'weak-hl' : ''}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h3 style="margin:0;font-size:17px;">${kp.name}</h3>
+        ${isWeak ? '<span class="tag warn">⚠️ 本次错题缺口 · 重点掌握</span>' : '<span class="tag ok">✓ 复习巩固</span>'}
+      </div>
+      <div class="formula-box">📌 核心公式：${kp.formula}</div>
+      ${buildInteractiveDemo(id)}
+      <ul style="margin:10px 0 6px;padding-left:20px;font-size:14px;color:#334155;">
+        ${kp.tipSteps.map(s => `<li style="margin-bottom:4px;">${s}</li>`).join('')}
+      </ul>
+      <div class="diag-box">🚨 <strong>避坑红灯：</strong>${kp.pitfall}</div>
+      ${buildBiliBlock(kp)}
+    </div>`;
+  }).join('');
+
+  document.getElementById('to-posttest-bar').style.display = state.preSubmitted ? 'flex' : 'none';
+}
+
+// =========================================================================
+// STAGE 4: VARIANT POST-TEST
+// =========================================================================
+function getActivePostQuestions() {
+  const targetKps = state.weakKps.length > 0 ? state.weakKps : ['KP2', 'KP3', 'KP5'];
+  const list = [];
+  targetKps.forEach(k => (UNIT_DATA.postTestBank[k] || []).forEach(q => list.push(q)));
+  return list;
+}
+
+function startPostTest() { jumpStage(4); }
+
+function setPostChoice(qid, val) {
+  closeNumpad();
+  state.postAnswers[qid] = val;
+  saveState();
+  renderPostTest();
+}
+
+function renderPostTest() {
+  Object.keys(padInstances).forEach(k => { if (k.startsWith('post_')) delete padInstances[k]; });
+  const wrap = document.getElementById('posttest-content');
+  const qs = getActivePostQuestions();
+  const isBonus = state.weakKps.length === 0;
+  let html = `<div class="paper-banner">
+    <div>
+      <h2>${isBonus ? '🏆 学霸进阶变式挑战（共 ' + qs.length + ' 题）' : '🎯 专属“缺口修补”变式后测（共 ' + qs.length + ' 题）'}</h2>
+      <p>${isBonus ? '初测拿了满分！再挑战几道高阶变式题验证实力。' : '只针对你刚才做错的 ' + state.weakKps.length + ' 个考点出换数字变式题，全对即点亮「✅ 缺口已修补」！'}</p>
+    </div>
+    <span class="tag blue">每考点 2 道变式</span>
+  </div>`;
+
+  qs.forEach((q, i) => {
+    html += renderQuestionCard(q, i, state.postAnswers, 'post', 'setPostChoice');
+  });
+
+  html += `<div class="submit-bar">
+    <button class="secondary-btn" onclick="jumpStage(3)">⬅ 回看图文与 B 站视频</button>
+    <button class="primary-btn" onclick="submitPostTest()">✅ 提交后测，检验是否掌握！</button>
+  </div>
+  <div id="posttest-summary"></div>`;
+
+  wrap.innerHTML = html;
+  if (state.postSubmitted) showPostFeedback();
+}
+
+function submitPostTest() {
+  closeNumpad();
+  const qs = getActivePostQuestions();
+  const byKp = {};
+  qs.forEach(q => {
+    if (!byKp[q.kp]) byKp[q.kp] = { total: 0, right: 0 };
+    byKp[q.kp].total += 1;
+    if (isCorrect(q, state.postAnswers[q.id])) byKp[q.kp].right += 1;
+  });
+  const fixed = [];
+  Object.entries(byKp).forEach(([kp, r]) => {
+    if (r.right === r.total) fixed.push(kp);
+  });
+  state.postSubmitted = true;
+  state.fixedKps = fixed;
+  saveState();
+  showPostFeedback();
+}
+
+function showPostFeedback() {
+  const qs = getActivePostQuestions();
+  let rightCnt = 0;
+  qs.forEach(q => {
+    const raw = state.postAnswers[q.id];
+    const ok = isCorrect(q, raw);
+    if (ok) rightCnt += 1;
+    const fb = document.getElementById('fb-post-' + q.id);
+    if (!fb) return;
+    if (ok) {
+      fb.innerHTML = `<div class="pt-fb ok">✅ 答对啦！这个考点的套路你已经掌握！</div>`;
+    } else {
+      const fv = getFinalVal(q, raw);
+      const parsed = (q.type === 'number' || q.type === 'steps') ? parseFloat(fv) : fv;
+      const stepObj = (q.type === 'steps' && raw && typeof raw === 'object') ? raw : {};
+      const reason = (fv === undefined || fv === '') ? '本题未填，再试一次！' : q.diagnose(parsed, stepObj);
+      fb.innerHTML = `<div class="pt-fb err">❌ 还差一点点！${reason}</div>`;
+    }
+  });
+  const sum = document.getElementById('posttest-summary');
+  const allPassed = rightCnt === qs.length;
+  if (allPassed) document.getElementById('tab-4').classList.add('done');
+  sum.innerHTML = `<div class="score-hero" style="margin-top:16px;background:${allPassed ? 'linear-gradient(135deg,#15803D,#16A34A)' : 'linear-gradient(135deg,#B45309,#D97706)'};">
+    <div>
+      <div style="font-size:22px;font-weight:900;">${allPassed ? '🎉 恭喜！本单元全部薄弱缺口已修补通关！' : `本次后测答对 ${rightCnt} / ${qs.length} 题，已修补 ${state.fixedKps.length} 个考点`}</div>
+      <div class="score-sub">${allPassed ? '可以回「② 错题诊断报告」看全部变绿的体检雷达啦！' : '看看上面标红的错题提示，改完再点一次「提交后测」即可过关！'}</div>
+    </div>
+    <button class="primary-btn" style="background:#fff;color:#0F172A;" onclick="jumpStage(2)">📡 查看最新体检雷达</button>
+  </div>`;
+}
+
+// === INIT ===
+updateParentCfgBadge();
+renderPreTest();
+if (state.preSubmitted) {
+  document.getElementById('tab-1').classList.add('done');
+  document.getElementById('tab-2').classList.remove('locked');
+  document.getElementById('tab-4').classList.remove('locked');
+}
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

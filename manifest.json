@@ -1,0 +1,8 @@
+{
+  "name": "五上数学 · 第六单元《多边形的面积》闭环通关",
+  "short_name": "数学闭环手账",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F7FC",
+  "theme_color": "#2563EB"
+}
