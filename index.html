@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="多边形面积通关">
-<title>多边形的面积 · 五年级数学通关手账</title>
+<title>第六单元《多边形的面积》· 五上数学通关手账</title>
 <link rel="manifest" href="./manifest.json">
 <style>
   :root {
@@ -50,8 +50,15 @@
     max-width: 1040px; margin: 0 auto;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .brand h1 { margin: 0; font-size: clamp(18px, 2.3vw, 22px); font-weight: 800; }
+  .brand h1 { margin: 0; font-size: clamp(17px, 2.2vw, 22px); font-weight: 800; }
   .brand p { margin: 2px 0 0; font-size: 12.5px; color: #E0E7FF; }
+  .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .star-pill {
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    background: linear-gradient(135deg, #FEF08A, #FACC15); color: #713F12;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
   .top-btn {
     padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
     background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.28);
@@ -87,23 +94,28 @@
   .tag.ok { background: var(--ok-bg); color: var(--ok); }
   .tag.warn { background: var(--warn-bg); color: var(--warn); }
   .tag.err { background: var(--err-bg); color: var(--err); }
+  .tag.gold { background: #FEF9C3; color: #A16207; }
 
   .primary-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 13px 22px; border-radius: 14px; font-size: 15px; font-weight: 800;
+    padding: 12px 20px; border-radius: 14px; font-size: 15px; font-weight: 800;
     background: linear-gradient(135deg, #2563EB, #4F46E5); color: #fff;
     box-shadow: 0 5px 16px rgba(37, 99, 235, 0.25);
   }
   .green-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 13px 22px; border-radius: 14px; font-size: 15px; font-weight: 800;
+    padding: 12px 20px; border-radius: 14px; font-size: 15px; font-weight: 800;
     background: linear-gradient(135deg, #16A34A, #15803D); color: #fff;
     box-shadow: 0 5px 16px rgba(22, 163, 74, 0.25);
   }
   .secondary-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 11px 16px; border-radius: 13px; font-size: 14px; font-weight: 800;
+    padding: 10px 15px; border-radius: 13px; font-size: 14px; font-weight: 800;
     background: #E2E8F0; color: #1E293B;
+  }
+  .refresh-btn {
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    background: #FEF3C7; color: #92400E; border: 1.5px solid #FCD34D;
   }
 
   /* ==================== STAGE 1: 60s WARMUP REVIEW ==================== */
@@ -111,14 +123,12 @@
     background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 100%);
     border: 2px solid #C7D2FE; border-radius: 20px; padding: 18px 20px; margin-bottom: 16px;
   }
-  .warmup-hero h2 { margin: 0 0 4px; font-size: 20px; color: #1E3A8A; }
+  .warmup-hero h2 { margin: 0 0 4px; font-size: 19.5px; color: #1E3A8A; }
   .warmup-hero p { margin: 0; font-size: 13.5px; color: #475569; }
   .tips-3col {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px;
   }
-  .tip-mini {
-    background: #fff; border-radius: 14px; padding: 13px 15px; border: 1px solid #E0E7FF;
-  }
+  .tip-mini { background: #fff; border-radius: 14px; padding: 13px 15px; border: 1px solid #E0E7FF; }
   .tip-mini h4 { margin: 0 0 5px; font-size: 14.5px; color: var(--primary); }
   .tip-mini p { margin: 0; font-size: 13px; color: #334155; }
 
@@ -130,27 +140,21 @@
     padding: 15px; box-shadow: var(--shadow); text-align: center; transition: border-color 0.2s;
   }
   .magic-card.awakened { border-color: #22C55E; background: #FAFFF9; }
-  .magic-card-head {
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
-  }
+  .magic-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   .magic-formula {
     margin: 8px 0; padding: 7px 10px; border-radius: 10px;
     background: #FEFCE8; color: #854D0E; font-weight: 800; font-size: 14.5px;
   }
-  .magic-btn {
-    padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 800;
-    background: var(--primary); color: #fff;
-  }
+  .magic-btn { padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; background: var(--primary); color: #fff; }
   .anim-piece { transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease; }
 
   .start-tier-box {
-    background: #fff; border: 2px solid #DBEAFE; border-radius: 20px; padding: 18px 20px;
-    box-shadow: var(--shadow);
+    background: #fff; border: 2px solid #DBEAFE; border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow);
   }
   .tier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
   .tier-launch {
     border: 2px solid var(--border); border-radius: 16px; padding: 15px 16px; text-align: left;
-    background: #F8FAFC; display: flex; flex-direction: column; gap: 6px; transition: all 0.16s;
+    background: #F8FAFC; display: flex; flex-direction: column; gap: 6px;
   }
   .tier-launch.basic { border-color: #86EFAC; background: #F0FDF4; }
   .tier-launch.standard { border-color: #93C5FD; background: #EFF6FF; }
@@ -171,10 +175,7 @@
   .q-dot.answered { background: #DBEAFE; color: #1D4ED8; }
   .q-dot.current { border-color: var(--primary); background: var(--primary); color: #fff; transform: scale(1.06); }
 
-  /* Split layout on iPad landscape / stacked cleanly on portrait */
-  .exam-split {
-    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; align-items: stretch;
-  }
+  .exam-split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; align-items: stretch; }
   .exam-split.no-pad { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
   .exam-left, .exam-right {
     background: #fff; border-radius: 20px; padding: 18px 20px;
@@ -190,8 +191,7 @@
 
   .num-step-row {
     display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    background: #F8FAFC; padding: 10px 12px; border-radius: 12px; border: 1px solid #E2E8F0;
-    margin-bottom: 8px;
+    background: #F8FAFC; padding: 10px 12px; border-radius: 12px; border: 1px solid #E2E8F0; margin-bottom: 8px;
   }
   .step-lbl { font-size: 14px; font-weight: 700; color: #334155; }
   .stylus-box {
@@ -217,10 +217,8 @@
   }
   .tf-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 
-  /* Always-ready Fixed Inline Scratchpad */
-  .pad-head {
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
-  }
+  /* Fixed Inline Scratchpad */
+  .pad-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
   .pen-tools { display: flex; gap: 5px; flex-wrap: wrap; }
   .pen-btn {
     padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;
@@ -255,18 +253,21 @@
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
 
-  /* ==================== STAGE 3: MICRO-LOOP (DIAGNOSIS + 40s VOICE LESSON + 2-Q PASS) ==================== */
+  /* ==================== STAGE 3: MICRO-LOOP ==================== */
   .score-hero {
     background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
     color: #fff; border-radius: 20px; padding: 18px 22px; margin-bottom: 14px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
   }
   .score-big { font-size: 42px; font-weight: 900; color: #FDE047; line-height: 1; }
-  .score-sub { font-size: 13.5px; color: #CBD5E1; margin-top: 4px; }
-
-  .kp-radar {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-bottom: 14px;
+  .score-sub { font-size: 13.5px; color: #CBD5E1; margin-top: 5px; }
+  .star-earned-banner {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+    padding: 5px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+    background: rgba(250, 204, 21, 0.22); border: 1px solid rgba(250, 204, 21, 0.5); color: #FEF08A;
   }
+
+  .kp-radar { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-bottom: 14px; }
   .kp-chip {
     background: #fff; border-radius: 13px; padding: 10px 12px; border: 2px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 6px; text-align: left;
@@ -276,7 +277,6 @@
   .kp-chip.ok { border-color: #BBF7D0; background: #FAFFFA; }
   .kp-chip.selected { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25); border-color: var(--primary); }
 
-  /* Micro-Loop Video Lesson Shell */
   .micro-shell {
     background: #fff; border-radius: 22px; padding: 18px 20px;
     border: 2px solid #C7D2FE; box-shadow: var(--shadow); margin-bottom: 16px;
@@ -286,9 +286,7 @@
     background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
     border: 1.5px solid #BFDBFE;
   }
-  .video-head {
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
-  }
+  .video-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
   .video-head strong { font-size: 15px; color: #1E3A8A; }
   .video-links { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
   .video-ext {
@@ -317,21 +315,13 @@
     background: #EEF2FF; border-left: 4px solid #6366F1; font-size: 13.5px; color: #1E1B4B;
   }
 
-  /* Immediate 2-Question Checkpoint inside the same KP Card */
-  .micro-quiz-box {
-    margin-top: 16px; padding-top: 16px; border-top: 2px dashed #CBD5E1;
-  }
-  .mq-card {
-    background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 15px;
-    padding: 14px 16px; margin-bottom: 10px;
-  }
+  .micro-quiz-box { margin-top: 16px; padding-top: 16px; border-top: 2px dashed #CBD5E1; }
+  .mq-card { background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 15px; padding: 14px 16px; margin-bottom: 10px; }
   .pt-fb { margin-top: 8px; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; }
   .pt-fb.ok { background: var(--ok-bg); color: var(--ok); }
   .pt-fb.err { background: var(--err-bg); color: var(--err); }
 
-  details.wrong-review-box {
-    background: #fff; border: 1.5px solid #FECACA; border-radius: 16px; padding: 12px 16px; margin-bottom: 14px;
-  }
+  details.wrong-review-box { background: #fff; border: 1.5px solid #FECACA; border-radius: 16px; padding: 12px 16px; margin-bottom: 14px; }
   details.wrong-review-box summary { cursor: pointer; font-weight: 800; color: #B91C1C; font-size: 14.5px; }
   .wrong-item { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #FECACA; }
   .saved-scratch-box { margin-top: 8px; padding: 8px; border-radius: 10px; background: #FFFDF7; border: 1px dashed #F59E0B; }
@@ -349,30 +339,47 @@
   .numpad-inner { max-width: 520px; margin: 0 auto; }
   .numpad-bar { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; color: #CBD5E1; }
   .numpad-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-  .np-key {
-    height: 46px; border-radius: 11px; background: #1E293B; color: #F8FAFC;
-    font-size: 20px; font-weight: 800; border: 1px solid #334155;
-  }
+  .np-key { height: 46px; border-radius: 11px; background: #1E293B; color: #F8FAFC; font-size: 20px; font-weight: 800; border: 1px solid #334155; }
   .np-key.op { background: #334155; font-size: 15px; }
   .np-key.done { background: #2563EB; border-color: #3B82F6; font-size: 15px; grid-row: span 2; height: auto; }
 
-  /* Parent Modal */
+  /* Modals (Parent & Star Honor Book) */
   .modal-backdrop {
     display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56);
     z-index: 100; padding: 18px; align-items: center; justify-content: center;
   }
   .modal-backdrop.open { display: flex; }
   .modal-card {
-    background: #fff; width: 100%; max-width: 520px; border-radius: 22px;
-    padding: 22px 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+    background: #fff; width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
+    border-radius: 22px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
   }
   .field-group { margin: 11px 0; }
   .field-group label { display: block; font-size: 13px; font-weight: 800; color: #334155; margin-bottom: 4px; }
-  .field-group input {
-    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1;
-    font-size: 14px; outline: none; background: #F8FAFC;
-  }
+  .field-group input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-size: 14px; outline: none; background: #F8FAFC; }
   .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+  .honor-hero {
+    background: linear-gradient(135deg, #FEF3C7, #FDE68A); border: 2px solid #F59E0B;
+    border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 14px;
+  }
+  .honor-bar-bg { height: 10px; background: rgba(180, 83, 9, 0.16); border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
+  .honor-bar-fill { height: 100%; background: linear-gradient(90deg, #F59E0B, #EA580C); border-radius: 999px; transition: width 0.3s; }
+  .rule-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0 14px; }
+  .rule-table th, .rule-table td { border: 1px solid #E2E8F0; padding: 7px 8px; text-align: center; }
+  .rule-table th { background: #F8FAFC; color: #334155; }
+  .hist-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 10px; background: #F8FAFC; border-radius: 10px; margin-bottom: 6px; font-size: 13px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-16px);
+    background: #0F172A; color: #FEF08A; padding: 11px 20px; border-radius: 999px;
+    font-size: 14.5px; font-weight: 800; box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media (max-width: 820px) {
     .exam-split { grid-template-columns: 1fr; }
@@ -389,10 +396,11 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <h1>📐 多边形的面积 · 五年级通关手账</h1>
-      <p>热身回顾 → 一屏一题小测 → 3分钟动画微课 → 2题即刻通关</p>
+      <h1>📐 第六单元《多边形的面积》· 五上数学通关手账</h1>
+      <p>热身回顾 → 无限换卷小测 → 3分钟动画微课 → 80分以上赢星星</p>
     </div>
-    <div>
+    <div class="top-right">
+      <button class="star-pill" id="star-pill-btn" onclick="openHonorModal()">⭐ 0 颗星 · 面积萌新</button>
       <button class="top-btn" id="parent-cfg-btn" onclick="openParentModal()">⚙️ 家长区</button>
     </div>
   </div>
@@ -404,7 +412,7 @@
       <span>① 考前热身回顾</span><small>60秒唤醒公式</small>
     </button>
     <button class="step-tab" id="tab-2" onclick="jumpStage(2)">
-      <span>② 单元闯关小测</span><small>一屏一题 · 10题</small>
+      <span>② 单元测试闯关</span><small>一屏一题 · 可换新卷</small>
     </button>
     <button class="step-tab locked" id="tab-3" onclick="jumpStage(3)">
       <span>③ 逐点微课通关</span><small>看3分钟动画+2题修补</small>
@@ -414,8 +422,8 @@
   <!-- ==================== STAGE 1: WARMUP REVIEW ==================== -->
   <section class="stage active" id="stage-1">
     <div class="warmup-hero">
-      <h2>🧭 先花 1 分钟回顾：这一单元其实只有一个“转化魔法”！</h2>
-      <p>不用死记硬背！点下面 3 张变形卡看看它们是怎么变成“长方形”的，唤醒记忆后再开始小测。</p>
+      <h2>🧭 先花 1 分钟回顾：第六单元其实只有一个“转化魔法”！</h2>
+      <p>点下面 3 张变形卡看看它们是怎么变成“长方形”的，唤醒记忆后再去抽一套新卷拿星星（80分以上就能拿星哦 ⭐）！</p>
       <div class="tips-3col">
         <div class="tip-mini"><h4>📚 学的什么？</h4><p>通过<strong>剪、拼、补</strong>，把平行四边形、三角形、梯形和组合图形变成早就学过的长方形。</p></div>
         <div class="tip-mini"><h4>🌍 为什么学？</h4><p>算房间地板、菜地面积、包装剪纸都不是规则长方形，学会“把未知变已知”终身受用！</p></div>
@@ -467,23 +475,23 @@
 
     <div class="start-tier-box">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <strong style="font-size:16.5px;">🚀 热身完成！选择一套试卷开始闯关：</strong>
-        <span style="font-size:12.5px;color:var(--muted);">也可以随时点顶部“② 单元闯关小测”直接跳过热身</span>
+        <strong style="font-size:16.5px;">🚀 热身完成！选择一套试卷开始闯关赢星星：</strong>
+        <span class="tag gold">⭐ 80分以上即拿星 · 支持无限换新卷</span>
       </div>
       <div class="tier-grid">
-        <button class="tier-launch basic" onclick="launchExam('basic')">
+        <button class="tier-launch basic" onclick="launchExam('basic', false)">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong>🌱 基础巩固卷（推荐先做）</strong>
-            <span class="tag ok" id="launch-badge-basic">先建信心</span>
+            <span class="tag ok" id="launch-badge-basic">80+分赢1~3⭐</span>
           </div>
-          <small>10 道基础正向题，无绕弯陷阱，帮自己稳稳拿下基本分 →</small>
+          <small>10 道基础正向题，无绕弯陷阱，稳稳建立信心 →</small>
         </button>
-        <button class="tier-launch standard" onclick="launchExam('standard')">
+        <button class="tier-launch standard" onclick="launchExam('standard', false)">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong>🎯 校内标准卷（进阶排雷）</strong>
-            <span class="tag blue" id="launch-badge-standard">查漏补缺</span>
+            <span class="tag blue" id="launch-badge-standard">80+分赢2~4⭐</span>
           </div>
-          <small>10 道校内常规题，专抓斜边干扰、反求高、单位和篱笆易错坑 →</small>
+          <small>10 道校内常规题，专抓斜边/反求高/单位/篱笆坑，星星加倍 →</small>
         </button>
       </div>
     </div>
@@ -493,9 +501,10 @@
   <section class="stage" id="stage-2">
     <div class="exam-topbar">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="tag blue" id="exam-tier-pill">🌱 基础巩固卷</span>
+        <span class="tag blue" id="exam-tier-pill">🌱 基础巩固卷 · 第1套</span>
         <span class="tag" id="exam-progress-pill">已答 0 / 10</span>
-        <button style="font-size:12px;font-weight:700;color:var(--primary);text-decoration:underline;" onclick="toggleExamTier()">切换另一难度</button>
+        <button class="refresh-btn" onclick="refreshNewPaper()">🔄 换一套新卷</button>
+        <button style="font-size:12px;font-weight:700;color:var(--primary);text-decoration:underline;" onclick="toggleExamTier()">切换难度</button>
       </div>
       <div class="q-dots" id="exam-dots"></div>
     </div>
@@ -509,7 +518,7 @@
     </div>
   </section>
 
-  <!-- ==================== STAGE 3: MICRO-LOOP (VOICE LESSON + 2-Q PASS PER KP) ==================== -->
+  <!-- ==================== STAGE 3: MICRO-LOOP ==================== -->
   <section class="stage" id="stage-3">
     <div id="microloop-root"></div>
   </section>
@@ -541,10 +550,15 @@
   </div>
 </div>
 
-<!-- Parent Area Modal (Version, DeepSeek Config, Parent Demo, Reset) -->
+<!-- Star Honor Book Modal -->
+<div class="modal-backdrop" id="honor-modal" onclick="if(event.target===this) closeHonorModal()">
+  <div class="modal-card" id="honor-modal-body"></div>
+</div>
+
+<!-- Parent Area Modal -->
 <div class="modal-backdrop" id="parent-modal" onclick="if(event.target===this) closeParentModal()">
   <div class="modal-card">
-    <h3 style="margin:0 0 6px;">⚙️ 家长区 · AI 识图与试玩管理（v3.1）</h3>
+    <h3 style="margin:0 0 6px;">⚙️ 家长区 · AI 识图与试玩管理（v3.2）</h3>
     <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
       填入 DeepSeek API Key 后，演草纸支持「🤖 AI 识别手写」与「错题草稿看图精诊」；Key 仅存当前设备本地缓存，绝不上传。
     </p>
@@ -568,164 +582,500 @@
     </div>
     <hr style="border:none;border-top:1px dashed #E2E8F0;margin:14px 0;">
     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">
-      <button class="secondary-btn" style="background:#FEF3C7;color:#92400E;padding:9px 13px;font-size:13px;" onclick="closeParentModal();fillDemoErrors()">⚡ 家长试玩：模拟错卷</button>
-      <button class="secondary-btn" style="padding:9px 13px;font-size:13px;" onclick="closeParentModal();resetAll()">🔄 清空当前进度</button>
+      <button class="secondary-btn" style="background:#FEF3C7;color:#92400E;padding:9px 13px;font-size:13px;" onclick="closeParentModal();fillDemoErrors()">⚡ 家长试玩：模拟80分拿星</button>
+      <button class="secondary-btn" style="padding:9px 13px;font-size:13px;color:var(--err);" onclick="closeParentModal();resetStarsAndHistory()">🗑️ 重置星星与记录</button>
       <button class="secondary-btn" style="padding:9px 14px;font-size:13px;" onclick="closeParentModal()">关闭</button>
     </div>
   </div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
 // =========================================================================
-// REUSABLE UNIT DATA (人教版五年级数学上册 · 第六单元《多边形的面积》)
+// 1. KNOWLEDGE POINTS & VERIFIED 2~4 MIN ANIMATED VIDEOS
 // =========================================================================
-const UNIT_DATA = {
-  kps: {
-    KP1: {
-      id: 'KP1', name: '平行四边形面积与高',
-      formula: 'S = 底 × 对应的高（不除以 2）',
-      pitfall: '高必须垂直于对应的底（认准直角符号 ∟），绝不用底 × 斜边！拉动长方形木框时：周长不变，面积变小。',
-      video: { bvid: 'BV1Fy411B7yE', cid: '1600383870', title: '平行四边形的面积（清华附小动画）', dur: '3分28秒', searchKw: '人教版 五年级上册 平行四边形的面积 动画' }
-    },
-    KP2: {
-      id: 'KP2', name: '三角形面积与反求高',
-      formula: 'S = 底 × 高 ÷ 2 ｜ 反求高 = 面积 × 2 ÷ 底',
-      pitfall: '五年级丢分王：算面积忘 ÷2，已知面积反求底/高忘第一步先 ×2！直角三角形用两条直角边相乘 ÷2。',
-      video: { bvid: 'BV1hZ421M7gy', cid: '1600383973', title: '三角形的面积（清华附小动画）', dur: '3分40秒', searchKw: '人教版 五年级上册 三角形的面积 动画' }
-    },
-    KP3: {
-      id: 'KP3', name: '梯形面积与靠墙篱笆',
-      formula: 'S = (上底 + 下底) × 高 ÷ 2',
-      pitfall: '先算(上底+下底)再乘高、再 ÷2；靠墙篱笆题直接用“篱笆总长 − 高 = 上底+下底”整体代入！',
-      video: { bvid: 'BV1uk67YzELb', cid: '27621920308', title: '梯形的面积（动画同步短课）', dur: '4分27秒', searchKw: '人教版 五年级上册 梯形的面积 动画' }
-    },
-    KP4: {
-      id: 'KP4', name: '等底等高与面积关系',
-      formula: '等底等高 ⇒ 面积相等；三角形 = 平行四边形 ÷ 2',
-      pitfall: '判断题必抓两大关键词：“等底等高”和“完全一样”！缺前提就判错。',
-      video: { bvid: 'BV1KU4y1Q7fg', cid: '757502131', title: '等底等高的两个三角形面积相等', dur: '2分06秒', searchKw: '五年级 等底等高 三角形 面积 关系' }
-    },
-    KP5: {
-      id: 'KP5', name: '组合图形分割与添补',
-      formula: '分割法（拆块相加）或 添补法（补大减空白）',
-      pitfall: '标清每一条隐含边长，拆出的三角形最后千万别忘 ÷ 2！',
-      video: { bvid: 'BV1rT421a7ac', cid: '1600384091', title: '组合图形的面积之割补法（清华附小动画）', dur: '4分13秒', searchKw: '人教版 五年级上册 组合图形的面积 动画' }
-    },
-    KP6: {
-      id: 'KP6', name: '单位统一与方格估算',
-      formula: '先统一单位再相乘 ｜ 估算 ≈ 满格 + 不满一格 ÷ 2',
-      pitfall: '题里同时出现 m 和 cm 先停笔换算！数方格时半格别忘 ÷ 2。',
-      video: { bvid: 'BV1wZ67YbEpw', cid: '27622050575', title: '不规则图形的面积与数方格估算', dur: '4分17秒', searchKw: '人教版 五年级上册 不规则图形的面积 数方格' }
-    }
+const UNIT_KPS = {
+  KP1: {
+    id: 'KP1', name: '平行四边形面积与高',
+    formula: 'S = 底 × 对应的高（不除以 2）',
+    pitfall: '高必须垂直于对应的底（认准直角符号 ∟），绝不用底 × 斜边！拉动长方形木框时：周长不变，面积变小。',
+    video: { bvid: 'BV1Fy411B7yE', cid: '1600383870', title: '平行四边形的面积（清华附小动画）', dur: '3分28秒', searchKw: '人教版 五年级上册 平行四边形的面积 动画' }
   },
-
-  svgs: {
-    para_8_6_5: `<svg viewBox="0 0 280 130" width="256" height="120"><polygon points="55,22 205,22 170,104 20,104" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/><line x1="55" y1="22" x2="55" y2="104" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,4"/><polyline points="55,92 67,92 67,104" fill="none" stroke="#E11D48" stroke-width="2"/><text x="86" y="122" font-size="14" font-weight="700" fill="#1E293B">底 8 cm</text><text x="63" y="68" font-size="13" font-weight="700" fill="#E11D48">高 5 cm</text><text x="198" y="68" font-size="13" font-weight="700" fill="#64748B">斜边 6 cm</text></svg>`,
-    tri_inv_24_8: `<svg viewBox="0 0 260 124" width="240" height="114"><polygon points="125,22 225,98 35,98" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5"/><line x1="125" y1="22" x2="125" y2="98" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4"/><polyline points="125,87 136,87 136,98" fill="none" stroke="#2563EB" stroke-width="2"/><text x="131" y="78" font-size="13" font-weight="800" fill="#2563EB">高 ? cm</text><text x="106" y="116" font-size="14" font-weight="700" fill="#1E293B">底 8 cm</text><text x="12" y="28" font-size="13" font-weight="800" fill="#BE123C">面积 24 cm²</text></svg>`,
-    rt_tri_6_8_10: `<svg viewBox="0 0 240 125" width="220" height="115"><polygon points="45,20 45,100 185,100" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/><polyline points="45,86 59,86 59,100" fill="none" stroke="#16A34A" stroke-width="2"/><text x="8" y="65" font-size="13" font-weight="700" fill="#15803D">6 cm</text><text x="98" y="118" font-size="13" font-weight="700" fill="#15803D">8 cm</text><text x="118" y="55" font-size="13" font-weight="700" fill="#64748B">10 cm</text></svg>`,
-    trap_4_8_5: `<svg viewBox="0 0 240 125" width="220" height="115"><polygon points="75,24 155,24 205,100 35,100" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/><line x1="75" y1="24" x2="75" y2="100" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,4"/><polyline points="75,88 87,88 87,100" fill="none" stroke="#E11D48" stroke-width="2"/><text x="93" y="18" font-size="13" font-weight="700" fill="#5B21B6">上底 4 cm</text><text x="92" y="118" font-size="13" font-weight="700" fill="#5B21B6">下底 8 cm</text><text x="81" y="68" font-size="13" font-weight="700" fill="#E11D48">高 5 cm</text></svg>`,
-    parallel_3_tris: `<svg viewBox="0 0 270 120" width="250" height="112"><line x1="12" y1="22" x2="258" y2="22" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,4"/><line x1="12" y1="98" x2="258" y2="98" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,4"/><polygon points="28,22 28,98 84,98" fill="rgba(37,99,235,0.16)" stroke="#2563EB" stroke-width="2"/><polygon points="135,22 106,98 162,98" fill="rgba(225,29,72,0.16)" stroke="#E11D48" stroke-width="2"/><polygon points="244,22 184,98 240,98" fill="rgba(22,163,74,0.16)" stroke="#16A34A" stroke-width="2"/><text x="42" y="85" font-size="13" font-weight="800" fill="#1D4ED8">甲</text><text x="128" y="85" font-size="13" font-weight="800" fill="#BE123C">乙</text><text x="208" y="85" font-size="13" font-weight="800" fill="#15803D">丙</text><text x="38" y="114" font-size="12" font-weight="700" fill="#334155">底 6 cm</text><text x="115" y="114" font-size="12" font-weight="700" fill="#334155">底 6 cm</text><text x="192" y="114" font-size="12" font-weight="700" fill="#334155">底 6 cm</text></svg>`,
-    house_combo: `<svg viewBox="0 0 240 140" width="220" height="128"><polygon points="120,16 196,58 44,58" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/><rect x="44" y="58" width="152" height="62" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/><line x1="120" y1="16" x2="120" y2="58" stroke="#E11D48" stroke-width="2" stroke-dasharray="4,3"/><polyline points="120,49 129,49 129,58" fill="none" stroke="#E11D48" stroke-width="1.8"/><text x="126" y="42" font-size="12.5" font-weight="700" fill="#E11D48">3 m</text><text x="104" y="135" font-size="13" font-weight="700" fill="#1E293B">8 m</text><text x="202" y="94" font-size="13" font-weight="700" fill="#2563EB">5 m</text></svg>`,
-    wall_fence_36_10: `<svg viewBox="0 0 250 130" width="230" height="120"><line x1="26" y1="14" x2="26" y2="116" stroke="#475569" stroke-width="6"/><text x="6" y="68" font-size="12" font-weight="800" fill="#475569" transform="rotate(-90 12 68)">墙壁(不围篱笆)</text><polygon points="29,24 140,24 205,104 29,104" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/><polyline points="29,92 41,92 41,104" fill="none" stroke="#16A34A" stroke-width="2"/><line x1="140" y1="24" x2="140" y2="104" stroke="#E11D48" stroke-width="2" stroke-dasharray="4,4"/><text x="72" y="68" font-size="13" font-weight="800" fill="#E11D48">高 10 m</text><text x="58" y="18" font-size="12" font-weight="700" fill="#15803D">绿边篱笆总长 36 m</text></svg>`,
-    p_para_10_7_4: `<svg viewBox="0 0 280 122" width="256" height="112"><polygon points="55,20 202,20 168,98 20,98" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/><line x1="55" y1="20" x2="55" y2="98" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,4"/><polyline points="55,86 67,86 67,98" fill="none" stroke="#E11D48" stroke-width="2"/><text x="80" y="116" font-size="13.5" font-weight="700" fill="#1E293B">底 10 cm</text><text x="63" y="64" font-size="13" font-weight="700" fill="#E11D48">高 4 cm</text><text x="195" y="64" font-size="12.5" font-weight="700" fill="#64748B">斜边 7 cm</text></svg>`,
-    p_cut_rect: `<svg viewBox="0 0 250 130" width="230" height="118"><polygon points="30,22 146,22 206,58 206,108 30,108" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/><polygon points="146,22 206,22 206,58" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="4,3"/><text x="95" y="124" font-size="13" font-weight="700" fill="#1E293B">长 10 cm</text><text x="2" y="68" font-size="12.5" font-weight="700" fill="#1E293B">6</text><text x="155" y="16" font-size="12" font-weight="700" fill="#E11D48">剪去底 4</text><text x="210" y="45" font-size="12" font-weight="700" fill="#E11D48">高 3</text></svg>`,
-    p_l_shape: `<svg viewBox="0 0 260 132" width="238" height="122"><polygon points="34,20 154,20 154,60 214,60 214,104 34,104" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/><rect x="154" y="20" width="60" height="40" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6" stroke-dasharray="4,3"/><text x="102" y="122" font-size="13" font-weight="700" fill="#1E293B">总长 9 m</text><text x="5" y="66" font-size="12.5" font-weight="700" fill="#1E293B">4 m</text><text x="160" y="15" font-size="12" font-weight="700" fill="#E11D48">缺口长 3 m</text><text x="218" y="44" font-size="12" font-weight="700" fill="#E11D48">2 m</text></svg>`,
-    b_para_7_4: `<svg viewBox="0 0 245 124" width="225" height="114"><polygon points="56,22 208,22 174,98 22,98" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/><line x1="56" y1="22" x2="56" y2="98" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,4"/><polyline points="56,86 68,86 68,98" fill="none" stroke="#E11D48" stroke-width="2"/><text x="84" y="116" font-size="14" font-weight="700" fill="#1E293B">底 7 cm</text><text x="64" y="64" font-size="13" font-weight="700" fill="#E11D48">高 4 cm</text></svg>`,
-    b_tri_10_6: `<svg viewBox="0 0 250 124" width="230" height="114"><polygon points="120,20 220,98 30,98" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5"/><line x1="120" y1="20" x2="120" y2="98" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4"/><polyline points="120,86 132,86 132,98" fill="none" stroke="#2563EB" stroke-width="2"/><text x="128" y="76" font-size="13" font-weight="800" fill="#2563EB">高 6 cm</text><text x="98" y="116" font-size="14" font-weight="700" fill="#1E293B">底 10 cm</text></svg>`,
-    b_trap_3_7_4: `<svg viewBox="0 0 240 124" width="220" height="114"><polygon points="82,24 152,24 202,98 36,98" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/><line x1="82" y1="24" x2="82" y2="98" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,4"/><polyline points="82,86 94,86 94,98" fill="none" stroke="#E11D48" stroke-width="2"/><text x="93" y="18" font-size="13" font-weight="700" fill="#5B21B6">上底 3 m</text><text x="92" y="116" font-size="13" font-weight="700" fill="#5B21B6">下底 7 m</text><text x="89" y="66" font-size="13" font-weight="700" fill="#E11D48">高 4 m</text></svg>`,
-    b_l_5_4_3_2: `<svg viewBox="0 0 265 130" width="242" height="120"><rect x="34" y="20" width="110" height="84" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.3"/><rect x="144" y="62" width="76" height="42" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.3"/><line x1="144" y1="62" x2="144" y2="104" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="4,3"/><text x="74" y="15" font-size="12.5" font-weight="700" fill="#1D4ED8">5 m</text><text x="4" y="66" font-size="12.5" font-weight="700" fill="#1D4ED8">4 m</text><text x="168" y="56" font-size="12.5" font-weight="700" fill="#15803D">3 m</text><text x="225" y="88" font-size="12.5" font-weight="700" fill="#15803D">2 m</text></svg>`
+  KP2: {
+    id: 'KP2', name: '三角形面积与反求高',
+    formula: 'S = 底 × 高 ÷ 2 ｜ 反求高 = 面积 × 2 ÷ 底',
+    pitfall: '五年级丢分王：算面积忘 ÷2，已知面积反求底/高忘第一步先 ×2！直角三角形用两条直角边相乘 ÷2。',
+    video: { bvid: 'BV1hZ421M7gy', cid: '1600383973', title: '三角形的面积（清华附小动画）', dur: '3分40秒', searchKw: '人教版 五年级上册 三角形的面积 动画' }
   },
-
-  preTestBasic: [
-    { id: 'B1', section: '填空题 · 基础热身', kp: 'KP1', type: 'number', unit: 'cm²', scratch: true, stem: '如图，平行四边形的底是 7 cm，对应的高是 4 cm，它的面积是（ ）cm²。', svg: 'b_para_7_4', answer: 28, diagnose: v => v === 14 ? '平行四边形面积是 底 × 高，不用除以 2 哦！7 × 4 = 28 cm²。' : '平行四边形面积 = 底 × 高 = 7 × 4 = 28 cm²。' },
-    { id: 'B2', section: '填空题 · 基础热身', kp: 'KP2', type: 'number', unit: 'cm²', scratch: true, stem: '如图，三角形的底是 10 cm，高是 6 cm，它的面积是（ ）cm²。', svg: 'b_tri_10_6', answer: 30, diagnose: v => v === 60 ? '算完 10 × 6 = 60 后，三角形别忘“÷ 2”哦！60 ÷ 2 = 30 cm²。' : '三角形面积 = 底 × 高 ÷ 2 = 10 × 6 ÷ 2 = 30 cm²。' },
-    { id: 'B3', section: '填空题 · 基础热身', kp: 'KP3', type: 'number', unit: 'm²', scratch: true, stem: '如图，梯形上底 3 m、下底 7 m、高 4 m，它的面积是（ ）m²。', svg: 'b_trap_3_7_4', answer: 20, diagnose: v => v === 40 ? '(3 + 7) × 4 = 40 算得很好！最后别忘梯形要“÷ 2”，等于 20 m²。' : '梯形面积 = (3 + 7) × 4 ÷ 2 = 20 m²。' },
-    { id: 'B4', section: '填空题 · 基础热身', kp: 'KP6', type: 'number', unit: 'cm²', scratch: true, stem: '每格 1 cm² 的方格纸上数树叶：满格 10 格，不满一格 8 格（按半格算），叶面积约（ ）cm²。', svg: null, answer: 14, diagnose: v => v === 18 ? '不满一格的 8 格按半格算要先 ÷ 2（得 4），10 + 4 = 14 cm²。' : '估算面积 = 满格 10 + 半格 (8 ÷ 2) = 14 cm²。' },
-    { id: 'B5', section: '判断题', kp: 'KP1', type: 'tf', stem: '判断：平行四边形的面积计算公式是“底 × 对应的高”。', svg: null, answer: 'T', diagnose: () => '正确（✓）！把平行四边形剪拼成长方形，长=底、宽=高，所以 S = a × h。' },
-    { id: 'B6', section: '判断题', kp: 'KP4', type: 'tf', stem: '判断：等底等高的两个三角形，它们的面积一定相等。', svg: null, answer: 'T', diagnose: () => '正确（✓）！底和高都相等，按 底×高÷2 算出的面积必然一样大。' },
-    { id: 'B7', section: '选择题', kp: 'KP2', type: 'choice', scratch: true, stem: '一个直角三角形的两条直角边分别是 4 cm 和 5 cm，它的面积是（ ）。', svg: null, options: [{k:'A',label:'A. 10 cm²'},{k:'B',label:'B. 20 cm²'},{k:'C',label:'C. 9 cm²'},{k:'D',label:'D. 18 cm²'}], answer: 'A', diagnose: v => v === 'B' ? '4 × 5 = 20 后三角形别忘“÷ 2”哦！正确是 10 cm²，选 A。' : '直角边互为底和高：4 × 5 ÷ 2 = 10 cm²，选 A。' },
-    { id: 'B8', section: '选择题', kp: 'KP4', type: 'choice', stem: '一个平行四边形的面积是 20 cm²，与它等底等高的三角形面积是（ ）。', svg: null, options: [{k:'A',label:'A. 40 cm²'},{k:'B',label:'B. 20 cm²'},{k:'C',label:'C. 10 cm²'},{k:'D',label:'D. 5 cm²'}], answer: 'C', diagnose: () => '等底等高时，三角形面积正好是平行四边形的一半：20 ÷ 2 = 10 cm²，选 C。' },
-    { id: 'B9', section: '分步解决问题', kp: 'KP5', type: 'steps', scratch: true, stem: '如图，一块草坪由左边（长 5 m、宽 4 m）和右边（长 3 m、宽 2 m）两个长方形拼成，请分步求总面积：', svg: 'b_l_5_4_3_2', steps: [{key:'s1',label:'① 左边长方形 =',unit:'m²',expected:20},{key:'s2',label:'② 右边长方形 =',unit:'m²',expected:6},{key:'final',label:'③ 草坪总面积 =',unit:'m²',expected:26}], answer: 26, diagnose: () => '左边 5×4 = 20 m²，右边 3×2 = 6 m²，总面积 = 20 + 6 = 26 m²。' },
-    { id: 'B10', section: '分步解决问题', kp: 'KP3', type: 'steps', scratch: true, stem: '一块梯形麦田，上底 6 m、下底 10 m、高 5 m，请分步求面积：', svg: null, steps: [{key:'s1',label:'① 上底 + 下底 =',unit:'m',expected:16},{key:'final',label:'② 麦田面积 =',unit:'m²',expected:40}], answer: 40, diagnose: (v, sv) => parseFloat(sv.s1) === 16 && v === 80 ? '第 ① 步 6+10=16 算得很棒！第 ② 步 16×5=80 后别忘梯形要“÷ 2”，等于 40 m²！' : '上底+下底 = 16 m，面积 = 16 × 5 ÷ 2 = 40 m²。' }
-  ],
-
-  preTestStandard: [
-    { id: 'Q1', section: '填空题 · 校内标准', kp: 'KP1', type: 'number', unit: 'cm²', scratch: true, stem: '如图，这个平行四边形的面积是（ ）cm²。', svg: 'para_8_6_5', answer: 40, diagnose: v => v === 48 ? '抓到典型陷阱！你算成了 8 × 6 = 48，把“斜边”当成高啦！高必须垂直于底（看直角符号 ∟），应为 8 × 5 = 40。' : v === 30 ? '高 5 cm 垂直于底边 8 cm（不是斜边 6），应为 8 × 5 = 40。' : '平行四边形面积 = 底 × 对应高 = 8 × 5 = 40 cm²。' },
-    { id: 'Q2', section: '填空题 · 校内标准', kp: 'KP2', type: 'number', unit: 'cm', scratch: true, stem: '一个三角形的面积是 24 cm²，底是 8 cm，这条底对应的高是（ ）cm。', svg: 'tri_inv_24_8', answer: 6, diagnose: v => v === 3 ? '抓到五年级头号丢分坑！你直接算了 24 ÷ 8 = 3，三角形反求高必须先“× 2”再 ÷ 底：24 × 2 ÷ 8 = 6 cm！' : '反求高 = 面积 × 2 ÷ 底 = 24 × 2 ÷ 8 = 6 cm。' },
-    { id: 'Q3', section: '填空题 · 校内标准', kp: 'KP6', type: 'number', unit: 'm²', scratch: true, stem: '一块平行四边形花坛，底是 2 m，高是 50 cm，它的面积是（ ）m²。', svg: null, answer: 1, diagnose: v => v === 100 ? '单位陷阱！2 m 和 50 cm 单位不统一，先把 50 cm 换成 0.5 m，再算 2 × 0.5 = 1 m²。' : '先统一单位：50 cm = 0.5 m，面积 = 2 × 0.5 = 1 m²。' },
-    { id: 'Q4', section: '判断题', kp: 'KP4', type: 'tf', stem: '判断：三角形的面积一定是平行四边形面积的一半。', svg: null, answer: 'F', diagnose: () => '错（×）！漏掉了关键前提“等底等高”。' },
-    { id: 'Q5', section: '判断题', kp: 'KP1', type: 'tf', stem: '判断：把一个长方形木框轻轻拉成一个平行四边形，周长不变，面积变小。', svg: null, answer: 'T', diagnose: () => '对（✓）！四条木条长度没变所以周长不变，但高变矮了所以面积变小。' },
-    { id: 'Q6', section: '选择题', kp: 'KP2', type: 'choice', scratch: true, stem: '如图，一个直角三角形三条边分别是 6 cm、8 cm、10 cm，它的面积是（ ）。', svg: 'rt_tri_6_8_10', options: [{k:'A',label:'A. 24 cm²'},{k:'B',label:'B. 30 cm²'},{k:'C',label:'C. 40 cm²'},{k:'D',label:'D. 48 cm²'}], answer: 'A', diagnose: v => v === 'D' ? '6 × 8 = 48 后忘了“÷ 2”啦！正确是 24 cm²，选 A。' : '10 cm 是斜边不能拿来乘！用两条直角边 6 × 8 ÷ 2 = 24 cm²，选 A。' },
-    { id: 'Q7', section: '选择题', kp: 'KP3', type: 'choice', scratch: true, stem: '如图，这个梯形上底 4 cm、下底 8 cm、高 5 cm，面积是（ ）。', svg: 'trap_4_8_5', options: [{k:'A',label:'A. 60 cm²'},{k:'B',label:'B. 30 cm²'},{k:'C',label:'C. 44 cm²'},{k:'D',label:'D. 22 cm²'}], answer: 'B', diagnose: v => v === 'A' ? '(4+8)×5=60 后忘了“÷ 2”啦！正确是 30 cm²，选 B。' : '(4 + 8) × 5 ÷ 2 = 30 cm²，选 B。' },
-    { id: 'Q8', section: '选择题', kp: 'KP4', type: 'choice', stem: '如图，两条平行线间有甲、乙、丙三个三角形，底都是 6 cm，它们的面积（ ）。', svg: 'parallel_3_tris', options: [{k:'A',label:'A. 甲最大'},{k:'B',label:'B. 乙最大'},{k:'C',label:'C. 丙最大'},{k:'D',label:'D. 一样大'}], answer: 'D', diagnose: () => '平行线间距离处处相等，三个三角形等底等高，面积完全一样大！选 D。' },
-    { id: 'Q9', section: '分步解决问题', kp: 'KP5', type: 'steps', scratch: true, stem: '求房子形墙面总面积：下长方形长 8 m、宽 5 m，上屋顶三角形高 3 m。请分步填写：', svg: 'house_combo', steps: [{key:'s1',label:'① 下方长方形 =',unit:'m²',expected:40},{key:'s2',label:'② 上方三角形屋顶 =',unit:'m²',expected:12},{key:'final',label:'③ 墙面总面积 =',unit:'m²',expected:52}], answer: 52, diagnose: (v, sv) => parseFloat(sv.s1) === 40 && parseFloat(sv.s2) === 24 ? '第 ① 步长方形 40 完全对！但第 ② 步三角形屋顶 8×3=24 忘了“÷ 2”，应为 12，总面积 52 m²。' : '长方形 8×5=40，三角形 8×3÷2=12，总面积 52 m²。' },
-    { id: 'Q10', section: '分步解决问题', kp: 'KP3', type: 'steps', scratch: true, stem: '王奶奶用 36 m 长篱笆靠墙围直角梯形菜地（靠墙不围），高 10 m。请分步填写：', svg: 'wall_fence_36_10', steps: [{key:'s1',label:'① 上底 + 下底 =',unit:'m',expected:26},{key:'final',label:'② 菜地总面积 =',unit:'m²',expected:130}], answer: 130, diagnose: (v, sv) => parseFloat(sv.s1) === 36 || v === 180 ? '篱笆总长 36 m 包含了高 10 m，必须先减高：36 − 10 = 26 m，再 26 × 10 ÷ 2 = 130 m²！' : parseFloat(sv.s1) === 26 && v === 260 ? '第 ① 步 26 m 非常准！最后梯形面积别忘“÷ 2”，等于 130 m²。' : '上底+下底 = 36 − 10 = 26 m，面积 = 26 × 10 ÷ 2 = 130 m²。' }
-  ],
-
-  postTestBank: {
-    KP1: [
-      { id: 'P1_1', kp: 'KP1', type: 'number', unit: 'cm²', stem: '【通关题1】如图，平行四边形底 10 cm、斜边 7 cm、对应高 4 cm，面积是（ ）cm²。', svg: 'p_para_10_7_4', answer: 40, diagnose: v => v === 70 ? '7 cm 是斜边哦，认准红虚线高 4 cm：10 × 4 = 40 cm²。' : '底 10 × 高 4 = 40 cm²。' },
-      { id: 'P1_2', kp: 'KP1', type: 'number', unit: 'm', stem: '【通关题2】一块平行四边形草坪面积 45 m²，底是 9 m，它对应的高是（ ）m。', svg: null, answer: 5, diagnose: v => v === 10 ? '平行四边形反求高不用 ×2，直接 45 ÷ 9 = 5 m！' : '高 = 45 ÷ 9 = 5 m。' }
-    ],
-    KP2: [
-      { id: 'P2_1', kp: 'KP2', type: 'number', unit: 'cm', stem: '【通关题1】一个三角形面积 30 cm²，高 5 cm，对应的底是（ ）cm。', svg: null, answer: 12, diagnose: v => v === 6 ? '别忘口诀“反求先 ×2”！30 × 2 ÷ 5 = 12 cm。' : '底 = 30 × 2 ÷ 5 = 12 cm。' },
-      { id: 'P2_2', kp: 'KP2', type: 'choice', stem: '【通关题2】一个直角三角形三条边分别是 3 dm、4 dm、5 dm，它的面积是（ ）。', svg: null, options: [{k:'A',label:'A. 6 dm²'},{k:'B',label:'B. 7.5 dm²'},{k:'C',label:'C. 10 dm²'},{k:'D',label:'D. 12 dm²'}], answer: 'A', diagnose: v => v === 'D' ? '忘了 ÷2！3 × 4 ÷ 2 = 6 dm²，选 A。' : '用两条直角边 3 × 4 ÷ 2 = 6 dm²，选 A。' }
-    ],
-    KP3: [
-      { id: 'P3_1', kp: 'KP3', type: 'number', unit: 'm²', stem: '【通关题1】梯形上底 5 m、下底 7 m、高 6 m，面积是（ ）m²。', svg: null, answer: 36, diagnose: v => v === 72 ? '(5+7)×6=72 后别忘 ÷2，答案 36 m²。' : '(5 + 7) × 6 ÷ 2 = 36 m²。' },
-      { id: 'P3_2', kp: 'KP3', type: 'steps', stem: '【通关题2】用 42 m 篱笆靠墙围直角梯形花坛，高 12 m，分步求面积：', svg: null, steps: [{key:'s1',label:'① 上底 + 下底 =',unit:'m',expected:30},{key:'final',label:'② 花坛面积 =',unit:'m²',expected:180}], answer: 180, diagnose: (v, sv) => parseFloat(sv.s1) === 42 || v === 252 ? '先从 42 里减去高 12 m 得 30 m，再 30 × 12 ÷ 2 = 180 m²！' : '上底+下底 = 30 m，面积 = 30 × 12 ÷ 2 = 180 m²。' }
-    ],
-    KP4: [
-      { id: 'P4_1', kp: 'KP4', type: 'number', unit: 'cm²', stem: '【通关题1】三角形与平行四边形等底等高，平行四边形面积 32 cm²，三角形面积是（ ）cm²。', svg: null, answer: 16, diagnose: () => '等底等高时，三角形面积 = 32 ÷ 2 = 16 cm²。' },
-      { id: 'P4_2', kp: 'KP4', type: 'tf', stem: '【通关题2】判断：两个面积相等的三角形，一定能拼成一个平行四边形。', svg: null, answer: 'F', diagnose: () => '错（×）！必须形状大小“完全一样”的两个三角形才能拼成平行四边形。' }
-    ],
-    KP5: [
-      { id: 'P5_1', kp: 'KP5', type: 'steps', stem: '【通关题1】如图，长 10 cm、宽 6 cm 的长方形右上角剪去底 4 cm、高 3 cm 的三角形，求剩余蓝色面积：', svg: 'p_cut_rect', steps: [{key:'s1',label:'① 剪去三角形 =',unit:'cm²',expected:6},{key:'final',label:'② 剩余蓝色面积 =',unit:'cm²',expected:54}], answer: 54, diagnose: (v, sv) => parseFloat(sv.s1) === 12 || v === 48 ? '三角形 4×3÷2=6（别忘 ÷2），60 − 6 = 54 cm²。' : '60 − 6 = 54 cm²。' },
-      { id: 'P5_2', kp: 'KP5', type: 'number', unit: 'm²', stem: '【通关题2】如图，L 形绿地总长 9 m、宽 4 m，右上缺口长 3 m、宽 2 m，绿色面积是（ ）m²。', svg: 'p_l_shape', answer: 30, diagnose: () => '添补法：9×4 − 3×2 = 36 − 6 = 30 m²。' }
-    ],
-    KP6: [
-      { id: 'P6_1', kp: 'KP6', type: 'number', unit: 'm²', stem: '【通关题1】一个三角形底 3 m、高 40 cm，它的面积是（ ）m²。', svg: null, answer: 0.6, diagnose: v => v === 60 ? '先把 40 cm 换成 0.4 m！3 × 0.4 ÷ 2 = 0.6 m²。' : v === 1.2 ? '换算对了，三角形别忘 ÷2：3 × 0.4 ÷ 2 = 0.6 m²。' : '40 cm = 0.4 m，3 × 0.4 ÷ 2 = 0.6 m²。' },
-      { id: 'P6_2', kp: 'KP6', type: 'number', unit: 'cm²', stem: '【通关题2】方格纸（每格 1 cm²）数银杏叶：满格 14 格，不满一格 12 格（按半格算），叶面积约（ ）cm²。', svg: null, answer: 20, diagnose: v => v === 26 ? '半格要 ÷2（12 ÷ 2 = 6），14 + 6 = 20 cm²。' : '14 + 12 ÷ 2 = 20 cm²。' }
-    ]
+  KP3: {
+    id: 'KP3', name: '梯形面积与靠墙篱笆',
+    formula: 'S = (上底 + 下底) × 高 ÷ 2',
+    pitfall: '先算(上底+下底)再乘高、再 ÷2；靠墙篱笆题直接用“篱笆总长 − 高 = 上底+下底”整体代入！',
+    video: { bvid: 'BV1uk67YzELb', cid: '27621920308', title: '梯形的面积（动画同步短课）', dur: '4分27秒', searchKw: '人教版 五年级上册 梯形的面积 动画' }
+  },
+  KP4: {
+    id: 'KP4', name: '等底等高与面积关系',
+    formula: '等底等高 ⇒ 面积相等；三角形 = 平行四边形 ÷ 2',
+    pitfall: '判断题必抓两大关键词：“等底等高”和“完全一样”！缺前提就判错。',
+    video: { bvid: 'BV1KU4y1Q7fg', cid: '757502131', title: '等底等高的两个三角形面积相等', dur: '2分06秒', searchKw: '五年级 等底等高 三角形 面积 关系' }
+  },
+  KP5: {
+    id: 'KP5', name: '组合图形分割与添补',
+    formula: '分割法（拆块相加）或 添补法（补大减空白）',
+    pitfall: '标清每一条隐含边长，拆出的三角形最后千万别忘 ÷ 2！',
+    video: { bvid: 'BV1rT421a7ac', cid: '1600384091', title: '组合图形的面积之割补法（清华附小动画）', dur: '4分13秒', searchKw: '人教版 五年级上册 组合图形的面积 动画' }
+  },
+  KP6: {
+    id: 'KP6', name: '单位统一与方格估算',
+    formula: '先统一单位再相乘 ｜ 估算 ≈ 满格 + 不满一格 ÷ 2',
+    pitfall: '题里同时出现 m 和 cm 先停笔换算！数方格时半格别忘 ÷ 2。',
+    video: { bvid: 'BV1wZ67YbEpw', cid: '27622050575', title: '不规则图形的面积与数方格估算', dur: '4分17秒', searchKw: '人教版 五年级上册 不规则图形的面积 数方格' }
   }
 };
 
 // =========================================================================
-// STATE
+// 2. DYNAMIC SVG GEOMETRY BUILDERS (SYNCED WITH ROLLED NUMBERS)
 // =========================================================================
-const STORE_KEY = 'math_u6_v30';
+const SVG_BUILDERS = {
+  paraBasic: ({ a, h, u = 'cm' }) => `<svg viewBox="0 0 245 124" width="228" height="114"><polygon points="56,22 208,22 174,98 22,98" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/><line x1="56" y1="22" x2="56" y2="98" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,4"/><polyline points="56,86 68,86 68,98" fill="none" stroke="#E11D48" stroke-width="2"/><text x="84" y="116" font-size="14" font-weight="700" fill="#1E293B">底 ${a} ${u}</text><text x="64" y="64" font-size="13" font-weight="700" fill="#E11D48">高 ${h} ${u}</text></svg>`,
+  paraSlant: ({ a, s, h, u = 'cm' }) => `<svg viewBox="0 0 280 130" width="256" height="120"><polygon points="55,22 205,22 170,104 20,104" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/><line x1="55" y1="22" x2="55" y2="104" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,4"/><polyline points="55,92 67,92 67,104" fill="none" stroke="#E11D48" stroke-width="2"/><text x="82" y="122" font-size="14" font-weight="700" fill="#1E293B">底 ${a} ${u}</text><text x="63" y="68" font-size="13" font-weight="700" fill="#E11D48">高 ${h} ${u}</text><text x="196" y="68" font-size="13" font-weight="700" fill="#64748B">斜边 ${s} ${u}</text></svg>`,
+  triBasic: ({ a, h, u = 'cm' }) => `<svg viewBox="0 0 250 124" width="232" height="114"><polygon points="120,20 220,98 30,98" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5"/><line x1="120" y1="20" x2="120" y2="98" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4"/><polyline points="120,86 132,86 132,98" fill="none" stroke="#2563EB" stroke-width="2"/><text x="128" y="76" font-size="13" font-weight="800" fill="#2563EB">高 ${h} ${u}</text><text x="96" y="116" font-size="14" font-weight="700" fill="#1E293B">底 ${a} ${u}</text></svg>`,
+  triInv: ({ area, a, u = 'cm' }) => `<svg viewBox="0 0 264 124" width="244" height="114"><polygon points="125,22 225,98 35,98" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5"/><line x1="125" y1="22" x2="125" y2="98" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4"/><polyline points="125,87 136,87 136,98" fill="none" stroke="#2563EB" stroke-width="2"/><text x="131" y="78" font-size="13" font-weight="800" fill="#2563EB">高 ? ${u}</text><text x="102" y="116" font-size="14" font-weight="700" fill="#1E293B">底 ${a} ${u}</text><text x="10" y="28" font-size="13" font-weight="800" fill="#BE123C">面积 ${area} ${u}²</text></svg>`,
+  rtTri: ({ a, b, c, u = 'cm' }) => `<svg viewBox="0 0 245 125" width="225" height="115"><polygon points="48,20 48,100 186,100" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/><polyline points="48,86 62,86 62,100" fill="none" stroke="#16A34A" stroke-width="2"/><text x="6" y="65" font-size="13" font-weight="700" fill="#15803D">${a} ${u}</text><text x="96" y="118" font-size="13" font-weight="700" fill="#15803D">${b} ${u}</text><text x="120" y="54" font-size="13" font-weight="700" fill="#64748B">${c} ${u}</text></svg>`,
+  trap: ({ a, b, h, u = 'cm' }) => `<svg viewBox="0 0 245 125" width="225" height="115"><polygon points="78,24 156,24 206,100 36,100" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/><line x1="78" y1="24" x2="78" y2="100" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,4"/><polyline points="78,88 90,88 90,100" fill="none" stroke="#E11D48" stroke-width="2"/><text x="88" y="18" font-size="13" font-weight="700" fill="#5B21B6">上底 ${a} ${u}</text><text x="88" y="118" font-size="13" font-weight="700" fill="#5B21B6">下底 ${b} ${u}</text><text x="85" y="68" font-size="13" font-weight="700" fill="#E11D48">高 ${h} ${u}</text></svg>`,
+  parallelTris: ({ a }) => `<svg viewBox="0 0 270 120" width="252" height="112"><line x1="12" y1="22" x2="258" y2="22" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,4"/><line x1="12" y1="98" x2="258" y2="98" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,4"/><polygon points="28,22 28,98 84,98" fill="rgba(37,99,235,0.16)" stroke="#2563EB" stroke-width="2"/><polygon points="135,22 106,98 162,98" fill="rgba(225,29,72,0.16)" stroke="#E11D48" stroke-width="2"/><polygon points="244,22 184,98 240,98" fill="rgba(22,163,74,0.16)" stroke="#16A34A" stroke-width="2"/><text x="42" y="85" font-size="13" font-weight="800" fill="#1D4ED8">甲</text><text x="128" y="85" font-size="13" font-weight="800" fill="#BE123C">乙</text><text x="208" y="85" font-size="13" font-weight="800" fill="#15803D">丙</text><text x="36" y="114" font-size="12" font-weight="700" fill="#334155">底 ${a} cm</text><text x="114" y="114" font-size="12" font-weight="700" fill="#334155">底 ${a} cm</text><text x="190" y="114" font-size="12" font-weight="700" fill="#334155">底 ${a} cm</text></svg>`,
+  twoRects: ({ l1, w1, l2, w2 }) => `<svg viewBox="0 0 265 130" width="242" height="120"><rect x="34" y="20" width="110" height="84" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.3"/><rect x="144" y="62" width="76" height="42" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.3"/><line x1="144" y1="62" x2="144" y2="104" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="4,3"/><text x="74" y="15" font-size="12.5" font-weight="700" fill="#1D4ED8">${l1} m</text><text x="4" y="66" font-size="12.5" font-weight="700" fill="#1D4ED8">${w1} m</text><text x="168" y="56" font-size="12.5" font-weight="700" fill="#15803D">${l2} m</text><text x="225" y="88" font-size="12.5" font-weight="700" fill="#15803D">${w2} m</text></svg>`,
+  house: ({ l, w, th }) => `<svg viewBox="0 0 245 140" width="225" height="128"><polygon points="120,16 196,58 44,58" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/><rect x="44" y="58" width="152" height="62" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/><line x1="120" y1="16" x2="120" y2="58" stroke="#E11D48" stroke-width="2" stroke-dasharray="4,3"/><polyline points="120,49 129,49 129,58" fill="none" stroke="#E11D48" stroke-width="1.8"/><text x="126" y="42" font-size="12.5" font-weight="700" fill="#E11D48">${th} m</text><text x="102" y="135" font-size="13" font-weight="700" fill="#1E293B">${l} m</text><text x="202" y="94" font-size="13" font-weight="700" fill="#2563EB">${w} m</text></svg>`,
+  cutRect: ({ l, w, ca, ch }) => `<svg viewBox="0 0 255 130" width="235" height="118"><polygon points="30,22 146,22 206,58 206,108 30,108" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/><polygon points="146,22 206,22 206,58" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="4,3"/><text x="92" y="124" font-size="13" font-weight="700" fill="#1E293B">长 ${l} cm</text><text x="2" y="68" font-size="12.5" font-weight="700" fill="#1E293B">${w}</text><text x="150" y="16" font-size="12" font-weight="700" fill="#E11D48">剪去底 ${ca}</text><text x="210" y="45" font-size="12" font-weight="700" fill="#E11D48">高 ${ch}</text></svg>`,
+  fence: ({ tot, h }) => `<svg viewBox="0 0 255 130" width="235" height="120"><line x1="26" y1="14" x2="26" y2="116" stroke="#475569" stroke-width="6"/><text x="6" y="68" font-size="12" font-weight="800" fill="#475569" transform="rotate(-90 12 68)">墙壁(不围篱笆)</text><polygon points="29,24 140,24 205,104 29,104" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/><polyline points="29,92 41,92 41,104" fill="none" stroke="#16A34A" stroke-width="2"/><line x1="140" y1="24" x2="140" y2="104" stroke="#E11D48" stroke-width="2" stroke-dasharray="4,4"/><text x="68" y="68" font-size="13" font-weight="800" fill="#E11D48">高 ${h} m</text><text x="56" y="18" font-size="12" font-weight="700" fill="#15803D">绿边篱笆总长 ${tot} m</text></svg>`,
+  lShape: ({ l, w, cl, cw }) => `<svg viewBox="0 0 265 132" width="242" height="122"><polygon points="34,20 154,20 154,60 214,60 214,104 34,104" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/><rect x="154" y="20" width="60" height="40" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6" stroke-dasharray="4,3"/><text x="100" y="122" font-size="13" font-weight="700" fill="#1E293B">总长 ${l} m</text><text x="4" y="66" font-size="12.5" font-weight="700" fill="#1E293B">${w} m</text><text x="158" y="15" font-size="12" font-weight="700" fill="#E11D48">缺口长 ${cl} m</text><text x="218" y="44" font-size="12" font-weight="700" fill="#E11D48">${cw} m</text></svg>`
+};
+
+function renderSvgSpec(spec) {
+  if (!spec || !SVG_BUILDERS[spec.kind]) return '';
+  return SVG_BUILDERS[spec.kind](spec);
+}
+
+// =========================================================================
+// 3. PARAMETRIC EXAM GENERATOR (FRESH 100% VERIFIED QUESTIONS EVERY REFRESH)
+// =========================================================================
+function pickAvoid(arr, prevIdx) {
+  const idxs = arr.map((_, i) => i).filter(i => arr.length === 1 || i !== prevIdx);
+  const chosen = idxs[Math.floor(Math.random() * idxs.length)];
+  return { idx: chosen, item: arr[chosen] };
+}
+
+function makeShuffledChoices(correctVal, wrongVals, unit) {
+  const uniq = [correctVal];
+  for (const w of wrongVals) {
+    if (!uniq.includes(w)) uniq.push(w);
+    if (uniq.length === 4) break;
+  }
+  while (uniq.length < 4) uniq.push(correctVal + uniq.length * 4);
+  const shuffled = uniq.map((v, i) => ({ v, isRight: i === 0 })).sort(() => Math.random() - 0.5);
+  const keys = ['A', 'B', 'C', 'D'];
+  let ansKey = 'A';
+  const options = shuffled.map((o, i) => {
+    if (o.isRight) ansKey = keys[i];
+    return { k: keys[i], label: `${keys[i]}. ${o.v} ${unit}`, rawVal: o.v };
+  });
+  return { options, answer: ansKey };
+}
+
+const POOLS = {
+  bPara: [[7,4],[9,5],[8,6],[12,4],[11,5],[6,8]],
+  bTri: [[10,6],[8,5],[12,4],[9,6],[14,5],[6,8]],
+  bTrap: [[3,7,4],[4,6,5],[5,9,4],[2,8,6],[6,8,5],[3,5,6]],
+  bGrid: [[10,8],[12,6],[15,10],[9,12],[14,8],[11,14]],
+  bTF1: [
+    { stem: '判断：平行四边形的面积计算公式是“底 × 对应的高”。', ans: 'T', msg: '正确（✓）！把平行四边形剪拼成长方形，长=底、宽=高，所以 S = a × h。' },
+    { stem: '判断：把平行四边形沿高剪开再平移拼成长方形，面积没有发生变化。', ans: 'T', msg: '正确（✓）！只是改变了位置拼接，图形占的大小完全不变。' },
+    { stem: '判断：求平行四边形的面积，算完“底 × 高”后还要再除以 2。', ans: 'F', msg: '错误（×）！平行四边形面积是 底 × 高，不需要除以 2（三角形和梯形才除以 2）。' },
+    { stem: '判断：等底等高的两个平行四边形，它们的面积一定相等。', ans: 'T', msg: '正确（✓）！底和高都相同，底 × 高 的积一定相等。' }
+  ],
+  bTF2: [
+    { stem: '判断：等底等高的两个三角形，它们的面积一定相等。', ans: 'T', msg: '正确（✓）！底和高都相等，按 底×高÷2 算出的面积必然相等。' },
+    { stem: '判断：两个完全一样的三角形，一定可以拼成一个平行四边形。', ans: 'T', msg: '正确（✓）！把其中一个旋转 180° 拼合就能变成平行四边形。' },
+    { stem: '判断：等底等高的三角形面积，正好是平行四边形面积的一半。', ans: 'T', msg: '正确（✓）！有了“等底等高”这个前提，这句话完全成立。' },
+    { stem: '判断：两条平行线之间的距离处处相等。', ans: 'T', msg: '正确（✓）！所以画在平行线之间的图形高都相等。' }
+  ],
+  bRtTri: [[4,5],[6,5],[8,3],[6,4],[8,5]],
+  bEqMul: [
+    { mode: 'p2t', p: 20, t: 10 }, { mode: 'p2t', p: 24, t: 12 }, { mode: 'p2t', p: 36, t: 18 },
+    { mode: 't2p', t: 15, p: 30 }, { mode: 't2p', t: 18, p: 36 }
+  ],
+  bTwoRects: [[5,4,3,2],[6,4,4,2],[7,3,4,2],[8,3,5,2],[6,5,3,3]],
+  bStepTrap: [[6,10,5],[4,12,6],[5,11,4],[7,9,6],[8,12,5]],
+
+  // Standard tier pools (all strictly verified geometry!)
+  sParaSlant: [[8,6,5],[10,7,5],[12,8,6],[9,6,4],[11,7,6]], // strictly h < slant
+  sTriInv: [[24,8,6],[30,10,6],[36,9,8],[28,7,8],[45,10,9]], // [area, base, height]
+  sUnit: [[2,50,1],[3,40,1.2],[4,50,2],[5,60,3],[2,80,1.6]], // [base_m, high_cm, area_m2]
+  sTF1: [
+    { stem: '判断：三角形的面积一定是平行四边形面积的一半。', ans: 'F', msg: '错误（×）！漏掉了关键前提“等底等高”，大三角形面积完全可能大于小平行四边形。' },
+    { stem: '判断：两个面积相等的三角形，一定能拼成一个平行四边形。', ans: 'F', msg: '错误（×）！必须形状和大小“完全一样”才能拼成平行四边形，仅面积相等不行。' },
+    { stem: '判断：周长相等的两个平行四边形，面积也一定相等。', ans: 'F', msg: '错误（×）！周长相等但拉得越扁高越矮，面积就越小。' },
+    { stem: '判断：平行四边形的底扩大到原来的 2 倍，高不变，面积也扩大到原来的 2 倍。', ans: 'T', msg: '正确（✓）！底 × 2 再 × 高，积正好扩大到原来的 2 倍。' }
+  ],
+  sTF2: [
+    { stem: '判断：把一个长方形木框轻轻拉成平行四边形，周长不变，面积变小。', ans: 'T', msg: '正确（✓）！四条木条长度没变所以周长不变，但高变矮了所以面积变小。' },
+    { stem: '判断：一个平行四边形的高只有一条。', ans: 'F', msg: '错误（×）！平行四边形对边平行，之间可以画无数条高。' },
+    { stem: '判断：平行四边形的底和高都扩大到原来的 2 倍，面积扩大到原来的 4 倍。', ans: 'T', msg: '正确（✓）！2 × 2 = 4，面积扩大到原来的 4 倍。' },
+    { stem: '判断：面积相等的两个梯形，形状一定完全相同。', ans: 'F', msg: '错误（×）！上底、下底和高的不同组合都可以算出相同的面积。' }
+  ],
+  sPyth: [[6,8,10],[3,4,5],[9,12,15],[5,12,13],[8,15,17]],
+  sTrap: [[4,8,5],[5,9,6],[6,10,5],[3,9,4],[7,11,6]],
+  sParBase: [6, 8, 5, 7],
+  sHouse: [[8,5,3],[10,4,3],[6,5,4],[12,5,4]],
+  sCut: [[10,6,4,3],[12,8,6,4],[9,6,4,5]],
+  sFence: [[36,10],[42,12],[30,8],[46,10],[34,10]]
+};
+
+function diagnoseQuestion(q, val, stepObj) {
+  const p = q.diag || {};
+  const t = p.type;
+  if (t === 'paraBasic') return val === q.answer / 2 ? `平行四边形面积是 底 × 高，不用除以 2 哦！${p.a} × ${p.h} = ${q.answer} cm²。` : `平行四边形面积 = 底 × 高 = ${p.a} × ${p.h} = ${q.answer} cm²。`;
+  if (t === 'paraSlant') {
+    if (val === p.a * p.s) return `抓到典型陷阱！你算成了 ${p.a} × ${p.s} = ${p.a * p.s}，把斜边当成高啦！认准直角符号 ∟，应为 ${p.a} × ${p.h} = ${q.answer} cm²。`;
+    if (val === p.s * p.h) return `高 ${p.h} cm 垂直落在底边 ${p.a} cm 上（不是斜边 ${p.s} cm），应为 ${p.a} × ${p.h} = ${q.answer} cm²。`;
+    return `平行四边形面积 = 底 × 对应高 = ${p.a} × ${p.h} = ${q.answer} cm²。`;
+  }
+  if (t === 'triBasic') return val === p.a * p.h ? `算完 ${p.a} × ${p.h} = ${p.a * p.h} 后，三角形别忘“÷ 2”哦！正确是 ${q.answer} cm²。` : `三角形面积 = ${p.a} × ${p.h} ÷ 2 = ${q.answer} cm²。`;
+  if (t === 'triInv') return Math.abs(val - p.area / p.a) < 1e-6 ? `抓到五年级头号坑！你直接算了 ${p.area} ÷ ${p.a}，三角形反求高必须先“× 2”再 ÷ 底：${p.area} × 2 ÷ ${p.a} = ${q.answer} cm！` : `反求高 = 面积 × 2 ÷ 底 = ${p.area} × 2 ÷ ${p.a} = ${q.answer} cm。`;
+  if (t === 'trap') return val === (p.a + p.b) * p.h ? `(${p.a}+${p.b})×${p.h}=${(p.a + p.b) * p.h} 算得很准！最后别忘梯形要“÷ 2”，等于 ${q.answer}。` : `梯形面积 = (${p.a} + ${p.b}) × ${p.h} ÷ 2 = ${q.answer}。`;
+  if (t === 'grid') return val === p.full + p.half ? `不满一格的 ${p.half} 格按半格算要先 ÷ 2（得 ${p.half / 2}），${p.full} + ${p.half / 2} = ${q.answer} cm²。` : `估算面积 = ${p.full} + ${p.half} ÷ 2 = ${q.answer} cm²。`;
+  if (t === 'unit') return Math.abs(val - p.a * p.hcm) < 1e-6 ? `单位陷阱！底是 ${p.a} m，高是 ${p.hcm} cm，不能直接乘！先把 ${p.hcm} cm 换成 ${p.hcm / 100} m，再算 ${p.a} × ${p.hcm / 100} = ${q.answer} m²。` : `先统一单位：${p.hcm} cm = ${p.hcm / 100} m，面积 = ${p.a} × ${p.hcm / 100} = ${q.answer} m²。`;
+  if (t === 'rtChoice') return `直角三角形用两条直角边相乘 ÷ 2（最长的斜边不能拿来乘）：${p.a} × ${p.b} ÷ 2 = ${p.a * p.b / 2}，选 ${q.answer}。`;
+  if (t === 'eqMul') return p.mode === 'p2t' ? `等底等高时，三角形面积 = 平行四边形 ÷ 2 = ${p.p} ÷ 2 = ${p.t} cm²，选 ${q.answer}。` : `等底等高时，平行四边形面积 = 三角形 × 2 = ${p.t} × 2 = ${p.p} cm²，选 ${q.answer}。`;
+  if (t === 'twoRects') return `分割相加：左边 ${p.l1}×${p.w1}=${p.l1 * p.w1} m²，右边 ${p.l2}×${p.w2}=${p.l2 * p.w2} m²，总面积 = ${q.answer} m²。`;
+  if (t === 'house') {
+    const r = p.l * p.w, t2 = p.l * p.th;
+    if (parseFloat(stepObj?.s1) === r && parseFloat(stepObj?.s2) === t2) return `第 ① 步长方形 ${r} 完全对！但第 ② 步三角形屋顶 ${p.l}×${p.th}=${t2} 忘了“÷ 2”，应为 ${t2 / 2}，总面积 ${q.answer} m²。`;
+    return `长方形 ${p.l}×${p.w}=${r}，三角形 ${p.l}×${p.th}÷2=${t2 / 2}，总面积 = ${q.answer} m²。`;
+  }
+  if (t === 'cutRect') {
+    const big = p.l * p.w, tri = p.ca * p.ch / 2;
+    if (parseFloat(stepObj?.s1) === p.ca * p.ch) return `第 ① 步剪去的三角形是 ${p.ca}×${p.ch}÷2=${tri}（别忘 ÷ 2！），剩余 ${big} − ${tri} = ${q.answer} cm²。`;
+    return `添补相减：大长方形 ${p.l}×${p.w}=${big}，减去三角形 ${tri}，剩 ${q.answer} cm²。`;
+  }
+  if (t === 'fence') {
+    if (parseFloat(stepObj?.s1) === p.tot || val === p.tot * p.h / 2) return `篱笆总长 ${p.tot} m 包含高 ${p.h} m，必须先减高：${p.tot} − ${p.h} = ${p.tot - p.h} m，再 × ${p.h} ÷ 2 = ${q.answer} m²！`;
+    if (val === (p.tot - p.h) * p.h) return `上底+下底 = ${p.tot - p.h} m 找得很准！最后梯形面积别忘“÷ 2”，等于 ${q.answer} m²。`;
+    return `上底+下底 = ${p.tot} − ${p.h} = ${p.tot - p.h} m，面积 = ${p.tot - p.h} × ${p.h} ÷ 2 = ${q.answer} m²。`;
+  }
+  if (t === 'lShape') return `添补法：补成大长方形 ${p.l}×${p.w}=${p.l * p.w}，减去缺口 ${p.cl}×${p.cw}=${p.cl * p.cw}，得 ${q.answer} m²！`;
+  if (t === 'paraInv') return val === q.answer * 2 ? `平行四边形反求高不用 × 2（三角形才 × 2），直接 ${p.area} ÷ ${p.a} = ${q.answer} m！` : `高 = 面积 ÷ 底 = ${p.area} ÷ ${p.a} = ${q.answer} m。`;
+  return p.msg || `正确答案是 ${q.answer}。`;
+}
+
+function generatePaper(tier, seq, lastPicks = {}) {
+  const picks = {};
+  const paperId = `${tier}_${seq}_${Date.now().toString(36)}`;
+  const qs = [];
+
+  if (tier === 'basic') {
+    const p1 = pickAvoid(POOLS.bPara, lastPicks.b1); picks.b1 = p1.idx;
+    const [a1, h1] = p1.item;
+    qs.push({ id: 'B1', section: '填空题 · 基础热身', kp: 'KP1', type: 'number', unit: 'cm²', scratch: true, stem: `如图，平行四边形的底是 ${a1} cm，对应的高是 ${h1} cm，它的面积是（ ）cm²。`, svgSpec: { kind: 'paraBasic', a: a1, h: h1 }, answer: a1 * h1, diag: { type: 'paraBasic', a: a1, h: h1 } });
+
+    const p2 = pickAvoid(POOLS.bTri, lastPicks.b2); picks.b2 = p2.idx;
+    const [a2, h2] = p2.item;
+    qs.push({ id: 'B2', section: '填空题 · 基础热身', kp: 'KP2', type: 'number', unit: 'cm²', scratch: true, stem: `如图，三角形的底是 ${a2} cm，高是 ${h2} cm，它的面积是（ ）cm²。`, svgSpec: { kind: 'triBasic', a: a2, h: h2 }, answer: a2 * h2 / 2, diag: { type: 'triBasic', a: a2, h: h2 } });
+
+    const p3 = pickAvoid(POOLS.bTrap, lastPicks.b3); picks.b3 = p3.idx;
+    const [a3, b3, h3] = p3.item;
+    qs.push({ id: 'B3', section: '填空题 · 基础热身', kp: 'KP3', type: 'number', unit: 'm²', scratch: true, stem: `如图，梯形上底 ${a3} m、下底 ${b3} m、高 ${h3} m，它的面积是（ ）m²。`, svgSpec: { kind: 'trap', a: a3, b: b3, h: h3, u: 'm' }, answer: (a3 + b3) * h3 / 2, diag: { type: 'trap', a: a3, b: b3, h: h3 } });
+
+    const p4 = pickAvoid(POOLS.bGrid, lastPicks.b4); picks.b4 = p4.idx;
+    const [f4, hf4] = p4.item;
+    qs.push({ id: 'B4', section: '填空题 · 基础热身', kp: 'KP6', type: 'number', unit: 'cm²', scratch: true, stem: `每格 1 cm² 的方格纸上数一片树叶：满格 ${f4} 格，不满一格 ${hf4} 格（按半格算），叶面积大约是（ ）cm²。`, svgSpec: null, answer: f4 + hf4 / 2, diag: { type: 'grid', full: f4, half: hf4 } });
+
+    const p5 = pickAvoid(POOLS.bTF1, lastPicks.b5); picks.b5 = p5.idx;
+    qs.push({ id: 'B5', section: '判断题', kp: 'KP1', type: 'tf', stem: p5.item.stem, svgSpec: null, answer: p5.item.ans, diag: { type: 'msg', msg: p5.item.msg } });
+
+    const p6 = pickAvoid(POOLS.bTF2, lastPicks.b6); picks.b6 = p6.idx;
+    qs.push({ id: 'B6', section: '判断题', kp: 'KP4', type: 'tf', stem: p6.item.stem, svgSpec: null, answer: p6.item.ans, diag: { type: 'msg', msg: p6.item.msg } });
+
+    const p7 = pickAvoid(POOLS.bRtTri, lastPicks.b7); picks.b7 = p7.idx;
+    const [ra7, rb7] = p7.item;
+    const c7 = makeShuffledChoices(ra7 * rb7 / 2, [ra7 * rb7, ra7 + rb7, (ra7 + rb7) * 2], 'cm²');
+    qs.push({ id: 'B7', section: '选择题', kp: 'KP2', type: 'choice', scratch: true, stem: `一个直角三角形的两条直角边分别是 ${ra7} cm 和 ${rb7} cm，它的面积是（ ）。`, svgSpec: null, options: c7.options, answer: c7.answer, diag: { type: 'rtChoice', a: ra7, b: rb7 } });
+
+    const p8 = pickAvoid(POOLS.bEqMul, lastPicks.b8); picks.b8 = p8.idx;
+    const eq8 = p8.item;
+    const c8 = eq8.mode === 'p2t'
+      ? makeShuffledChoices(eq8.t, [eq8.p, eq8.p * 2, eq8.t / 2], 'cm²')
+      : makeShuffledChoices(eq8.p, [eq8.t, eq8.t / 2, eq8.p + 10], 'cm²');
+    const stem8 = eq8.mode === 'p2t'
+      ? `一个平行四边形的面积是 ${eq8.p} cm²，与它等底等高的三角形面积是（ ）。`
+      : `一个三角形的面积是 ${eq8.t} cm²，与它等底等高的平行四边形面积是（ ）。`;
+    qs.push({ id: 'B8', section: '选择题', kp: 'KP4', type: 'choice', stem: stem8, svgSpec: null, options: c8.options, answer: c8.answer, diag: { type: 'eqMul', ...eq8 } });
+
+    const p9 = pickAvoid(POOLS.bTwoRects, lastPicks.b9); picks.b9 = p9.idx;
+    const [l1, w1, l2, w2] = p9.item;
+    qs.push({ id: 'B9', section: '分步解决问题', kp: 'KP5', type: 'steps', scratch: true, stem: `如图，一块草坪由左边（长 ${l1} m、宽 ${w1} m）和右边（长 ${l2} m、宽 ${w2} m）两个长方形拼成，请分步求总面积：`, svgSpec: { kind: 'twoRects', l1, w1, l2, w2 }, steps: [{ key: 's1', label: '① 左边长方形 =', unit: 'm²', expected: l1 * w1 }, { key: 's2', label: '② 右边长方形 =', unit: 'm²', expected: l2 * w2 }, { key: 'final', label: '③ 草坪总面积 =', unit: 'm²', expected: l1 * w1 + l2 * w2 }], answer: l1 * w1 + l2 * w2, diag: { type: 'twoRects', l1, w1, l2, w2 } });
+
+    const p10 = pickAvoid(POOLS.bStepTrap, lastPicks.b10); picks.b10 = p10.idx;
+    const [ta, tb, th] = p10.item;
+    qs.push({ id: 'B10', section: '分步解决问题', kp: 'KP3', type: 'steps', scratch: true, stem: `一块梯形麦田，上底 ${ta} m、下底 ${tb} m、高 ${th} m，请分步求面积：`, svgSpec: null, steps: [{ key: 's1', label: '① 上底 + 下底 =', unit: 'm', expected: ta + tb }, { key: 'final', label: '② 麦田面积 =', unit: 'm²', expected: (ta + tb) * th / 2 }], answer: (ta + tb) * th / 2, diag: { type: 'trap', a: ta, b: tb, h: th } });
+  } else {
+    const p1 = pickAvoid(POOLS.sParaSlant, lastPicks.s1); picks.s1 = p1.idx;
+    const [a1, s1, h1] = p1.item;
+    qs.push({ id: 'Q1', section: '填空题 · 校内标准', kp: 'KP1', type: 'number', unit: 'cm²', scratch: true, stem: `如图，这个平行四边形的面积是（ ）cm²。`, svgSpec: { kind: 'paraSlant', a: a1, s: s1, h: h1 }, answer: a1 * h1, diag: { type: 'paraSlant', a: a1, s: s1, h: h1 } });
+
+    const p2 = pickAvoid(POOLS.sTriInv, lastPicks.s2); picks.s2 = p2.idx;
+    const [ar2, b2, h2] = p2.item;
+    qs.push({ id: 'Q2', section: '填空题 · 校内标准', kp: 'KP2', type: 'number', unit: 'cm', scratch: true, stem: `一个三角形的面积是 ${ar2} cm²，底是 ${b2} cm，这条底对应的高是（ ）cm。`, svgSpec: { kind: 'triInv', area: ar2, a: b2 }, answer: h2, diag: { type: 'triInv', area: ar2, a: b2 } });
+
+    const p3 = pickAvoid(POOLS.sUnit, lastPicks.s3); picks.s3 = p3.idx;
+    const [a3, hcm3, ans3] = p3.item;
+    qs.push({ id: 'Q3', section: '填空题 · 校内标准', kp: 'KP6', type: 'number', unit: 'm²', scratch: true, stem: `一块平行四边形花坛，底是 ${a3} m，高是 ${hcm3} cm，它的面积是（ ）m²。`, svgSpec: null, answer: ans3, diag: { type: 'unit', a: a3, hcm: hcm3 } });
+
+    const p4 = pickAvoid(POOLS.sTF1, lastPicks.s4); picks.s4 = p4.idx;
+    qs.push({ id: 'Q4', section: '判断题', kp: 'KP4', type: 'tf', stem: p4.item.stem, svgSpec: null, answer: p4.item.ans, diag: { type: 'msg', msg: p4.item.msg } });
+
+    const p5 = pickAvoid(POOLS.sTF2, lastPicks.s5); picks.s5 = p5.idx;
+    qs.push({ id: 'Q5', section: '判断题', kp: 'KP1', type: 'tf', stem: p5.item.stem, svgSpec: null, answer: p5.item.ans, diag: { type: 'msg', msg: p5.item.msg } });
+
+    const p6 = pickAvoid(POOLS.sPyth, lastPicks.s6); picks.s6 = p6.idx;
+    const [pa, pb, pc] = p6.item;
+    const c6 = makeShuffledChoices(pa * pb / 2, [pa * pb, pa * pc / 2, pb * pc / 2], 'cm²');
+    qs.push({ id: 'Q6', section: '选择题', kp: 'KP2', type: 'choice', scratch: true, stem: `如图，一个直角三角形三条边分别是 ${pa} cm、${pb} cm、${pc} cm，它的面积是（ ）。`, svgSpec: { kind: 'rtTri', a: pa, b: pb, c: pc }, options: c6.options, answer: c6.answer, diag: { type: 'rtChoice', a: pa, b: pb } });
+
+    const p7 = pickAvoid(POOLS.sTrap, lastPicks.s7); picks.s7 = p7.idx;
+    const [ta7, tb7, th7] = p7.item;
+    const ans7 = (ta7 + tb7) * th7 / 2;
+    const c7 = makeShuffledChoices(ans7, [ans7 * 2, ta7 + tb7 * th7, Math.round((ta7 + tb7 * th7) / 2)], 'cm²');
+    qs.push({ id: 'Q7', section: '选择题', kp: 'KP3', type: 'choice', scratch: true, stem: `如图，这个梯形上底 ${ta7} cm、下底 ${tb7} cm、高 ${th7} cm，面积是（ ）。`, svgSpec: { kind: 'trap', a: ta7, b: tb7, h: th7 }, options: c7.options, answer: c7.answer, diag: { type: 'trap', a: ta7, b: tb7, h: th7 } });
+
+    const p8 = pickAvoid(POOLS.sParBase, lastPicks.s8); picks.s8 = p8.idx;
+    const base8 = p8.item;
+    qs.push({ id: 'Q8', section: '选择题', kp: 'KP4', type: 'choice', stem: `如图，两条平行线间有甲、乙、丙三个三角形，底都是 ${base8} cm，它们的面积（ ）。`, svgSpec: { kind: 'parallelTris', a: base8 }, options: [{ k: 'A', label: 'A. 甲最大' }, { k: 'B', label: 'B. 乙最大' }, { k: 'C', label: 'C. 丙最大' }, { k: 'D', label: 'D. 一样大' }], answer: 'D', diag: { type: 'msg', msg: '平行线间距离处处相等，三个三角形等底等高，面积完全一样大！选 D。' } });
+
+    // Q9 alternates between House (split) and Cut-Rectangle (subtract)!
+    const useCut = (seq % 2 === 0);
+    if (!useCut) {
+      const p9 = pickAvoid(POOLS.sHouse, lastPicks.s9h); picks.s9h = p9.idx;
+      const [hl, hw, hth] = p9.item;
+      const ra = hl * hw, ta9 = hl * hth / 2;
+      qs.push({ id: 'Q9', section: '分步解决问题', kp: 'KP5', type: 'steps', scratch: true, stem: `求房子形墙面总面积：下长方形长 ${hl} m、宽 ${hw} m，上屋顶三角形高 ${hth} m。请分步填写：`, svgSpec: { kind: 'house', l: hl, w: hw, th: hth }, steps: [{ key: 's1', label: '① 下方长方形 =', unit: 'm²', expected: ra }, { key: 's2', label: '② 上方三角形屋顶 =', unit: 'm²', expected: ta9 }, { key: 'final', label: '③ 墙面总面积 =', unit: 'm²', expected: ra + ta9 }], answer: ra + ta9, diag: { type: 'house', l: hl, w: hw, th: hth } });
+    } else {
+      const p9 = pickAvoid(POOLS.sCut, lastPicks.s9c); picks.s9c = p9.idx;
+      const [cl, cw, cca, cch] = p9.item;
+      const triA = cca * cch / 2, rem = cl * cw - triA;
+      qs.push({ id: 'Q9', section: '分步解决问题', kp: 'KP5', type: 'steps', scratch: true, stem: `如图，从长 ${cl} cm、宽 ${cw} cm 的长方形右上角剪去底 ${cca} cm、高 ${cch} cm 的三角形，求剩余蓝色面积：`, svgSpec: { kind: 'cutRect', l: cl, w: cw, ca: cca, ch: cch }, steps: [{ key: 's1', label: '① 剪去的三角形 =', unit: 'cm²', expected: triA }, { key: 'final', label: '② 剩余蓝色面积 =', unit: 'cm²', expected: rem }], answer: rem, diag: { type: 'cutRect', l: cl, w: cw, ca: cca, ch: cch } });
+    }
+
+    const p10 = pickAvoid(POOLS.sFence, lastPicks.s10); picks.s10 = p10.idx;
+    const [ftot, fh] = p10.item;
+    const ab = ftot - fh, fans = ab * fh / 2;
+    qs.push({ id: 'Q10', section: '分步解决问题', kp: 'KP3', type: 'steps', scratch: true, stem: `王奶奶用 ${ftot} m 长篱笆靠墙围直角梯形菜地（靠墙不围），高 ${fh} m。请分步填写：`, svgSpec: { kind: 'fence', tot: ftot, h: fh }, steps: [{ key: 's1', label: '① 上底 + 下底 =', unit: 'm', expected: ab }, { key: 'final', label: '② 菜地总面积 =', unit: 'm²', expected: fans }], answer: fans, diag: { type: 'fence', tot: ftot, h: fh } });
+  }
+  return { paperId, tier, seq, questions: qs, picks };
+}
+
+function generateMicroPostPair(kpId, round = 0) {
+  // Returns 2 fresh verified questions per KP based on round offset
+  const r = round;
+  if (kpId === 'KP1') {
+    const [a, s, h] = POOLS.sParaSlant[(r + 1) % POOLS.sParaSlant.length];
+    const [ib, ih] = [[9,5],[8,6],[12,4],[7,6]][r % 4];
+    return [
+      { id: `P1_1_${r}`, kp: 'KP1', type: 'number', unit: 'cm²', stem: `【通关题1】如图，平行四边形底 ${a} cm、斜边 ${s} cm、对应高 ${h} cm，面积是（ ）cm²。`, svgSpec: { kind: 'paraSlant', a, s, h }, answer: a * h, diag: { type: 'paraSlant', a, s, h } },
+      { id: `P1_2_${r}`, kp: 'KP1', type: 'number', unit: 'm', stem: `【通关题2】一块平行四边形草坪面积 ${ib * ih} m²，底是 ${ib} m，它对应的高是（ ）m。`, svgSpec: null, answer: ih, diag: { type: 'paraInv', area: ib * ih, a: ib } }
+    ];
+  }
+  if (kpId === 'KP2') {
+    const [area, b, h] = POOLS.sTriInv[(r + 1) % POOLS.sTriInv.length];
+    const [pa, pb, pc] = POOLS.sPyth[(r + 1) % POOLS.sPyth.length];
+    const ch = makeShuffledChoices(pa * pb / 2, [pa * pb, pa * pc / 2, pb * pc / 2], 'dm²');
+    return [
+      { id: `P2_1_${r}`, kp: 'KP2', type: 'number', unit: 'cm', stem: `【通关题1】一个三角形面积 ${area} cm²，底 ${b} cm，对应的高是（ ）cm。`, svgSpec: null, answer: h, diag: { type: 'triInv', area, a: b } },
+      { id: `P2_2_${r}`, kp: 'KP2', type: 'choice', stem: `【通关题2】一个直角三角形三条边分别是 ${pa} dm、${pb} dm、${pc} dm，它的面积是（ ）。`, svgSpec: null, options: ch.options, answer: ch.answer, diag: { type: 'rtChoice', a: pa, b: pb } }
+    ];
+  }
+  if (kpId === 'KP3') {
+    const [a, b, h] = POOLS.sTrap[(r + 1) % POOLS.sTrap.length];
+    const [tot, fh] = POOLS.sFence[(r + 1) % POOLS.sFence.length];
+    return [
+      { id: `P3_1_${r}`, kp: 'KP3', type: 'number', unit: 'm²', stem: `【通关题1】梯形上底 ${a} m、下底 ${b} m、高 ${h} m，面积是（ ）m²。`, svgSpec: null, answer: (a + b) * h / 2, diag: { type: 'trap', a, b, h } },
+      { id: `P3_2_${r}`, kp: 'KP3', type: 'steps', stem: `【通关题2】用 ${tot} m 篱笆靠墙围直角梯形花坛，高 ${fh} m，分步求面积：`, svgSpec: null, steps: [{ key: 's1', label: '① 上底 + 下底 =', unit: 'm', expected: tot - fh }, { key: 'final', label: '② 花坛面积 =', unit: 'm²', expected: (tot - fh) * fh / 2 }], answer: (tot - fh) * fh / 2, diag: { type: 'fence', tot, h: fh } }
+    ];
+  }
+  if (kpId === 'KP4') {
+    const pArea = [32, 28, 44, 36][r % 4];
+    const tf = POOLS.sTF1[(r + 1) % POOLS.sTF1.length];
+    return [
+      { id: `P4_1_${r}`, kp: 'KP4', type: 'number', unit: 'cm²', stem: `【通关题1】三角形与平行四边形等底等高，平行四边形面积 ${pArea} cm²，三角形面积是（ ）cm²。`, svgSpec: null, answer: pArea / 2, diag: { type: 'msg', msg: `等底等高时，三角形面积 = ${pArea} ÷ 2 = ${pArea / 2} cm²。` } },
+      { id: `P4_2_${r}`, kp: 'KP4', type: 'tf', stem: `【通关题2】${tf.stem}`, svgSpec: null, answer: tf.ans, diag: { type: 'msg', msg: tf.msg } }
+    ];
+  }
+  if (kpId === 'KP5') {
+    const [cl, cw, ca, ch] = POOLS.sCut[r % POOLS.sCut.length];
+    const [ll, lw, lcl, lcw] = [[9,4,3,2],[10,5,4,2],[8,5,3,2]][r % 3];
+    const triA = ca * ch / 2;
+    return [
+      { id: `P5_1_${r}`, kp: 'KP5', type: 'steps', stem: `【通关题1】如图，长 ${cl} cm、宽 ${cw} cm 的长方形右上角剪去底 ${ca} cm、高 ${ch} cm 的三角形，求剩余蓝色面积：`, svgSpec: { kind: 'cutRect', l: cl, w: cw, ca, ch }, steps: [{ key: 's1', label: '① 剪去三角形 =', unit: 'cm²', expected: triA }, { key: 'final', label: '② 剩余蓝色面积 =', unit: 'cm²', expected: cl * cw - triA }], answer: cl * cw - triA, diag: { type: 'cutRect', l: cl, w: cw, ca, ch } },
+      { id: `P5_2_${r}`, kp: 'KP5', type: 'number', unit: 'm²', stem: `【通关题2】如图，L 形绿地总长 ${ll} m、宽 ${lw} m，右上缺口长 ${lcl} m、宽 ${lcw} m，绿色面积是（ ）m²。`, svgSpec: { kind: 'lShape', l: ll, w: lw, cl: lcl, cw: lcw }, answer: ll * lw - lcl * lcw, diag: { type: 'lShape', l: ll, w: lw, cl: lcl, cw: lcw } }
+    ];
+  }
+  const [ua, uhcm, uans] = [[3,40,0.6],[4,50,1],[5,40,1],[2,60,0.6]][r % 4];
+  const [gf, gh] = POOLS.bGrid[(r + 2) % POOLS.bGrid.length];
+  return [
+    { id: `P6_1_${r}`, kp: 'KP6', type: 'number', unit: 'm²', stem: `【通关题1】一个三角形底 ${ua} m、高 ${uhcm} cm，它的面积是（ ）m²。`, svgSpec: null, answer: uans, diag: { type: 'msg', msg: `先统一单位：${uhcm} cm = ${uhcm / 100} m，再算三角形面积 = ${ua} × ${uhcm / 100} ÷ 2 = ${uans} m²。` } },
+    { id: `P6_2_${r}`, kp: 'KP6', type: 'number', unit: 'cm²', stem: `【通关题2】方格纸（每格 1 cm²）数银杏叶：满格 ${gf} 格，不满一格 ${gh} 格（按半格算），叶面积约（ ）cm²。`, svgSpec: null, answer: gf + gh / 2, diag: { type: 'grid', full: gf, half: gh } }
+  ];
+}
+
+// =========================================================================
+// 4. STATE + STAR REWARD SYSTEM (80+ POINTS EARN STARS, ANTI-FARMING)
+// =========================================================================
+const STORE_KEY = 'math_u6_v32';
 let state = {
   tier: 'basic',
-  tierBest: { basic: null, standard: null },
+  seqByTier: { basic: 1, standard: 0 },
+  lastPicks: {},
+  currentPaper: null, // { paperId, tier, seq, questions }
   qIdx: 0,
   preAnswers: {},
   preSubmitted: false,
+  lastEarnedStars: 0,
   weakKps: [],
   wrongDetails: [],
   score: 0,
   activeKp: 'KP1',
+  postRoundByKp: {},
+  postBankCache: {},
   postAnswers: {},
-  kpChecked: {}, // kpId -> boolean
+  kpChecked: {},
   fixedKps: [],
   scratches: {},
-  aiReviews: {}
+  aiReviews: {},
+  // Star reward ledger
+  stars: 0,
+  awardedPapers: [],   // paperIds that already granted exam stars
+  awardedRepairs: [],  // paperIds that already granted full-repair bonus star
+  tierBest: { basic: null, standard: null },
+  history: []          // [{ time, tier, seq, score, stars, note }]
 };
+
 try {
   const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
   state = { ...state, ...saved };
+  if (!state.seqByTier) state.seqByTier = { basic: 1, standard: 0 };
   if (!state.tierBest) state.tierBest = { basic: null, standard: null };
-  if (!state.kpChecked) state.kpChecked = {};
+  if (!state.postRoundByKp) state.postRoundByKp = {};
+  if (!state.postBankCache) state.postBankCache = {};
+  if (!state.awardedPapers) state.awardedPapers = [];
+  if (!state.awardedRepairs) state.awardedRepairs = [];
+  if (!state.history) state.history = [];
 } catch (_) {}
+
+if (!state.currentPaper || !Array.isArray(state.currentPaper.questions) || state.currentPaper.questions.length !== 10) {
+  state.currentPaper = generatePaper(state.tier, state.seqByTier[state.tier] || 1, state.lastPicks);
+  state.lastPicks = state.currentPaper.picks || {};
+}
 
 function saveState() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
 }
-function getActivePreTest() {
-  return state.tier === 'basic' ? UNIT_DATA.preTestBasic : UNIT_DATA.preTestStandard;
+
+function calcExamStars(tier, score) {
+  if (score < 80) return 0;
+  if (tier === 'basic') {
+    if (score === 100) return 3;
+    if (score >= 90) return 2;
+    return 1;
+  }
+  if (score === 100) return 4;
+  if (score >= 90) return 3;
+  return 2;
+}
+
+function getRankInfo(stars) {
+  if (stars >= 30) return { title: '👑 第六单元王者', next: null, base: 30 };
+  if (stars >= 15) return { title: '🏆 转化魔法师', next: 30, base: 15 };
+  if (stars >= 5) return { title: '📐 几何小能手', next: 15, base: 5 };
+  return { title: '🌱 面积萌新', next: 5, base: 0 };
+}
+
+function updateStarPill() {
+  const r = getRankInfo(state.stars);
+  document.getElementById('star-pill-btn').textContent = `⭐ ${state.stars} 颗星 · ${r.title.replace(/^[^\s]+\s/, '')}`;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function formatNow() {
+  const d = new Date();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mi = String(d.getMinutes()).padStart(2, '0');
+  return `${mm}-${dd} ${hh}:${mi}`;
+}
+
+function openHonorModal() {
+  closeNumpad();
+  const r = getRankInfo(state.stars);
+  const pct = r.next ? Math.min(100, Math.round(((state.stars - r.base) / (r.next - r.base)) * 100)) : 100;
+  const nextTxt = r.next ? `再攒 ${r.next - state.stars} 颗星就能升级到下一称号！` : '🎉 已解锁最高荣誉「第六单元王者」！';
+  const histHtml = state.history.length === 0
+    ? '<div style="text-align:center;color:var(--muted);padding:14px;font-size:13px;">还没有交卷记录，快去做一套卷子赢第一颗星吧！</div>'
+    : state.history.slice(0, 12).map(h => `
+      <div class="hist-row">
+        <div><strong>${h.tier === 'basic' ? '🌱 基础卷' : '🎯 标准卷'} 第${h.seq}套</strong> <span style="color:var(--muted);font-size:12px;">${h.time}</span></div>
+        <div><b>${h.score}分</b> &nbsp; <span class="tag ${h.stars > 0 ? 'gold' : ''}">${h.stars > 0 ? `+${h.stars}⭐` : '继续加油'}</span></div>
+      </div>
+    `).join('');
+
+  document.getElementById('honor-modal-body').innerHTML = `
+    <h3 style="margin:0 0 10px;">🏆 我的星星荣誉本</h3>
+    <div class="honor-hero">
+      <div style="font-size:32px;font-weight:900;color:#B45309;">⭐ ${state.stars} 颗星</div>
+      <div style="font-size:16px;font-weight:800;color:#78350F;margin-top:2px;">当前称号：${r.title}</div>
+      <div class="honor-bar-bg"><div class="honor-bar-fill" style="width:${pct}%"></div></div>
+      <div style="font-size:12.5px;font-weight:700;color:#92400E;">${nextTxt}</div>
+    </div>
+    <strong style="font-size:14px;">⭐ 拿星规则（每套新卷独立计星）</strong>
+    <table class="rule-table">
+      <tr><th>分数档</th><th>🌱 基础巩固卷</th><th>🎯 校内标准卷</th></tr>
+      <tr><td>80 ～ 89 分</td><td>+1 ⭐</td><td>+2 ⭐</td></tr>
+      <tr><td>90 ～ 99 分</td><td>+2 ⭐</td><td>+3 ⭐</td></tr>
+      <tr><td>100 分满分</td><td>+3 ⭐</td><td>+4 ⭐</td></tr>
+      <tr><td>修补全部错题缺口</td><td colspan="2">额外奖励 +1 🌟 修补之星！</td></tr>
+    </table>
+    <strong style="font-size:14px;">📜 最近交卷记录（共 ${state.history.length} 次）</strong>
+    <div style="margin-top:8px;">${histHtml}</div>
+    <div style="text-align:right;margin-top:12px;">
+      <button class="primary-btn" style="padding:10px 22px;" onclick="closeHonorModal()">继续闯关拿星！</button>
+    </div>
+  `;
+  document.getElementById('honor-modal').classList.add('open');
+}
+function closeHonorModal() { document.getElementById('honor-modal').classList.remove('open'); }
+
+function getActivePreTest() { return state.currentPaper.questions; }
+
+function getPostQuestionsForKp(kpId) {
+  const round = state.postRoundByKp[kpId] || 0;
+  const cacheKey = `${kpId}_${round}`;
+  if (!state.postBankCache[cacheKey]) {
+    state.postBankCache[cacheKey] = generateMicroPostPair(kpId, round);
+    saveState();
+  }
+  return state.postBankCache[cacheKey];
 }
 
 // =========================================================================
-// STAGE 1: WARMUP ANIMATIONS
+// 5. STAGE 1: WARMUP & PAPER LAUNCH / REFRESH
 // =========================================================================
 const warmupDone = { 1: false, 2: false, 3: false };
 function triggerWarmup(n) {
@@ -742,33 +1092,60 @@ function triggerWarmup(n) {
 
 function updateWarmupBadges() {
   const b = state.tierBest.basic, s = state.tierBest.standard;
-  document.getElementById('launch-badge-basic').textContent = b !== null ? `✓ 最高 ${b}分` : '先建信心';
-  document.getElementById('launch-badge-standard').textContent = s !== null ? `✓ 最高 ${s}分` : '查漏补缺';
+  document.getElementById('launch-badge-basic').textContent = b !== null ? `最高 ${b}分 · 80+拿星` : '80+分赢1~3⭐';
+  document.getElementById('launch-badge-standard').textContent = s !== null ? `最高 ${s}分 · 星星加倍` : '80+分赢2~4⭐';
 }
 
-function launchExam(tier) {
-  if (state.tier !== tier) {
-    state.tier = tier;
-    state.qIdx = 0;
-    state.preAnswers = {};
-    state.preSubmitted = false;
-    state.weakKps = [];
-    state.wrongDetails = [];
-    state.postAnswers = {};
-    state.kpChecked = {};
-    state.fixedKps = [];
-    saveState();
-  }
+function startFreshPaper(tier) {
+  closeNumpad();
+  state.tier = tier;
+  state.seqByTier[tier] = (state.seqByTier[tier] || 0) + 1;
+  const paper = generatePaper(tier, state.seqByTier[tier], state.lastPicks);
+  state.currentPaper = paper;
+  state.lastPicks = { ...state.lastPicks, ...paper.picks };
+  state.qIdx = 0;
+  state.preAnswers = {};
+  state.preSubmitted = false;
+  state.lastEarnedStars = 0;
+  state.weakKps = [];
+  state.wrongDetails = [];
+  state.postAnswers = {};
+  state.kpChecked = {};
+  state.fixedKps = [];
+  state.scratches = {};
+  state.aiReviews = {};
+  saveState();
+  document.getElementById('tab-2').classList.remove('done');
   jumpStage(2);
+  showToast(`✨ 已为你生成全新「${tier === 'basic' ? '基础巩固卷' : '校内标准卷'} 第 ${paper.seq} 套」！`);
 }
 
-// =========================================================================
-// NAVIGATION
-// =========================================================================
+function launchExam(tier, forceNew) {
+  if (forceNew || state.tier !== tier || state.preSubmitted) {
+    startFreshPaper(tier);
+  } else {
+    jumpStage(2);
+  }
+}
+
+function refreshNewPaper() {
+  const doneCnt = getActivePreTest().filter(q => isAnswered(q, state.preAnswers[q.id])).length;
+  if (doneCnt > 0 && !state.preSubmitted && !confirm(`这套卷子已做了 ${doneCnt} 题，确定换一套全新的 10 道题吗？`)) return;
+  startFreshPaper(state.tier);
+}
+
+function refreshSingleKpPair(kpId) {
+  state.postRoundByKp[kpId] = (state.postRoundByKp[kpId] || 0) + 1;
+  state.kpChecked[kpId] = false;
+  saveState();
+  renderMicroLoopStage();
+  showToast(`🔄 已为「${UNIT_KPS[kpId].name}」换了 2 道全新变式题！`);
+}
+
 function jumpStage(n) {
   closeNumpad();
   if (n === 3 && !state.preSubmitted) {
-    alert('请先完成第 ② 步小测并点击「交卷」，才能进入专属逐点通关哦！');
+    alert('请先完成第 ② 步小测并点击「交卷」，才能进入逐点微课通关与领星星哦！');
     return;
   }
   [1, 2, 3].forEach(i => {
@@ -784,29 +1161,22 @@ function jumpStage(n) {
 }
 
 // =========================================================================
-// DEEPSEEK VISION API (PARENT CONFIG + WHITE-BG EXPORT + JSON FALLBACK)
+// 6. DEEPSEEK VISION API (PARENT CONFIG)
 // =========================================================================
 const DS_CFG_KEY = 'math_u6_deepseek_cfg_v1';
 const DS_DEFAULTS = { apiKey: '', model: 'deepseek-flash', endpoint: 'https://api.deepseek.com/chat/completions' };
-
 function getDSConfig() {
   try {
     const raw = JSON.parse(localStorage.getItem(DS_CFG_KEY) || '{}');
-    return {
-      apiKey: (raw.apiKey || '').trim(),
-      model: (raw.model || DS_DEFAULTS.model).trim(),
-      endpoint: (raw.endpoint || DS_DEFAULTS.endpoint).trim()
-    };
+    return { apiKey: (raw.apiKey || '').trim(), model: (raw.model || DS_DEFAULTS.model).trim(), endpoint: (raw.endpoint || DS_DEFAULTS.endpoint).trim() };
   } catch (_) { return { ...DS_DEFAULTS }; }
 }
-
 function updateParentCfgBadge() {
   const btn = document.getElementById('parent-cfg-btn');
   const has = Boolean(getDSConfig().apiKey);
   btn.classList.toggle('cfg-on', has);
-  btn.textContent = has ? '🟢 家长区 (AI就绪)' : '⚙️ 家长区';
+  btn.textContent = has ? '🟢 家长区' : '⚙️ 家长区';
 }
-
 function openParentModal(hint) {
   closeNumpad();
   const cfg = getDSConfig();
@@ -814,12 +1184,10 @@ function openParentModal(hint) {
   document.getElementById('ds-model-input').value = cfg.model;
   document.getElementById('ds-url-input').value = cfg.endpoint;
   const msg = document.getElementById('ds-test-msg');
-  if (hint) { msg.textContent = hint; msg.className = 'ai-note show'; }
-  else { msg.textContent = ''; msg.className = 'ai-note'; }
+  if (hint) { msg.textContent = hint; msg.className = 'ai-note show'; } else { msg.textContent = ''; msg.className = 'ai-note'; }
   document.getElementById('parent-modal').classList.add('open');
 }
 function closeParentModal() { document.getElementById('parent-modal').classList.remove('open'); }
-
 function saveParentConfig() {
   const cfg = {
     apiKey: document.getElementById('ds-key-input').value.trim(),
@@ -840,7 +1208,6 @@ function clearParentConfig() {
   msg.className = 'ai-note show';
   msg.textContent = '🗑️ 已清除本机 API Key。';
 }
-
 async function testDeepSeekConn() {
   const apiKey = document.getElementById('ds-key-input').value.trim();
   const model = document.getElementById('ds-model-input').value.trim() || DS_DEFAULTS.model;
@@ -849,37 +1216,18 @@ async function testDeepSeekConn() {
   if (!apiKey) { msg.className = 'ai-note show err'; msg.textContent = '请先粘贴 API Key。'; return; }
   msg.className = 'ai-note show'; msg.textContent = `⏳ 正在测试连接 ${model}...`;
   try {
-    const resp = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
-      body: JSON.stringify({ model, max_tokens: 64, messages: [{ role: 'user', content: '回复OK' }] })
-    });
-    if (!resp.ok) {
-      const t = await resp.text().catch(() => '');
-      msg.className = 'ai-note show err';
-      msg.textContent = `❌ 连接失败 (HTTP ${resp.status})：${t.slice(0, 90)}`;
-      return;
-    }
-    msg.className = 'ai-note show';
-    msg.textContent = `✅ 连接成功！模型 ${model} 正常响应，记得点「保存」。`;
-  } catch (e) {
-    msg.className = 'ai-note show err';
-    msg.textContent = `❌ 网络请求失败：${e.message || e}`;
-  }
+    const resp = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify({ model, max_tokens: 64, messages: [{ role: 'user', content: '回复OK' }] }) });
+    if (!resp.ok) { const t = await resp.text().catch(() => ''); msg.className = 'ai-note show err'; msg.textContent = `❌ 连接失败 (HTTP ${resp.status})：${t.slice(0, 90)}`; return; }
+    msg.className = 'ai-note show'; msg.textContent = `✅ 连接成功！模型 ${model} 正常响应，记得点「保存」。`;
+  } catch (e) { msg.className = 'ai-note show err'; msg.textContent = `❌ 网络请求失败：${e.message || e}`; }
 }
-
 function parseModelJSON(text) {
-  const cleaned = String(text || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim()
-    .replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+  const cleaned = String(text || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
   try { return JSON.parse(cleaned); } catch (_) {}
   const m = cleaned.match(/\{[\s\S]*\}/);
-  if (m) {
-    try { return JSON.parse(m[0]); } catch (_) {}
-    try { return JSON.parse(m[0].replace(/\r?\n/g, ' ')); } catch (_) {}
-  }
+  if (m) { try { return JSON.parse(m[0]); } catch (_) {} try { return JSON.parse(m[0].replace(/\r?\n/g, ' ')); } catch (_) {} }
   return null;
 }
-
 function fallbackExtractFromProse(text) {
   const clean = String(text || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
   if (!clean) return null;
@@ -889,16 +1237,12 @@ function fallbackExtractFromProse(text) {
   const ch = clean.match(/\b([ABCD])\b/);
   return { writing: clean.slice(0, 55), final: finalNum, choice: ch ? ch[1] : '', review: clean.slice(0, 140) };
 }
-
 async function callDeepSeekVision(dataUrl, promptText, wantJson = false) {
   const cfg = getDSConfig();
   if (!cfg.apiKey) throw new Error('NO_KEY');
   if (!navigator.onLine) throw new Error('OFFLINE');
   const buildBody = (useJson) => {
-    const p = {
-      model: cfg.model, temperature: 0.1, max_tokens: 1200,
-      messages: [{ role: 'user', content: [{ type: 'text', text: promptText }, { type: 'image_url', image_url: { url: dataUrl } }] }]
-    };
+    const p = { model: cfg.model, temperature: 0.1, max_tokens: 1200, messages: [{ role: 'user', content: [{ type: 'text', text: promptText }, { type: 'image_url', image_url: { url: dataUrl } }] }] };
     if (useJson) p.response_format = { type: 'json_object' };
     return JSON.stringify(p);
   };
@@ -913,7 +1257,7 @@ async function callDeepSeekVision(dataUrl, promptText, wantJson = false) {
 }
 
 // =========================================================================
-// STYLUS NUMBER PAD
+// 7. STYLUS NUMBER PAD & FIXED SCRATCHPAD
 // =========================================================================
 let activePadTarget = null;
 function openNumpad(mode, qid, stepKey, label) {
@@ -955,11 +1299,7 @@ window.addEventListener('keydown', e => {
   else if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); closeNumpad(); }
 });
 
-// =========================================================================
-// FIXED SCRATCHPAD ENGINE (ONE PER ACTIVE QUESTION)
-// =========================================================================
 let activeCanvasInst = null;
-
 function mountScratchpad(padKey) {
   activeCanvasInst = null;
   const canvas = document.getElementById('active-pad-canvas');
@@ -969,54 +1309,21 @@ function mountScratchpad(padKey) {
   canvas.width = Math.max(300, rect.width) * dpr;
   canvas.height = Math.max(200, rect.height) * dpr;
   const ctx = canvas.getContext('2d');
-  ctx.scale(dpr, dpr);
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-
+  ctx.scale(dpr, dpr); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const inst = { padKey, canvas, ctx, strokes: [], cur: null, color: '#1E293B', width: 2.6, drawing: false, bgImg: null };
   activeCanvasInst = inst;
-
   if (state.scratches[padKey]) {
     const img = new Image();
     img.onload = () => { inst.bgImg = img; redrawActivePad(); };
     img.src = state.scratches[padKey];
   }
-
-  const getPos = e => {
-    const r = canvas.getBoundingClientRect();
-    const t = e.touches ? e.touches[0] : e;
-    return { x: t.clientX - r.left, y: t.clientY - r.top };
-  };
-  const onDown = e => {
-    e.preventDefault();
-    inst.drawing = true;
-    const p = getPos(e);
-    inst.cur = { color: inst.color, width: inst.width, pts: [p] };
-    ctx.strokeStyle = inst.color; ctx.lineWidth = inst.width;
-    ctx.beginPath(); ctx.moveTo(p.x, p.y);
-  };
-  const onMove = e => {
-    if (!inst.drawing || !inst.cur) return;
-    e.preventDefault();
-    const p = getPos(e);
-    inst.cur.pts.push(p);
-    ctx.lineTo(p.x, p.y); ctx.stroke();
-  };
-  const onUp = () => {
-    if (!inst.drawing) return;
-    inst.drawing = false;
-    if (inst.cur && inst.cur.pts.length > 0) inst.strokes.push(inst.cur);
-    inst.cur = null;
-    saveActivePad();
-  };
-  canvas.addEventListener('mousedown', onDown);
-  canvas.addEventListener('mousemove', onMove);
-  canvas.addEventListener('mouseup', onUp);
-  canvas.addEventListener('touchstart', onDown, { passive: false });
-  canvas.addEventListener('touchmove', onMove, { passive: false });
-  canvas.addEventListener('touchend', onUp);
+  const getPos = e => { const r = canvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return { x: t.clientX - r.left, y: t.clientY - r.top }; };
+  const onDown = e => { e.preventDefault(); inst.drawing = true; const p = getPos(e); inst.cur = { color: inst.color, width: inst.width, pts: [p] }; ctx.strokeStyle = inst.color; ctx.lineWidth = inst.width; ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+  const onMove = e => { if (!inst.drawing || !inst.cur) return; e.preventDefault(); const p = getPos(e); inst.cur.pts.push(p); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+  const onUp = () => { if (!inst.drawing) return; inst.drawing = false; if (inst.cur && inst.cur.pts.length) inst.strokes.push(inst.cur); inst.cur = null; saveActivePad(); };
+  canvas.addEventListener('mousedown', onDown); canvas.addEventListener('mousemove', onMove); canvas.addEventListener('mouseup', onUp);
+  canvas.addEventListener('touchstart', onDown, { passive: false }); canvas.addEventListener('touchmove', onMove, { passive: false }); canvas.addEventListener('touchend', onUp);
 }
-
 function setPenMode(mode) {
   if (!activeCanvasInst) return;
   if (mode === 'black') { activeCanvasInst.color = '#1E293B'; activeCanvasInst.width = 2.6; }
@@ -1024,62 +1331,36 @@ function setPenMode(mode) {
   else { activeCanvasInst.color = '#FFFDF7'; activeCanvasInst.width = 16; }
   document.querySelectorAll('[data-pen]').forEach(b => b.classList.toggle('active', b.dataset.pen === mode));
 }
-
 function redrawActivePad() {
   if (!activeCanvasInst) return;
   const { canvas, ctx, bgImg, strokes } = activeCanvasInst;
   const r = canvas.getBoundingClientRect();
   ctx.clearRect(0, 0, r.width + 20, r.height + 20);
   if (bgImg) ctx.drawImage(bgImg, 0, 0, r.width, r.height);
-  strokes.forEach(st => {
-    ctx.strokeStyle = st.color; ctx.lineWidth = st.width;
-    ctx.beginPath();
-    st.pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-    ctx.stroke();
-  });
+  strokes.forEach(st => { ctx.strokeStyle = st.color; ctx.lineWidth = st.width; ctx.beginPath(); st.pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke(); });
 }
-
 function exportActivePadWhite() {
   if (!activeCanvasInst) return null;
   const src = activeCanvasInst.canvas;
   const out = document.createElement('canvas');
   const scale = Math.min(1, 800 / src.width);
-  out.width = Math.round(src.width * scale);
-  out.height = Math.round(src.height * scale);
+  out.width = Math.round(src.width * scale); out.height = Math.round(src.height * scale);
   const ctx = out.getContext('2d');
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fillRect(0, 0, out.width, out.height);
-  ctx.drawImage(src, 0, 0, out.width, out.height);
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, out.width, out.height); ctx.drawImage(src, 0, 0, out.width, out.height);
   return out.toDataURL('image/jpeg', 0.88);
 }
-
-function saveActivePad() {
-  if (!activeCanvasInst) return;
-  try {
-    state.scratches[activeCanvasInst.padKey] = exportActivePadWhite();
-    saveState();
-  } catch (_) {}
-}
-function undoActivePad() {
-  if (!activeCanvasInst || !activeCanvasInst.strokes.length) return;
-  activeCanvasInst.strokes.pop(); redrawActivePad(); saveActivePad();
-}
-function clearActivePad() {
-  if (!activeCanvasInst) return;
-  activeCanvasInst.strokes = []; activeCanvasInst.bgImg = null; redrawActivePad();
-  delete state.scratches[activeCanvasInst.padKey]; saveState();
-}
+function saveActivePad() { if (!activeCanvasInst) return; try { state.scratches[activeCanvasInst.padKey] = exportActivePadWhite(); saveState(); } catch (_) {} }
+function undoActivePad() { if (!activeCanvasInst || !activeCanvasInst.strokes.length) return; activeCanvasInst.strokes.pop(); redrawActivePad(); saveActivePad(); }
+function clearActivePad() { if (!activeCanvasInst) return; activeCanvasInst.strokes = []; activeCanvasInst.bgImg = null; redrawActivePad(); delete state.scratches[activeCanvasInst.padKey]; saveState(); }
 
 async function aiRecognizeActiveQ() {
-  const qs = getActivePreTest();
-  const q = qs[state.qIdx];
+  const q = getActivePreTest()[state.qIdx];
   const padKey = 'pre_' + q.id;
   const note = document.getElementById('active-ai-note');
   const btn = document.getElementById('active-ai-btn');
   if (!getDSConfig().apiKey) { openParentModal('💡 填入 DeepSeek API Key 后，即可开启手写算式自动识别！'); return; }
   const hasInk = Boolean((activeCanvasInst && (activeCanvasInst.strokes.length > 0 || activeCanvasInst.bgImg)) || state.scratches[padKey]);
   if (!hasInk) { note.className = 'ai-note show err'; note.textContent = '✏️ 先在上面写下算式或数字再点 AI 识别哦！'; return; }
-
   const dataUrl = exportActivePadWhite() || state.scratches[padKey];
   btn.disabled = true; btn.textContent = '⏳ 正在看笔迹...';
   note.className = 'ai-note show'; note.textContent = '🤖 DeepSeek 正在识别你的手写过程...';
@@ -1100,14 +1381,10 @@ async function aiRecognizeActiveQ() {
     let desc = '';
     if (q.type === 'steps' && parsed.steps) {
       if (!state.preAnswers[q.id] || typeof state.preAnswers[q.id] !== 'object') state.preAnswers[q.id] = {};
-      q.steps.forEach(st => {
-        const clean = String(parsed.steps[st.key] ?? '').replace(/[^0-9.]/g, '');
-        if (clean) state.preAnswers[q.id][st.key] = clean;
-      });
+      q.steps.forEach(st => { const clean = String(parsed.steps[st.key] ?? '').replace(/[^0-9.]/g, ''); if (clean) state.preAnswers[q.id][st.key] = clean; });
       desc = '已填入各步数字';
     } else if (q.type === 'choice' && parsed.choice && 'ABCD'.includes(String(parsed.choice).toUpperCase().slice(0, 1))) {
-      state.preAnswers[q.id] = String(parsed.choice).toUpperCase().slice(0, 1);
-      desc = `已选 ${state.preAnswers[q.id]}`;
+      state.preAnswers[q.id] = String(parsed.choice).toUpperCase().slice(0, 1); desc = `已选 ${state.preAnswers[q.id]}`;
     } else if (q.type === 'number' && parsed.final !== undefined) {
       const clean = String(parsed.final).replace(/[^0-9.]/g, '');
       if (clean) { state.preAnswers[q.id] = clean; desc = `已填入 ${clean}`; }
@@ -1126,7 +1403,7 @@ async function aiRecognizeActiveQ() {
 }
 
 // =========================================================================
-// STAGE 2: ONE-SCREEN-ONE-QUESTION EXAM LOGIC
+// 8. STAGE 2: ONE-SCREEN-ONE-QUESTION EXAM LOGIC
 // =========================================================================
 function getFinalVal(q, raw) { return q.type === 'steps' ? ((raw && typeof raw === 'object') ? raw.final : '') : raw; }
 function isAnswered(q, raw) { const v = getFinalVal(q, raw); return v !== undefined && String(v).trim() !== ''; }
@@ -1139,14 +1416,15 @@ function isCorrect(q, raw) {
 
 function toggleExamTier() {
   const next = state.tier === 'basic' ? 'standard' : 'basic';
-  if (!confirm(`切换到「${next === 'basic' ? '🌱 基础巩固卷' : '🎯 校内标准卷'}」会重新开始这套卷子，确定切换吗？`)) return;
-  launchExam(next);
+  if (!confirm(`切换到「${next === 'basic' ? '🌱 基础巩固卷' : '🎯 校内标准卷'}」会生成一套新卷，确定切换吗？`)) return;
+  startFreshPaper(next);
 }
 
 function updateExamDots() {
   const qs = getActivePreTest();
   const doneCnt = qs.filter(q => isAnswered(q, state.preAnswers[q.id])).length;
-  document.getElementById('exam-tier-pill').textContent = state.tier === 'basic' ? '🌱 基础巩固卷' : '🎯 校内标准卷';
+  const seq = state.currentPaper.seq || 1;
+  document.getElementById('exam-tier-pill').textContent = `${state.tier === 'basic' ? '🌱 基础巩固卷' : '🎯 校内标准卷'} · 第${seq}套`;
   document.getElementById('exam-progress-pill').textContent = `已答 ${doneCnt} / ${qs.length}`;
   document.getElementById('exam-dots').innerHTML = qs.map((q, i) => `
     <button class="q-dot ${i === state.qIdx ? 'current' : ''} ${isAnswered(q, state.preAnswers[q.id]) ? 'answered' : ''}" onclick="goQ(${i})">${i + 1}</button>
@@ -1185,14 +1463,15 @@ function renderExamCard() {
   if (state.qIdx >= qs.length) state.qIdx = 0;
   const q = qs[state.qIdx];
   updateExamDots();
+  const svgHtml = q.svgSpec ? `<div class="q-svg-wrap">${renderSvgSpec(q.svgSpec)}</div>` : '';
 
   const leftHtml = `<div class="exam-left">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
       <span class="q-sec-chip">第 ${state.qIdx + 1} 题 · ${q.section}</span>
-      <span class="tag">${UNIT_DATA.kps[q.kp].name}</span>
+      <span class="tag">${UNIT_KPS[q.kp].name}</span>
     </div>
     <div class="q-stem">${q.stem}</div>
-    ${q.svg ? `<div class="q-svg-wrap">${UNIT_DATA.svgs[q.svg]}</div>` : ''}
+    ${svgHtml}
     <div>${buildInputAreaHTML(q, state.qIdx, state.preAnswers, 'pre', 'setPreChoice')}</div>
   </div>`;
 
@@ -1222,7 +1501,7 @@ function renderExamCard() {
   document.getElementById('exam-idx-label').textContent = `第 ${state.qIdx + 1} / ${qs.length} 题`;
   const nextBtn = document.getElementById('btn-next-q');
   if (state.qIdx === qs.length - 1) {
-    nextBtn.textContent = '📊 交卷，开始逐点通关';
+    nextBtn.textContent = '📊 交卷领星 & 逐点通关';
     nextBtn.className = 'green-btn';
     nextBtn.onclick = submitPreTest;
   } else {
@@ -1232,17 +1511,9 @@ function renderExamCard() {
   }
 }
 
-function setPreChoice(qid, val) {
-  state.preAnswers[qid] = val;
-  saveState();
-  renderExamCard();
-}
+function setPreChoice(qid, val) { state.preAnswers[qid] = val; saveState(); renderExamCard(); }
 function goQ(i) { state.qIdx = i; saveState(); renderExamCard(); }
-function moveQ(delta) {
-  const qs = getActivePreTest();
-  const next = state.qIdx + delta;
-  if (next >= 0 && next < qs.length) { state.qIdx = next; saveState(); renderExamCard(); }
-}
+function moveQ(delta) { const qs = getActivePreTest(); const next = state.qIdx + delta; if (next >= 0 && next < qs.length) { state.qIdx = next; saveState(); renderExamCard(); } }
 
 function submitPreTest() {
   closeNumpad();
@@ -1262,21 +1533,31 @@ function submitPreTest() {
       const parsed = (q.type === 'number' || q.type === 'steps') ? parseFloat(fv) : fv;
       const stepObj = (q.type === 'steps' && raw && typeof raw === 'object') ? raw : {};
       let uDisp = (fv === undefined || fv === '') ? '（未作答）' : (q.type === 'tf' ? (fv === 'T' ? '✓ 正确' : '✗ 错误') : fv);
-      if (q.type === 'steps' && Object.keys(stepObj).length) {
-        uDisp = q.steps.map(st => `${st.label} ${stepObj[st.key] || '空'}${st.unit}`).join(' ｜ ');
-      }
+      if (q.type === 'steps' && Object.keys(stepObj).length) uDisp = q.steps.map(st => `${st.label} ${stepObj[st.key] || '空'}${st.unit}`).join(' ｜ ');
       wrongDetails.push({
         qIndex: i + 1, qId: q.id, kp: q.kp, stem: q.stem, userVal: uDisp,
         correctVal: q.type === 'tf' ? (q.answer === 'T' ? '✓ 正确' : '✗ 错误') : (q.answer + (q.unit || (q.steps ? q.steps[q.steps.length - 1].unit : ''))),
-        reason: (fv === undefined || fv === '') ? '本题未作答，先看 3 分钟动画短课补齐它！' : q.diagnose(parsed, stepObj),
+        reason: (fv === undefined || fv === '') ? '本题未作答，先看 3 分钟动画短课补齐它！' : diagnoseQuestion(q, parsed, stepObj),
         scratchKey: 'pre_' + q.id
       });
     }
   });
+
+  // Award Stars (80+ earns stars, deduplicated per paperId!)
+  const pid = state.currentPaper.paperId;
+  let earned = 0;
+  if (!state.awardedPapers.includes(pid)) {
+    earned = calcExamStars(state.tier, score);
+    state.stars += earned;
+    state.awardedPapers.push(pid);
+    state.history.unshift({ time: formatNow(), tier: state.tier, seq: state.currentPaper.seq || 1, score, stars: earned });
+    if (state.history.length > 30) state.history = state.history.slice(0, 30);
+  }
+  state.lastEarnedStars = earned;
   state.preSubmitted = true;
   state.score = score;
-  const prev = state.tierBest[state.tier];
-  state.tierBest[state.tier] = prev === null ? score : Math.max(prev, score);
+  const prevBest = state.tierBest[state.tier];
+  state.tierBest[state.tier] = prevBest === null ? score : Math.max(prevBest, score);
   state.weakKps = Array.from(weakSet);
   state.wrongDetails = wrongDetails;
   state.activeKp = state.weakKps[0] || 'KP1';
@@ -1284,19 +1565,16 @@ function submitPreTest() {
   state.kpChecked = {};
   state.fixedKps = [];
   saveState();
+  updateStarPill();
   document.getElementById('tab-2').classList.add('done');
   jumpStage(3);
+  if (earned > 0) showToast(`🎉 太棒了！${score}分获得 +${earned} 颗星星 ⭐！`);
 }
 
 // =========================================================================
-// STAGE 3: EMBEDDED 2~4 MIN ANIMATED MICRO-LESSONS + PER-KP 2-Q PASS
+// 9. STAGE 3: MICRO-LOOP (2~4 MIN VIDEO + 2-Q PASS + REPAIR BONUS STAR)
 // =========================================================================
-function selectMicroKp(kpId) {
-  closeNumpad();
-  state.activeKp = kpId;
-  saveState();
-  renderMicroLoopStage();
-}
+function selectMicroKp(kpId) { closeNumpad(); state.activeKp = kpId; saveState(); renderMicroLoopStage(); }
 
 function buildVideoPlayerHTML(kp) {
   const v = kp.video;
@@ -1304,13 +1582,10 @@ function buildVideoPlayerHTML(kp) {
   const searchUrl = `https://search.bilibili.com/all?keyword=${encodeURIComponent(v.searchKw)}`;
   const iframeHtml = navigator.onLine
     ? `<iframe src="https://player.bilibili.com/player.html?bvid=${v.bvid}&cid=${v.cid}&page=1&danmaku=0&autoplay=0" allowfullscreen="true" scrolling="no" referrerpolicy="no-referrer"></iframe>`
-    : `<div class="offline-video-msg">📡 当前处于离线状态，连上 Wi-Fi 即可观看《${v.title}》<br><small style="opacity:0.8;margin-top:6px;">离线时也可先看下方公式、避坑红灯并完成 2 题通关测</small></div>`;
+    : `<div class="offline-video-msg">📡 当前离线，连上 Wi-Fi 即可观看《${v.title}》<br><small style="opacity:0.8;margin-top:6px;">离线时也可先看下方公式、避坑红灯并完成 2 题通关测</small></div>`;
   return `<div class="video-box">
     <div class="video-head">
-      <div>
-        <strong>📺 ${v.title}</strong>
-        <span class="tag blue" style="margin-left:6px;">⏱ ${v.dur}</span>
-      </div>
+      <div><strong>📺 ${v.title}</strong><span class="tag blue" style="margin-left:6px;">⏱ ${v.dur}</span></div>
       <div class="video-links">
         <a class="video-ext" href="${origUrl}" target="_blank" rel="noopener">↗ 高清原页</a>
         <a class="video-ext" href="${searchUrl}" target="_blank" rel="noopener">🔎 同类短课</a>
@@ -1320,20 +1595,25 @@ function buildVideoPlayerHTML(kp) {
   </div>`;
 }
 
-function setPostChoice(qid, val) {
-  state.postAnswers[qid] = val;
-  saveState();
-  renderMicroLoopStage();
-}
+function setPostChoice(qid, val) { state.postAnswers[qid] = val; saveState(); renderMicroLoopStage(); }
 
 function checkSingleKpPass(kpId) {
   closeNumpad();
-  const qs = UNIT_DATA.postTestBank[kpId] || [];
+  const qs = getPostQuestionsForKp(kpId);
   let right = 0;
   qs.forEach(q => { if (isCorrect(q, state.postAnswers[q.id])) right += 1; });
   state.kpChecked[kpId] = true;
-  if (right === qs.length) {
-    if (!state.fixedKps.includes(kpId)) state.fixedKps.push(kpId);
+  if (right === qs.length && !state.fixedKps.includes(kpId)) {
+    state.fixedKps.push(kpId);
+  }
+  // Check if all weak KPs for this paper are now repaired -> +1 bonus star!
+  const pid = state.currentPaper.paperId;
+  const allFixed = state.weakKps.length > 0 && state.weakKps.every(k => state.fixedKps.includes(k));
+  if (allFixed && !state.awardedRepairs.includes(pid)) {
+    state.stars += 1;
+    state.awardedRepairs.push(pid);
+    updateStarPill();
+    showToast('🌟 全部错题缺口已修补！额外奖励 +1 颗修补之星！');
   }
   saveState();
   renderMicroLoopStage();
@@ -1342,7 +1622,7 @@ function checkSingleKpPass(kpId) {
 async function aiDiagnoseSavedWrong(qId, scratchKey) {
   if (!getDSConfig().apiKey) { openParentModal('💡 填入 DeepSeek API Key 即可看图诊断手写草稿！'); return; }
   const imgData = state.scratches[scratchKey];
-  const q = UNIT_DATA.preTestBasic.find(x => x.id === qId) || UNIT_DATA.preTestStandard.find(x => x.id === qId);
+  const q = getActivePreTest().find(x => x.id === qId);
   const box = document.getElementById('aidiag-' + scratchKey);
   if (!imgData || !q || !box) return;
   box.innerHTML = `<div class="ai-diag-card">⏳ DeepSeek 正在查看孩子的手写演草过程...</div>`;
@@ -1362,27 +1642,26 @@ function renderMicroLoopStage() {
   const weakKps = state.weakKps;
   const remainingWeak = weakKps.filter(k => !state.fixedKps.includes(k));
   const allRepaired = weakKps.length > 0 && remainingWeak.length === 0;
-  const tierTxt = state.tier === 'basic' ? '🌱 基础巩固卷' : '🎯 校内标准卷';
+  const seq = state.currentPaper.seq || 1;
+  const tierTxt = `${state.tier === 'basic' ? '🌱 基础巩固卷' : '🎯 校内标准卷'} · 第${seq}套`;
+
+  const starBanner = state.lastEarnedStars > 0
+    ? `<div class="star-earned-banner">🎉 本卷得分 ${state.score} 分，赢得 +${state.lastEarnedStars} 颗星星！${allRepaired ? '（另获 +1🌟 修补之星）' : ''}</div>`
+    : `<div class="star-earned-banner" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.25);color:#E2E8F0;">💡 80分以上可拿卷面星；把下面错题缺口全部修补通关也能赢 +1🌟 修补之星！</div>`;
 
   const cheer = state.score === 100
-    ? '🎉 太棒啦！满分全对！你可以任点下方考点看看 3 分钟动画微课，或直接进阶挑战！'
+    ? '🎉 满分通关！可以再换一套新卷继续攒星星，或升级挑战校内标准卷！'
     : allRepaired
-      ? '🏆 太厉害啦！本次所有薄弱缺口都已逐个修补通关！'
+      ? '🏆 太厉害啦！本套卷子的全部薄弱缺口已修补完成，快再刷一套新卷检验实力！'
       : `稳稳拿下 ${state.score} 分！剩下 ${remainingWeak.length} 个小缺口，每次只看 1 节 3 分钟动画微课 + 做 2 题就能点亮绿灯！`;
 
-  const upgradeBtn = state.tier === 'basic' && (state.score >= 80 || allRepaired)
-    ? `<button class="primary-btn" style="background:#FDE047;color:#0F172A;" onclick="launchExam('standard')">🚀 信心满满！挑战「校内标准卷」</button>`
-    : '';
-
-  const radarHtml = Object.values(UNIT_DATA.kps).map(kp => {
+  const radarHtml = Object.values(UNIT_KPS).map(kp => {
     const isW = weakKps.includes(kp.id);
     const isF = state.fixedKps.includes(kp.id);
     const isSel = state.activeKp === kp.id;
     const cls = isF ? 'fixed' : (isW ? 'weak' : 'ok');
     const badge = isF ? '<span class="tag ok">🏆 已修补</span>' : (isW ? '<span class="tag err">⚠️ 待修补</span>' : '<span class="tag ok">✅ 稳固</span>');
-    return `<button class="kp-chip ${cls} ${isSel ? 'selected' : ''}" onclick="selectMicroKp('${kp.id}')">
-      <strong style="font-size:13px;">${kp.name}</strong>${badge}
-    </button>`;
+    return `<button class="kp-chip ${cls} ${isSel ? 'selected' : ''}" onclick="selectMicroKp('${kp.id}')"><strong style="font-size:13px;">${kp.name}</strong>${badge}</button>`;
   }).join('');
 
   const wrongDetailsHtml = state.wrongDetails.length ? `
@@ -1403,11 +1682,10 @@ function renderMicroLoopStage() {
       }).join('')}
     </details>` : '';
 
-  // Active Single-KP Micro-Loop Card (40s voiceover animated lesson + 2 immediate pass questions)
-  const kp = UNIT_DATA.kps[state.activeKp] || UNIT_DATA.kps.KP1;
+  const kp = UNIT_KPS[state.activeKp] || UNIT_KPS.KP1;
   const kpFixed = state.fixedKps.includes(kp.id);
   const kpIsWeak = weakKps.includes(kp.id);
-  const qs = UNIT_DATA.postTestBank[kp.id] || [];
+  const qs = getPostQuestionsForKp(kp.id);
   const checked = Boolean(state.kpChecked[kp.id]);
   const nextWeak = remainingWeak.find(k => k !== kp.id);
 
@@ -1421,11 +1699,11 @@ function renderMicroLoopStage() {
       const stepObj = (q.type === 'steps' && raw && typeof raw === 'object') ? raw : {};
       fbHtml = ok
         ? `<div class="pt-fb ok">✅ 答对啦！这个套路掌握得很稳！</div>`
-        : `<div class="pt-fb err">❌ 再看一眼提示：${(fv === undefined || fv === '') ? '还没填答案哦～' : q.diagnose(parsed, stepObj)}</div>`;
+        : `<div class="pt-fb err">❌ 再看一眼提示：${(fv === undefined || fv === '') ? '还没填答案哦～' : diagnoseQuestion(q, parsed, stepObj)}</div>`;
     }
     return `<div class="mq-card">
       <div style="font-weight:800;font-size:15px;margin-bottom:8px;">${q.stem}</div>
-      ${q.svg ? `<div class="q-svg-wrap" style="margin-bottom:10px;">${UNIT_DATA.svgs[q.svg]}</div>` : ''}
+      ${q.svgSpec ? `<div class="q-svg-wrap" style="margin-bottom:10px;">${renderSvgSpec(q.svgSpec)}</div>` : ''}
       ${buildInputAreaHTML(q, i, state.postAnswers, 'post', 'setPostChoice')}
       ${fbHtml}
     </div>`;
@@ -1434,7 +1712,7 @@ function renderMicroLoopStage() {
   const kpBannerStatus = kpFixed
     ? `<div class="pt-fb ok" style="font-size:15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <span>🎉 太棒了！「${kp.name}」2 题全对，本考点已变绿通关！</span>
-        ${nextWeak ? `<button class="green-btn" style="padding:8px 16px;font-size:13.5px;" onclick="selectMicroKp('${nextWeak}')">👉 攻克下一个缺口：${UNIT_DATA.kps[nextWeak].name}</button>` : ''}
+        ${nextWeak ? `<button class="green-btn" style="padding:8px 16px;font-size:13.5px;" onclick="selectMicroKp('${nextWeak}')">👉 攻克下一个缺口：${UNIT_KPS[nextWeak].name}</button>` : `<button class="primary-btn" style="padding:8px 16px;font-size:13.5px;" onclick="startFreshPaper('${state.tier}')">🔄 再刷一套新卷赢更多星星！</button>`}
       </div>`
     : '';
 
@@ -1443,11 +1721,12 @@ function renderMicroLoopStage() {
       <div>
         <div style="font-size:12.5px;color:#93C5FD;font-weight:700;">${tierTxt} · 体检结果</div>
         <div class="score-big">${state.score} <span style="font-size:17px;color:#E2E8F0;">/ 100 分</span></div>
+        ${starBanner}
         <div class="score-sub">${cheer}</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        ${upgradeBtn}
-        <button class="secondary-btn" onclick="jumpStage(2)">⬅ 返回原卷</button>
+        <button class="primary-btn" style="background:#FDE047;color:#0F172A;" onclick="startFreshPaper('${state.tier}')">🔄 换一套新卷继续练</button>
+        ${state.tier === 'basic' ? `<button class="green-btn" onclick="startFreshPaper('standard')">🚀 挑战「校内标准卷」</button>` : ''}
       </div>
     </div>
 
@@ -1461,15 +1740,16 @@ function renderMicroLoopStage() {
         ${kpFixed ? '<span class="tag ok">🏆 已通关修补</span>' : (kpIsWeak ? '<span class="tag err">⚠️ 薄弱缺口 · 3分钟攻克</span>' : '<span class="tag blue">✓ 巩固复习</span>')}
       </div>
       <div class="formula-box">📌 ${kp.formula}</div>
-
       ${buildVideoPlayerHTML(kp)}
       <div class="diag-box">🚨 <strong>避坑红灯：</strong>${kp.pitfall}</div>
 
-      <!-- Immediate 2-Question Checkpoint -->
       <div class="micro-quiz-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <strong style="font-size:16px;">⚡ 趁热打铁：立刻做这 2 题检验通关！</strong>
-          <span class="tag blue">2题全对即变绿</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="refresh-btn" onclick="refreshSingleKpPair('${kp.id}')">🔄 再换 2 道新题</button>
+            <span class="tag blue">2题全对即变绿</span>
+          </div>
         </div>
         ${mqHtml}
         <div style="display:flex;justify-content:flex-end;margin-top:10px;">
@@ -1482,30 +1762,37 @@ function renderMicroLoopStage() {
 }
 
 // =========================================================================
-// PARENT DEMO & RESET
+// 10. PARENT DEMO & RESET
 // =========================================================================
 function fillDemoErrors() {
-  state.tier = 'standard';
-  state.preAnswers = {
-    Q1: '48', Q2: '3', Q3: '100', Q4: 'F', Q5: 'T',
-    Q6: 'A', Q7: 'B', Q8: 'D',
-    Q9: { s1: '40', s2: '24', final: '64' },
-    Q10: { s1: '36', final: '180' }
-  };
+  // Make sure we are on a fresh standard paper and fill 8 right + 2 typical errors = 80分 (+2⭐!)
+  startFreshPaper('standard');
+  const qs = getActivePreTest();
+  qs.forEach((q, idx) => {
+    if (idx === 0) state.preAnswers[q.id] = String(q.diag.a * q.diag.s); // deliberate slant error
+    else if (idx === 1) state.preAnswers[q.id] = String(q.diag.area / q.diag.a); // deliberate forgot x2 error
+    else if (q.type === 'steps') {
+      const obj = {};
+      q.steps.forEach(st => { obj[st.key] = String(st.expected); });
+      state.preAnswers[q.id] = obj;
+    } else state.preAnswers[q.id] = String(q.answer);
+  });
   saveState();
   submitPreTest();
 }
 
-function resetAll() {
-  if (!confirm('确定清空当前作答、草稿和通关进度重新开始吗？')) return;
-  const keepBest = state.tierBest;
-  state = { tier: 'basic', tierBest: keepBest, qIdx: 0, preAnswers: {}, preSubmitted: false, weakKps: [], wrongDetails: [], score: 0, activeKp: 'KP1', postAnswers: {}, kpChecked: {}, fixedKps: [], scratches: {}, aiReviews: {} };
+function resetStarsAndHistory() {
+  if (!confirm('确定清空全部累计星星、称号和交卷历史记录吗？')) return;
+  state.stars = 0; state.awardedPapers = []; state.awardedRepairs = []; state.history = [];
+  state.tierBest = { basic: null, standard: null };
   saveState();
-  document.getElementById('tab-2').classList.remove('done');
-  jumpStage(1);
+  updateStarPill();
+  updateWarmupBadges();
+  showToast('已重置全部星星与历史记录');
 }
 
 // === INIT ===
+updateStarPill();
 updateParentCfgBadge();
 updateWarmupBadges();
 if (state.preSubmitted) {

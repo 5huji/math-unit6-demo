@@ -1,4 +1,4 @@
-const CACHE = 'math-u6-v31';
+const CACHE = 'math-u6-v32';
 const ASSETS = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
